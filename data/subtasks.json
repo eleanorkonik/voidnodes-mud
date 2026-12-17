@@ -50,7 +50,7 @@
             "skill": "Notice",
             "dc": 0,
             "handler": "sort_salvage",
-            "description": "Sift through junk and yield random materials."
+            "description": "Sort junk to find useful parts."
         },
         {
             "id": "strip_components",
@@ -60,7 +60,7 @@
             "skill": "Crafts",
             "dc": 1,
             "handler": "strip_components",
-            "description": "Break salvage down into rarer parts."
+            "description": "Break salvage into better parts."
         },
         {
             "id": "haul_materials",
@@ -70,7 +70,7 @@
             "skill": "Athletics",
             "dc": 0,
             "handler": "haul_materials",
-            "description": "Move processed materials to the rooms that need them."
+            "description": "Carry the parts to the rooms that need them."
         }
     ],
     "craft": [
@@ -212,7 +212,7 @@
             "skill": null,
             "dc": 0,
             "handler": "tidy_up",
-            "description": "Clean the shelter for a small morale boost."
+            "description": "Clean the shelter to lift mood a little."
         },
         {
             "id": "create_art",
@@ -222,7 +222,7 @@
             "skill": "Crafts",
             "dc": 1,
             "handler": "create_art",
-            "description": "Make something beautiful for a bigger morale boost."
+            "description": "Make something beautiful to lift mood a lot."
         },
         {
             "id": "tend_shelves",
@@ -232,7 +232,7 @@
             "skill": "Notice",
             "dc": 0,
             "handler": "tend_shelves",
-            "description": "Organize shared books and trinkets for a loyalty boost."
+            "description": "Sort shared books and small gifts to raise loyalty."
         }
     ]
 }
