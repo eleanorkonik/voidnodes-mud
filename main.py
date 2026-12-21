@@ -61,6 +61,9 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
            ExamineMixin, BuildingMixin, SkerryMgmtMixin, FarmingMixin, StoryMixin):
     """Main game controller."""
 
+    # Networked (live.py) sessions show HELP for playing apart on their own terminals.
+    is_live = False
+
     def __init__(self):
         self.state = None
         self.explorer = None
