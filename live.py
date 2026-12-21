@@ -18,6 +18,7 @@ SEATS = ("1", "2", "3", "4")
 
 class LiveGame(Game):
     """Use the normal opening. Once day one starts, the host owns writes."""
+    is_live = True
 
     def _steward_sleeps_on_return(self):
         # Keep the steward's place even while their terminal is disconnected.
@@ -94,7 +95,8 @@ class LiveGame(Game):
         if cmd == "switch" and (self.unresolved() or self.in_compel or self.pending_invoke_bonus):
             print("Finish your move first.")
         elif cmd in ("pass", "players"):
-            print("Each player has a turn here. Use SWITCH to pick a role.")
+            print("Each seat has its own terminal. Use SWITCH for your role;")
+            print("PLAYERS and PASS share one screen. Type LEAVE to go.")
         elif self.in_compel:
             self._handle_compel_input(raw)
         elif self.in_recruit:

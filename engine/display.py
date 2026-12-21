@@ -417,8 +417,13 @@ def display_character_sheet(character, char_key=None, consequence_meta=None):
     print(f"  {BOLD}Fate Points:{RESET} {character.fate_points} (Refresh: {character.refresh})")
 
 
-def display_help(phase, seed_name="Tuft"):
-    """Display available commands for current phase."""
+def display_help(phase, seed_name="Tuft", live=False):
+    """Display available commands for current phase.
+
+    In live play (each person on their own terminal) PLAYERS and PASS are for
+    sharing one screen, so their wording changes and HELP adds LEAVE and how to
+    join a free seat. SWITCH stays the way to pick a role.
+    """
     header("Available Commands")
     general = [
         ("LOOK [thing]", "Look around or look at one thing"),
@@ -429,9 +434,14 @@ def display_help(phase, seed_name="Tuft"):
         ("INVENTORY", "See what you carry"),
         ("STATUS", "Show your character sheet"),
         ("MAP [zone/ALL]", "Show the zone map"),
-        ("SWITCH FOCUS TO <name>", "Play as the other person"),
-        ("PLAYERS <1-4>", "Set the group size. PLAYERS shows whose turn it is."),
-        ("PASS [number]", "Pass your turn. PASS 2 picks player 2."),
+        ("SWITCH FOCUS TO <name>",
+         "Change your own role (explorer or steward)." if live else "Play as the other person"),
+        ("PLAYERS <1-4>",
+         "One-terminal play: set the group size." if live
+         else "Set the group size. PLAYERS shows whose turn it is."),
+        ("PASS [number]",
+         "One-terminal play: pass the turn." if live
+         else "Pass your turn. PASS 2 picks player 2."),
         ("SAVE", "Save the game"),
         ("QUIT", "Save and exit"),
         ("HELP", "Show this help"),
@@ -520,6 +530,13 @@ def display_help(phase, seed_name="Tuft"):
         print(f"  {BOLD}{section_name:^40}{RESET}")
         for cmd, desc in cmds:
             print(f"  {BOLD}{cmd:<28}{RESET} {desc}")
+
+    if live:
+        divider()
+        print(f"  {BOLD}{'Playing apart?':^40}{RESET}")
+        print("  Each friend runs their own terminal and picks their own role.")
+        print("  LEAVE            Leave your seat. A friend can take a free seat.")
+        print("  Join a seat:  python live.py join, then enter the code and seat.")
 
 
 def title_screen():

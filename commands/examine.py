@@ -941,4 +941,5 @@ class ExamineMixin:
         display.info("  INVOKE <aspect> to spend 1 FP for +2 on your next action.")
 
     def cmd_help(self, args):
-        display.display_help(self.state["current_phase"], seed_name=self.seed_name)
+        display.display_help(self.state["current_phase"], seed_name=self.seed_name,
+                             live=self.is_live)
