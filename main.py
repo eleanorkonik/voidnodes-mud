@@ -497,7 +497,9 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
 
                 # Compel prompt — intercept before recruit/parser
                 if self.in_compel:
+                    before = self.state["day"]
                     self._handle_compel_input(raw.strip())
+                    self._save_new_day(before)
                     continue
 
                 # Recruit minigame — intercept raw input before parser
@@ -541,6 +543,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
                         if loc_key:
                             self.state["_pre_cmd_location"] = self.state.get(loc_key)
 
+                    before = self.state["day"]
                     self._destinations_shown_this_turn = False
                     self.handle_command(cmd, args)
 
@@ -548,6 +551,9 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
                     if not self.state.get("tutorial_complete"):
                         tutorial.after_command(cmd, args, self)
                         self.state.pop("_pre_cmd_location", None)
+
+                    if not self._save_new_day(before):
+                        break
 
             except EOFError:
                 print()
@@ -747,6 +753,16 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
 
     def cmd_hint(self, args):
         tutorial.hint(self)
+
+    def _save_new_day(self, before):
+        """Checkpoint a finished terminal turn. Stop repeats if the write fails."""
+        if self.running and self.state["day"] > before and self.seed.alive:
+            try:
+                self.save_game(silent=True)
+            except OSError:
+                display.error("The day did not save. You can still play.")
+                return False
+        return True
 
     def cmd_skip(self, args):
         if self.state["current_phase"] != "prologue":
