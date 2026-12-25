@@ -66,8 +66,8 @@ class ArtifactsMixin:
                 self.state.setdefault("artifacts_status", {})[art_id] = "kept"
                 self._on_artifact_resolved(art_id)
 
-                if art_id == "wax_feather":
-                    # Hang it at home. Both roles can now use the same heat gauge.
+                if art_id in ("wax_feather", "eliok_house"):
+                    # These finds stay at home for both roles.
                     char.remove_from_inventory(art_id)
                     self._move_artifact(art_id, None, None)
                 display.success(f"You keep the {art['name']}.")
@@ -82,6 +82,34 @@ class ArtifactsMixin:
                 return
 
         display.narrate(f"No artifact called '{target}' to keep here.")
+
+    def _house_waits(self):
+        return (self.state.get("artifacts_status", {}).get("eliok_house") == "kept"
+                and not any(room.eliok_house for room in self.skerry.get_all_rooms()))
+
+    def _plant_house(self, site):
+        if self.state["current_phase"] != "steward" or self.current_room().zone != "skerry":
+            display.info("The steward can plant the house at home.")
+            return
+        if not self._house_waits():
+            display.info("No small house waits for roots.")
+            return
+        if site not in ("garden", "shelter"):
+            display.narrate(self.artifacts_db["eliok_house"]["keep_effect"])
+            return
+        room = self.skerry.get_room("skerry_" + site)
+        if not room:
+            display.info("There is no garden yet. The house can wait.")
+            return
+
+        # Older saves left a kept house in its owner's pack.
+        for owner in (self.explorer, self.steward):
+            owner.remove_from_inventory("eliok_house")
+        self._move_artifact("eliok_house", None, None)
+        room.eliok_house = self.rooms[room.id].eliok_house = True
+        self._log_event("house_rooted", comic_weight=4, site=site)
+        display.narrate("Roots grip the soil. The little house grows tall.")
+        display.narrate(room.house_text())
 
     def _locate_artifact(self, art_id):
         """Resolve an artifact's location to (loc_type, zone, room_or_holder).

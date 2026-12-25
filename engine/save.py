@@ -94,6 +94,36 @@ _OLD_ENGINE_ROOM = (
 )
 
 
+# Only update stock descriptions. Keep custom text and the saved location.
+_OLD_ELIOK = {
+    "keep_effect": (
+        'The Eliok House expands when placed on the skerry, becoming a full-sized dwelling of '
+        'living wood. A small dryad emerges — a remnant of the Eliok civilization — and begins '
+        'tending the gardens. All NPC mood bonuses increase. All NPCs gain +1 loyalty. A new '
+        "aspect appears on the skerry: 'Memory of the Eliok Lives On.'"
+    ),
+    "discovery_text": (
+        'The crystal pillar cracks as you touch it, and the tiny house falls gently into your '
+        "hands. It's warm. Impossibly warm. Inside, you can see furniture, tapestries, a hearth "
+        'with a fire that somehow still burns. This is the Eliok House — a home that remembers '
+        'what home means.\n\nFeed it to {seed_name} for 25 motes — the largest single offering '
+        'possible.\nOr keep it, and it will transform into proper NPC housing on the skerry, '
+        'complete with a tiny dryad companion who tends the gardens.'
+    ),
+    "description": (
+        'A miniature house of impossible craftsmanship, built for beings no larger than your '
+        'hand. Every surface is carved with scenes of a great tree sheltering a civilization. It '
+        'radiates warmth and a sense of home so powerful it makes your eyes sting.'
+    ),
+    "feed_effect": (
+        '{seed_name} absorbs the Eliok House and surges with growth. 25 motes flood in. For a '
+        'moment, you see what {seed_name} sees — a vision of the great tree the Eliok once '
+        'tended, stretching across an entire world. Then the vision fades, but {seed_name} '
+        'remembers.'
+    ),
+}
+
+
 def _migrate_state(state):
     """Migrate old save data to current format."""
     # Old worlds carry their own copies of room and item text.
@@ -105,6 +135,12 @@ def _migrate_state(state):
                 if original["id"] == room["id"]:
                     room["description"] = original["description"]
                     break
+    house = state.get("artifacts", {}).get("eliok_house", {})
+    changes = [key for key, old in _OLD_ELIOK.items() if house.get(key) == old]
+    if changes:
+        stock_house = load_data_file("artifacts.json")["eliok_house"]
+        for key in changes:
+            house[key] = stock_house[key]
     feather = state.get("artifacts", {}).get("wax_feather", {})
     if "discovery_text" in feather:
         feather["discovery_text"] = feather["discovery_text"].removesuffix(" Try TAKE FEATHER.")

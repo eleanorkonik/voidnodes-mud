@@ -189,6 +189,16 @@ class StoryMixin:
             if room.role == "garden":
                 plots = self.skerry.get_garden_plots_for_room(room.id)
                 newly_ready = farming.advance_growth(plots, len(workers))
+                if room.eliok_house:
+                    # Spend one extra tick only after ordinary growth.
+                    for plot in plots:
+                        plant = plot.get("plant")
+                        if plant and plant["growth"] < plant["growth_needed"]:
+                            newly_ready.extend(farming.advance_growth([plot], 0))
+                            msg = f"A dryad tends plot {plot['id']}. Fresh leaves spring up."
+                            display.info(msg)
+                            reports.append(msg)
+                            break
                 for plot_id in newly_ready:
                     plot = self.skerry.get_plot(plot_id)
                     if plot and plot.get("plant"):

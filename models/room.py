@@ -27,11 +27,21 @@ class Room:
         self.salvage_level = data.get("salvage_level", 0)
         self.shelter_level = data.get("shelter_level", 0)
         self.garden_level = data.get("garden_level", 0)
+        self.eliok_house = data.get("eliok_house", False)
+
+    @property
+    def extra_beds(self):
+        return 2 if self.eliok_house and self.id == "skerry_shelter" else 0
 
     @property
     def recruit_beds(self):
         """The shelter has dedicated beds. Other work rooms use their crew limit."""
-        return self.barracks_spaces or self.max_workers
+        return (self.barracks_spaces or self.max_workers) + self.extra_beds
+
+    def house_text(self):
+        if self.extra_beds:
+            return "Two new beds swing from the beams of the Eliok House."
+        return "A dryad steps out of the Eliok House. She checks the soil."
 
     def discover(self):
         """Mark room as discovered."""
@@ -112,6 +122,8 @@ class Room:
             d["salvage_level"] = self.salvage_level
         if self.shelter_level:
             d["shelter_level"] = self.shelter_level
+        if self.eliok_house:
+            d["eliok_house"] = True
         if self.garden_level:
             d["garden_level"] = self.garden_level
         return d

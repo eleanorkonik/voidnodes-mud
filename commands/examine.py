@@ -57,6 +57,14 @@ class ExamineMixin:
             display.error("You're nowhere. That's concerning.")
             return
 
+        if target in ("house", "eliok house", "small house", "little house"):
+            if room.eliok_house:
+                display.narrate(room.house_text())
+                return
+            if room.id == "skerry_shelter" and self._house_waits():
+                display.narrate(self.artifacts_db["eliok_house"]["keep_effect"])
+                return
+
         if self._inspect_scenery(room, target):
             return
 
@@ -374,7 +382,7 @@ class ExamineMixin:
                 cost_str = ", ".join(f"{v}x {self.items_db.get(k, {}).get('name', k)}"
                                     for k, v in next_tier["cost"].items())
                 apply_info = next_tier.get("apply", {})
-                beds = apply_info.get("barracks_spaces", shelter.barracks_spaces)
+                beds = apply_info.get("barracks_spaces", shelter.barracks_spaces) + shelter.extra_beds
                 print(f"  Next upgrade: {next_tier['name']} ({beds} beds) — needs: {cost_str} ({next_tier['skill']} DC {next_tier['dc']})")
             else:
                 print(f"  {display.DIM}Fully upgraded.{display.RESET}")
@@ -919,4 +927,7 @@ class ExamineMixin:
         self.cmd_invoke([])
 
     def cmd_help(self, args):
+        if self.state["current_phase"] == "steward" and self._house_waits():
+            display.info("PLANT HOUSE BY SHELTER or PLANT HOUSE BY GARDEN. It stays there for good.")
+
         display.display_help(self.state["current_phase"], seed_name=self.seed_name)

@@ -36,6 +36,16 @@ class FarmingMixin:
 
     def cmd_plant(self, args):
         """Manually plant a specimen in a garden plot."""
+        target = " ".join(args).removeprefix("the ").removeprefix("eliok ")
+        if target == "house" or target.startswith("house "):
+            site = target.partition(" ")[2]
+            for prefix in ("by ", "in ", "at ", "near "):
+                if site.startswith(prefix):
+                    site = site.removeprefix(prefix)
+                    break
+            site = site.removeprefix("the ")
+            self._plant_house(site)
+            return
         if self.state["current_phase"] == "explorer":
             self._wrong_phase_narrate("steward", "farming")
             return
