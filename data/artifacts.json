@@ -181,7 +181,7 @@
     "eliok_house": {
         "id": "eliok_house",
         "name": "Eliok House",
-        "description": "A miniature house of impossible craftsmanship, built for beings no larger than your hand. Every surface is carved with scenes of a great tree sheltering a civilization. It radiates warmth and a sense of home so powerful it makes your eyes sting.",
+        "description": "A house fits in your palm. A fire glows in the grate. A great tree wraps its arms around the door.",
         "type": "artifact",
         "size": "large",
         "aspects": [
@@ -197,11 +197,11 @@
             "type": "room",
             "id": "fw_vault"
         },
-        "discovery_text": "The crystal pillar cracks as you touch it, and the tiny house falls gently into your hands. It's warm. Impossibly warm. Inside, you can see furniture, tapestries, a hearth with a fire that somehow still burns. This is the Eliok House \u2014 a home that remembers what home means.\n\nFeed it to {seed_name} for 25 motes \u2014 the largest single offering possible.\nOr keep it, and it will transform into proper NPC housing on the skerry, complete with a tiny dryad companion who tends the gardens.",
+        "discovery_text": "The ice splits. A tiny house drops into your hands. Smoke curls from its roof. It smells like home.",
         "hint_sensory": "warmth \u2014 real warmth, radiating from behind a seal. Something alive in there, or remembering being alive",
         "notice_dc": 0,
-        "keep_effect": "The Eliok House expands when placed on the skerry, becoming a full-sized dwelling of living wood. A small dryad emerges \u2014 a remnant of the Eliok civilization \u2014 and begins tending the gardens. All NPC mood bonuses increase. All NPCs gain +1 loyalty. A new aspect appears on the skerry: 'Memory of the Eliok Lives On.'",
-        "feed_effect": "{seed_name} absorbs the Eliok House and surges with growth. 25 motes flood in. For a moment, you see what {seed_name} sees \u2014 a vision of the great tree the Eliok once tended, stretching across an entire world. Then the vision fades, but {seed_name} remembers.",
+        "keep_effect": "The little house sprouts roots. The steward can plant it by the shelter for two beds. Or plant it by the garden. A dryad will help one crop grow each day. Once it takes root, it stays.",
+        "feed_effect": "{seed_name} gains 25 motes. For a breath, a great tree fills the sky. Then its leaves turn to stars.",
         "originZone": "frozen_wreck"
     },
     "cryogenic_seed_vault": {

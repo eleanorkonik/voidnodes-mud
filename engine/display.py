@@ -125,6 +125,10 @@ def display_room(room, game_state):
     """Display a full room description with contents."""
     room_name(room.name)
     room_desc(room.description)
+    if room.eliok_house:
+        narrate(room.house_text())
+    elif room.id == "skerry_shelter" and game_state.get("house_waits"):
+        narrate("The little Eliok House sits by the door. Its roots curl in the air.")
     if room.id == "ws_shore":
         if game_state.get("basket_raised"):
             narrate("A torn net hangs on the rocks. The pool is still.")
