@@ -183,6 +183,15 @@ def parse(raw_input):
             verb, args = "drop", args[1:]
         elif args[-1:] == ["down"]:
             verb, args = "drop", args[:-1]
+        elif verb == "put" and args[:1] == ["on"]:
+            verb, args = "wear", args[1:]
+        elif verb == "put" and args[-1:] == ["on"]:
+            verb, args = "wear", args[:-1]
+    elif verb == "take":
+        if args[:1] == ["off"]:
+            verb, args = "remove", args[1:]
+        elif args[-1:] == ["off"]:
+            verb, args = "remove", args[:-1]
 
     # Apply aliases
     verb = COMMAND_ALIASES.get(verb, verb)
@@ -190,7 +199,7 @@ def parse(raw_input):
     # Keep articles inside names and leave speech and other commands alone.
     if verb == "look" and args[:1] == ["at"]:
         args = args[1:]
-    if verb in ("look", "take", "drop") and args and args[0] in ("a", "an", "the"):
+    if verb in ("look", "take", "drop", "wear", "remove") and args and args[0] in ("a", "an", "the"):
         args = args[1:]
 
     # Normalize direction args for GO
