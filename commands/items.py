@@ -664,10 +664,14 @@ class ItemsMixin:
                 mood_idx = MOOD_TIERS.index(current_mood) if current_mood in MOOD_TIERS else 1
                 if mood_idx > 0:
                     npc_data["mood"] = MOOD_TIERS[mood_idx - 1]
-                npc_data["loyalty"] = min(10, npc_data.get("loyalty", 0) + 1)
+                old_loyalty = npc_data.get("loyalty", 0)
+                npc_data["loyalty"] = min(10, old_loyalty + 1)
                 display.success(f"You give {item_name} to {npc_data['name']}.")
-                display.npc_speak(npc_data["name"], "This is... remarkable work. Thank you.")
-                display.success(f"  {npc_data['name']}'s mood improves to {npc_data['mood']}. Loyalty +1.")
+                display.npc_speak(npc_data["name"], "Such fine work! Thank you.")
+                if npc_data.get("mood") != current_mood:
+                    display.success(f"  Mood: {npc_data['mood']}.")
+                if npc_data["loyalty"] > old_loyalty:
+                    display.success("  Loyalty +1.")
             else:
                 display.success(f"You give {item_name} to {npc_data['name']}.")
                 display.npc_speak(npc_data["name"], "Thanks. I'll put this to good use.")
