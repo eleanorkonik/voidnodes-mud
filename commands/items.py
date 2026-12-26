@@ -404,6 +404,22 @@ class ItemsMixin:
 
         display.narrate(f"You're not wearing anything called '{target}'.")
 
+    def cmd_eat(self, args):
+        if args[:1] == ["the"]:
+            args = args[1:]
+        if not args:
+            display.error("Eat what?")
+            return
+        target = " ".join(args)
+        if target in ("ration", "rations"):
+            target = "preserved food"
+        char = self.current_character()
+        item_id, item = self._find_entity(char.inventory, target, self.items_db)
+        if not item or item.get("special") != "restore_stress":
+            display.error("You have no food like that in your pack.")
+            return
+        self.cmd_use([item_id])
+
     def cmd_use(self, args):
         if not args:
             display.error("Use what? (USE <item> or USE <item> ON <target>)")
@@ -497,6 +513,9 @@ class ItemsMixin:
         item_id, item = self._find_entity(char.inventory, target, self.items_db)
         if item:
             if item.get("special") == "restore_stress":
+                if not any(char.stress):
+                    display.info("You have no stress. You keep the food.")
+                    return
                 char.clear_stress()
                 char.remove_from_inventory(item_id)
                 display.success(f"You eat the {item['name']}. All stress cleared.")

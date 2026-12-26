@@ -113,7 +113,7 @@
     "preserved_food": {
         "id": "preserved_food",
         "name": "Preserved Food",
-        "description": "Vacuum-sealed rations from the frozen wreck. Ancient but still edible.",
+        "description": "A sealed pack from the ice. Eat it to clear stress.",
         "type": "consumable",
         "aspects": [],
         "mote_value": 1,

@@ -60,6 +60,7 @@ COMMANDS = {
     "done":      {"phases": ["explorer", "steward", "prologue"], "args": "none"},
     "quit":      {"phases": ["explorer", "steward", "prologue"], "args": "none"},
     "greet":     {"phases": ["explorer", "steward", "prologue"], "args": "required"},
+    "eat":       {"phases": ["explorer", "steward"], "args": "required"},
     "use":       {"phases": ["explorer", "steward", "prologue"], "args": "required"},
     "wear":      {"phases": ["explorer", "steward", "prologue"], "args": "required"},
     "remove":    {"phases": ["explorer", "steward", "prologue"], "args": "required"},
