@@ -470,4 +470,4 @@ class StoryMixin:
             display.display_room(room, self.game_context())
 
         print()
-        self.save_game(silent=True)
+        self.try_save(silent=True)
