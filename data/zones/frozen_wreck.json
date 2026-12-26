@@ -1,7 +1,7 @@
 {
     "id": "frozen_wreck",
     "name": "The Frozen Wreck",
-    "description": "An ancient ship of dark, seamless metal, encrusted in blue-white void-ice and glittering with frost. It drifts in eerie silence, its angular hull reflecting cold light. The ice is centuries thick in places, translucent enough to hint at shapes preserved within.",
+    "description": "A dark ship drifts in blue ice. Frost shines on its sides. Shapes wait deep in the ice.",
     "aspect": {"text": "The Cold Preserves What Should Have Been Forgotten", "affinity": ["Will", "Physique"]},
     "difficulty": "hard",
     "scavenge_pool": [
@@ -19,7 +19,7 @@
         {
             "id": "fw_entrance",
             "name": "Ice-Crusted Bow",
-            "description": "The prow of the ancient vessel juts from a mass of blue-white void-ice, its dark metal hull dense and seamless. Frost coats every surface in fine white crystals. The hull is covered in engraved script that catches the light differently depending on the angle \u2014 silver, then gold, then gone. The ice creaks and ticks in the silence.",
+            "description": "The nose of a ship juts out of the ice. Marks run down its side. They shine like gold, then fade. The ice ticks.",
             "zone": "frozen_wreck",
             "exits": {
                 "south": "skerry_landing",
@@ -39,7 +39,7 @@
         {
             "id": "fw_corridor",
             "name": "Frost-Locked Corridor",
-            "description": "A long corridor sheathed in ice so thick the dark metal walls are barely visible beneath. Your breath crystallizes immediately, hanging in white clouds. The ice is milky blue in places, clear as glass in others \u2014 and in the clear patches, dark shapes are suspended mid-motion, their outlines too blurred to identify.",
+            "description": "Ice coats the long hall. Your breath hangs like fog. Dark shapes float in the blue walls. One has its arms held wide.",
             "zone": "frozen_wreck",
             "exits": {
                 "south": "fw_entrance",
@@ -61,7 +61,7 @@
         {
             "id": "fw_observation",
             "name": "Observation Deck",
-            "description": "A domed room walled with panels of translucent crystal, now frosted into translucency. Pale void-light filters through, casting the room in cold blue-grey. The curved ceiling amplifies every sound. A desk near the center is buried under layers of notes, charcoal rubbings, and scraps of metal etched with copied inscriptions.",
+            "description": "Cold light slips through the glass dome. A desk lies under a heap of notes. You hear each breath twice.",
             "zone": "frozen_wreck",
             "exits": {
                 "west": "fw_entrance",
@@ -80,7 +80,7 @@
         {
             "id": "fw_quarters",
             "name": "Crew Quarters",
-            "description": "Rows of alcoves line both walls, receding into dim blue shadow. Each alcove holds a frozen shape \u2014 some curled, some rigid, draped in ice that is thinnest here. In places, the outlines of faces and hands press against the translucent surface. The floor is slick and the silence is total.",
+            "description": "Rows of beds line the walls. A face peers through the ice. A small hand rests against the glass. The floor is slick.",
             "zone": "frozen_wreck",
             "exits": {
                 "south": "fw_observation",
@@ -103,7 +103,7 @@
         {
             "id": "fw_armory",
             "name": "Ancient Armory",
-            "description": "Weapon racks line the walls in orderly rows, but their contents have fused with centuries of ice \u2014 blades and hafts locked into crystalline sheaths. The room is long and low-ceilinged, lit by the ambient glow of the ice itself. One corner has been cleared of frost, a bedroll and small fire-pit set up among the frozen arsenal.",
+            "description": "Blades hang in thick sheets of ice. In one dry spot, a bed roll lies by a ring of burnt stones.",
             "zone": "frozen_wreck",
             "exits": {
                 "south": "fw_corridor",
@@ -123,7 +123,7 @@
         {
             "id": "fw_vault",
             "name": "The Vault",
-            "description": "The deepest chamber, perfectly circular and high-vaulted. The ice here is clear as glass, and through it the walls reveal intricate murals in faded gold and green \u2014 a civilization of tree-like beings, their branching limbs raised in gestures of ceremony or worship. At the center, encased in a pillar of flawless crystal, rests a small structure no larger than two cupped hands \u2014 perfect, ornate, unmistakably a house.",
+            "description": "The room is round. Gold and green paint glows under the ice. Tall trees lift their arms to the sky. Each branch ends in a hand.",
             "zone": "frozen_wreck",
             "exits": {
                 "south": "fw_quarters",
@@ -144,7 +144,7 @@
         {
             "id": "frost_shade",
             "name": "Frost Shade",
-            "description": "A shadow that moves beneath the ice, reaching through with freezing tendrils. It was something once \u2014 crew, passenger, prisoner. Now it's just cold and hunger.",
+            "description": "A shade slips under the ice. Thin arms of frost reach for you.",
             "aspects": [
                 {"text": "Its Touch Burns Cold", "affinity": ["Fight", "Physique"]},
                 {"text": "Reaches Through What Should Be Solid", "affinity": ["Will"]}
@@ -171,7 +171,7 @@
         {
             "id": "swarm_mites",
             "name": "Swarm Mites",
-            "description": "Tiny crystalline insects that swarm in vast numbers. Each one is fragile, but together they can strip metal to the bone.",
+            "description": "A swarm of glass bugs hums. Their jaws can strip a blade to dust.",
             "aspects": [
                 {"text": "Fragile as Spun Glass", "affinity": ["Fight"]},
                 {"text": "Tiny Jaws That Strip Metal Bare", "affinity": ["Fight", "Physique"]}
@@ -194,7 +194,7 @@
         {
             "id": "frost_shade_elder",
             "name": "Frost Shade Elder",
-            "description": "The captain of the frozen wreck, preserved in void-ice for centuries. Its form is massive, translucent, and filled with a terrible cold intelligence. It guards the vault and the Eliok House within.",
+            "description": "The captain stands guard in the ice. You can see right through the ribs. Two cold eyes track each step you take.",
             "aspects": [
                 {"text": "Still Thinks This Ship Is Its Command", "affinity": ["Will"]},
                 {"text": "Centuries of Cold Made It Patient", "affinity": ["Will", "Physique"]},

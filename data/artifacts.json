@@ -197,8 +197,8 @@
             "type": "room",
             "id": "fw_vault"
         },
-        "discovery_text": "The ice splits. A tiny house drops into your hands. Smoke curls from its roof. It smells like home.",
-        "hint_sensory": "warmth \u2014 real warmth, radiating from behind a seal. Something alive in there, or remembering being alive",
+        "discovery_text": "The ice splits. A tiny house sits in the gap. Smoke curls from its roof. It smells like home.",
+        "hint_sensory": "a warm spot in the ice",
         "notice_dc": 0,
         "keep_effect": "The little house sprouts roots. The steward can plant it by the shelter for two beds. Or plant it by the garden. A dryad will help one crop grow each day. Once it takes root, it stays.",
         "feed_effect": "{seed_name} gains 25 motes. For a breath, a great tree fills the sky. Then its leaves turn to stars.",
@@ -224,8 +224,8 @@
             "type": "room",
             "id": "fw_quarters"
         },
-        "discovery_text": "In a frost-sealed cabinet, a capsule sits in a cradle of dark metal. The Cryogenic Seed Vault. When you lift it, the frost cracks and falls away, revealing row after row of tiny preserved specimens. A whole world's worth of growing things, sleeping in the ice.",
-        "hint_sensory": "a sealed chamber \u2014 frost thicker here than anywhere else, as if something inside was worth protecting",
+        "discovery_text": "A dark case rests on a shelf. Tiny seeds sleep in neat rows under the glass.",
+        "hint_sensory": "a thick patch of frost on a shelf",
         "notice_dc": 1,
         "keep_effect": "The Cryogenic Seed Vault's preserved specimens unlock advanced plant varieties for the skerry garden. Rare crops become available. A new aspect appears on the skerry: 'Seeds of a Lost World Take Root.'",
         "feed_effect": "{seed_name} absorbs the Cryogenic Seed Vault whole. 18 motes surge in, carrying the genetic memory of an entire world's flora. {seed_name} shudders, branches spreading wider, and for a moment every leaf on the skerry turns a color that doesn't exist in this void.",
@@ -252,8 +252,8 @@
             "type": "room",
             "id": "fw_armory"
         },
-        "discovery_text": "Mounted on a rack among shattered weapons, a gauntlet of dark alloy still radiates cold. The Frost Condenser. When you lift it, ice crystallizes across your forearm in an intricate lattice \u2014 not painful, protective. The gauntlet knows what it's for.",
-        "hint_sensory": "an intense cold \u2014 focused, deliberate, radiating from a weapons rack like it's guarding something",
+        "discovery_text": "A metal glove hangs on the rack. A drop of water turns to ice on its thumb.",
+        "hint_sensory": "a sharp chill near the blades",
         "notice_dc": 1,
         "keep_effect": "The Frost Condenser sheathes your arm in reactive ice armor. In combat, it absorbs the first hit each encounter. Outside combat, it can shape ice for construction and repair. A new aspect appears: 'Armed With Winter.'",
         "feed_effect": "{seed_name} absorbs the Frost Condenser and the cold hits like a wall. 20 motes pour in, and for a moment {seed_name}'s tendrils crystallize into glass-clear ice before thawing back to living green. The cold is gone, but {seed_name} remembers the shape of it.",
