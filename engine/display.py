@@ -326,7 +326,6 @@ def display_inventory(character, items_db, artifacts_db=None, specimens_db=None)
     header(f"{character.name}'s Inventory")
     if not character.inventory:
         print("  (empty)")
-        return
 
     artifacts_db = artifacts_db or {}
     specimens_db = specimens_db or {}
