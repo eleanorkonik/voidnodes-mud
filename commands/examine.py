@@ -38,6 +38,19 @@ class ExamineMixin:
                     return True
         return False
 
+    def _show_gear(self, item_id, item):
+        """Regular gear has the same feed value in the pack and on the body."""
+        display.header(masterwork.get_display_name(item_id, self.items_db))
+        desc = item.get("masterwork_desc") if masterwork.is_masterwork(item_id) else None
+        display.narrate(desc or item.get("description", ""))
+        if item.get("stat_bonuses"):
+            bonuses = ", ".join(f"+{v} {k}" for k, v in item["stat_bonuses"].items())
+            display.info(f"  Bonuses (if kept): {bonuses}")
+        motes = item.get("mote_value", 0)
+        if motes > 0:
+            unit = "mote" if motes == 1 else "motes"
+            display.info(f"  Worth {motes} {unit} to {self.seed_name}.")
+
     def cmd_look(self, args):
         room = self.current_room()
         if not room:
@@ -168,16 +181,7 @@ class ExamineMixin:
         # Look at item in inventory
         item_id, item = self._find_entity(char.inventory, target, self.items_db)
         if item:
-            name = masterwork.get_display_name(item_id, self.items_db)
-            display.header(name)
-            if masterwork.is_masterwork(item_id) and item.get("masterwork_desc"):
-                display.narrate(f"  {item['masterwork_desc']}")
-            else:
-                display.narrate(f"  {item.get('description', '')}")
-            if item.get("stat_bonuses"):
-                bonuses = ", ".join(f"+{v} {k}" for k, v in item["stat_bonuses"].items())
-                display.info(f"  Bonuses (if kept): {bonuses}")
-            display.info(f"  Mote value (if fed): {item.get('mote_value', 1)}")
+            self._show_gear(item_id, item)
             return
 
         # Look at worn items
@@ -195,8 +199,7 @@ class ExamineMixin:
             return
         item_id, item = self._find_entity(worn_ids, target, self.items_db)
         if item:
-            display.header(item["name"])
-            display.narrate(f"  {item.get('description', '')}")
+            self._show_gear(item_id, item)
             return
 
         # Look at aspect (zone + room)
