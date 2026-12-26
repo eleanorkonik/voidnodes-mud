@@ -124,8 +124,54 @@ _OLD_ELIOK = {
 }
 
 
+# Match only stock clues that named an absent find or implied a pickup.
+_OLD_ICE_CLUES = {
+    "fw_vault": (
+        'The deepest chamber, perfectly circular and high-vaulted. The ice here is clear as '
+        'glass, and through it the walls reveal intricate murals in faded gold and green — a '
+        'civilization of tree-like beings, their branching limbs raised in gestures of ceremony'
+        ' or worship. At the center, encased in a pillar of flawless crystal, rests a small '
+        'structure no larger than two cupped hands — perfect, ornate, unmistakably a house.'
+    ),
+    "frost_shade_elder": (
+        'The captain of the frozen wreck, preserved in void-ice for centuries. Its form is '
+        'massive, translucent, and filled with a terrible cold intelligence. It guards the '
+        'vault and the Eliok House within.'
+    ),
+    "eliok_house": (
+        'The ice splits. A tiny house drops into your hands. Smoke curls from its roof. It '
+        'smells like home.'
+    ),
+    "cryogenic_seed_vault": (
+        'In a frost-sealed cabinet, a capsule sits in a cradle of dark metal. The Cryogenic '
+        'Seed Vault. When you lift it, the frost cracks and falls away, revealing row after row'
+        " of tiny preserved specimens. A whole world's worth of growing things, sleeping in the"
+        ' ice.'
+    ),
+    "frost_condenser": (
+        'Mounted on a rack among shattered weapons, a gauntlet of dark alloy still radiates '
+        'cold. The Frost Condenser. When you lift it, ice crystallizes across your forearm in '
+        "an intricate lattice — not painful, protective. The gauntlet knows what it's for."
+    ),
+}
+
+
+def _refresh_ice_clues(state):
+    wreck = state.get("zones", {}).get("frozen_wreck", {})
+    for group, key in (("rooms", "fw_vault"), ("enemies_data", "frost_shade_elder")):
+        for entry in wreck.get(group, []):
+            if entry.get("id") == key and entry.get("description") == _OLD_ICE_CLUES[key]:
+                stock = load_data_file("zones/frozen_wreck.json")
+                entry["description"] = next(e["description"] for e in stock[group] if e["id"] == key)
+    for key in ("eliok_house", "cryogenic_seed_vault", "frost_condenser"):
+        item = state.get("artifacts", {}).get(key, {})
+        if item.get("discovery_text") == _OLD_ICE_CLUES[key]:
+            item["discovery_text"] = load_data_file("artifacts.json")[key]["discovery_text"]
+
+
 def _migrate_state(state):
     """Migrate old save data to current format."""
+    _refresh_ice_clues(state)
     # Old worlds carry their own copies of room and item text.
     wreck = state.get("zones", {}).get("debris_field", {})
     for room in wreck.get("rooms", []):
