@@ -658,20 +658,30 @@ class ItemsMixin:
             item_name = masterwork.get_display_name(item_id, self.items_db)
 
             if masterwork.is_masterwork(item_id):
-                # Social bonus: mood boost + loyalty
+                # Social bonus: mood boost + loyalty — but only the first masterwork
+                # gift to this recruit each game day. Later gifts that day still move
+                # the work supply into their room; they just don't reward it again
+                # (issue #158). The day lives on the recruit's own data, so the limit
+                # holds across role switches, both players, and reloads.
                 from commands.skerry_mgmt import MOOD_TIERS
-                current_mood = npc_data.get("mood", "content")
-                mood_idx = MOOD_TIERS.index(current_mood) if current_mood in MOOD_TIERS else 1
-                if mood_idx > 0:
-                    npc_data["mood"] = MOOD_TIERS[mood_idx - 1]
-                old_loyalty = npc_data.get("loyalty", 0)
-                npc_data["loyalty"] = min(10, old_loyalty + 1)
-                display.success(f"You give {item_name} to {npc_data['name']}.")
-                display.npc_speak(npc_data["name"], "Such fine work! Thank you.")
-                if npc_data.get("mood") != current_mood:
-                    display.success(f"  Mood: {npc_data['mood']}.")
-                if npc_data["loyalty"] > old_loyalty:
-                    display.success("  Loyalty +1.")
+                day = self.state.get("day", 1)
+                if npc_data.get("last_gift_day") == day:
+                    display.success(f"You give {item_name} to {npc_data['name']}.")
+                    display.npc_speak(npc_data["name"], "Thanks again. I'll keep putting it to good use.")
+                else:
+                    npc_data["last_gift_day"] = day
+                    current_mood = npc_data.get("mood", "content")
+                    mood_idx = MOOD_TIERS.index(current_mood) if current_mood in MOOD_TIERS else 1
+                    if mood_idx > 0:
+                        npc_data["mood"] = MOOD_TIERS[mood_idx - 1]
+                    old_loyalty = npc_data.get("loyalty", 0)
+                    npc_data["loyalty"] = min(10, old_loyalty + 1)
+                    display.success(f"You give {item_name} to {npc_data['name']}.")
+                    display.npc_speak(npc_data["name"], "Such fine work! Thank you.")
+                    if npc_data.get("mood") != current_mood:
+                        display.success(f"  Mood: {npc_data['mood']}.")
+                    if npc_data["loyalty"] > old_loyalty:
+                        display.success("  Loyalty +1.")
             else:
                 display.success(f"You give {item_name} to {npc_data['name']}.")
                 display.npc_speak(npc_data["name"], "Thanks. I'll put this to good use.")
