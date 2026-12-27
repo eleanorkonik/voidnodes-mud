@@ -12,12 +12,9 @@ stat (like the kept game terms aspect/mote), so it stays.
 
 Uses a private save folder and never touches a player's world.
 """
-import tempfile
 import unittest
-from pathlib import Path
-from unittest.mock import patch
 
-from engine import save, subtasks
+from engine import subtasks
 
 # id -> the exact grade-3 description this test pins.
 EXPECTED = {
@@ -34,13 +31,6 @@ BANNED = ("morale", "yield", "trinkets", "processed", "rarer", "organize")
 
 
 class Grade3TaskTextTests(unittest.TestCase):
-    def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        slots = patch.object(save, "SAVE_DIR", Path(tmp.name))
-        slots.start()
-        self.addCleanup(slots.stop)
-
     def _descriptions(self):
         # communal and salvage are the two steward task rooms.
         defs = subtasks.get_subtasks_for_role("communal") + \
