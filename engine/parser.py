@@ -44,6 +44,8 @@ COMMAND_ALIASES = {
     "offer": "give",
     "investigate": "scavenge",
     "search": "scavenge",
+    "sift": "root", "delve": "root", "pry": "root", "uncover": "root",
+    "excavate": "root", "scratch": "root",
 }
 
 # All recognized commands and which phase they're valid in
@@ -82,6 +84,7 @@ COMMANDS = {
     "exploit":   {"args": "required"},
     "concede":   {"args": "none"},
     "scavenge":  {"args": "none"},
+    "root":      {"args": "optional"},
     "probe":     {"args": "required"},
     "feed":      {"args": "required"},
     "keep":      {"args": "required"},

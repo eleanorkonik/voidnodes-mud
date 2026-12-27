@@ -152,6 +152,110 @@ class MovementMixin:
             display.seed_speak("Seek a light by its words.")
         print(f"  {display.DIM}(It costs 1 mote to go. Home is free. {self.seed_name} has {self.seed.motes}.){display.RESET}")
 
+    # ── Return-trip hidden cache (#141) ──────────────────────────
+
+    def _record_zone_visit(self, zone_id):
+        """Count an explorer outing to a zone, so a return trip can offer a hidden cache."""
+        if zone_id == "skerry":
+            return
+        visits = self.state.setdefault("zone_visits", {})
+        visits[zone_id] = visits.get(zone_id, 0) + 1
+
+    def _cache_available(self, zone_id):
+        """A hidden cache waits from the second outing to a zone until it is found or cleared."""
+        if zone_id == "skerry":
+            return False
+        if self._is_zone_depleted(zone_id):
+            return False
+        if self.state.get("zone_visits", {}).get(zone_id, 0) < 2:
+            return False
+        return zone_id not in self.state.get("zone_cache_found", [])
+
+    def _present_hidden_cache(self, room):
+        """Offer a hidden cache on a return outing, at the risk of one stress.
+
+        Runs after the existing passive Notice check on explorer arrival, and never
+        in combat. The full offer is shown the first time; later outings get a short
+        reminder, so a player who ignored it can still reach for it with ROOT.
+        """
+        if self.state["current_phase"] != "explorer":
+            return
+        if self.in_combat or self.in_recruit or self.in_social_encounter or self.in_compel:
+            return
+        zone_id = room.zone
+        if not self._cache_available(zone_id):
+            return
+        offered = self.state.setdefault("zone_cache_offered", [])
+        if zone_id not in offered:
+            offered.append(zone_id)
+            print()
+            display.narrate("You know this place now. A hidden hollow hums underfoot — prying it open risks one stress.")
+            display.narrate("Root around to reach for it, or leave it be.")
+            self._log_event("hidden_cache_offered", comic_weight=3, zone=zone_id)
+        else:
+            print()
+            display.narrate("The hidden hollow here still waits — prying it open still risks one stress. Root to try, or leave it.")
+
+    def _finalize_cache_consequence(self, severity):
+        """Name the fresh 'Pending' consequence a failed dig leaves at a full stress track."""
+        for i, entry in enumerate(self.explorer.consequences.get(severity, [])):
+            if entry.get("text") == "Pending":
+                entry["text"] = "A slip at the hidden hollow"
+                self._record_consequence("explorer", severity, i, entry["text"])
+                return
+
+    def cmd_root(self, args):
+        """ROOT — pry open a hidden cache on a return trip, at the risk of one stress."""
+        if self.state["current_phase"] != "explorer":
+            self._wrong_phase_narrate("explorer", "rooting for a hidden cache")
+            return
+        if self.in_combat or self.in_recruit or self.in_social_encounter:
+            display.error("Not now. See to what's in front of you.")
+            return
+        room = self.current_room()
+        if not room:
+            return
+        zone_id = room.zone
+        if zone_id == "skerry":
+            display.narrate("There's no hidden hollow here worth the risk.")
+            return
+        if not self._cache_available(zone_id):
+            display.narrate("Nothing here rewards a careful dig.")
+            return
+
+        display.narrate("You brace — prying it open risks one stress.")
+        notice_val = self.explorer.get_skill("Notice")
+        total, shifts, dice_result = dice.skill_check(notice_val, 2)
+        print(f"  Notice: {dice.roll_description(dice_result, notice_val, 'Notice')} vs DC 2")
+
+        if shifts >= 0:
+            zone = self.state["zones"].get(zone_id, {})
+            possible_loot = zone.get("scavenge_pool", ["metal_scraps", "torn_fabric", "wire"])
+            found = random.choice(possible_loot)
+            item_info = self.items_db.get(found, {})
+            specimen_info = self.specimens_db.get(found)
+            found_name = specimen_info["name"] if specimen_info else item_info.get("name", found)
+            found_suffix = " (specimen)" if specimen_info else ""
+            if self._can_take_item(self.explorer, found, allow_overflow=False):
+                self.explorer.add_to_inventory(found)
+                display.success(f"  The hollow gives — {found_name}!{found_suffix}")
+            else:
+                room.add_item(found)
+                display.success(f"  The hollow gives — {found_name}!{found_suffix}")
+                display.narrate("  But your pack is full. You set it at your feet.")
+            self.state.setdefault("zone_cache_found", []).append(zone_id)
+            self._log_event("hidden_cache_found", comic_weight=4, item=found, zone=zone_id)
+        else:
+            if self.explorer.is_taken_out():
+                display.warning("  Your hand slips. You're bruised all over — this opens an old wound.")
+            else:
+                display.warning("  Your hand slips — a jolt of pain. One stress.")
+            taken_out, severity = self.explorer.apply_damage(1)
+            if severity:
+                self._finalize_cache_consequence(severity)
+            stress_str = "".join("[X]" if s else "[ ]" for s in self.explorer.stress)
+            display.info(f"  Stress: {stress_str}")
+            self._log_event("hidden_cache_failed", comic_weight=3, zone=zone_id)
 
     def _match_zone_by_aspect(self, keywords, room):
         """Match player keywords against zone aspects of reachable crossings.
@@ -302,6 +406,10 @@ class MovementMixin:
             self._on_room_enter(target_room)
         else:
             self._check_passive_artifact_discovery(target_room)
+
+        if phase == "explorer" and target_room.zone != "skerry":
+            self._record_zone_visit(target_room.zone)
+            self._present_hidden_cache(target_room)
 
     def _steward_seek(self, args):
         """SEEK for steward — travel to beaconed zones or return home."""
@@ -456,6 +564,10 @@ class MovementMixin:
                 self._on_room_enter(target_room)
             else:
                 self._check_passive_artifact_discovery(target_room)
+
+            if self.state["current_phase"] == "explorer" and target_room.zone != "skerry":
+                self._record_zone_visit(target_room.zone)
+                self._present_hidden_cache(target_room)
             return
 
         # Multiple crossings — show what the seed senses and prompt SEEK
