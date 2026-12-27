@@ -1,0 +1,140 @@
+{
+  "id": "grass_span",
+  "name": "Grass Span",
+  "biome": "mountain gorge",
+  "trail": "Old roads",
+  "landing_clue": "Grass Span — Two cliff tops drift apart.",
+  "aspect": {
+    "text": "Grass Span",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "grass_span_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "grass_span_start"
+    ],
+    [
+      0,
+      2,
+      "grass_span_side"
+    ],
+    [
+      1,
+      1,
+      "grass_span_hub"
+    ],
+    [
+      1,
+      0,
+      "grass_span_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "grass_span_start",
+      "name": "The Loose Bank",
+      "description": "Two cliff tops drift apart. A bridge of grass strains between them.",
+      "exits": {
+        "west": "grass_span_hub",
+        "north": "grass_span_side",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "grass_span_side",
+      "name": "The Knot School",
+      "description": "A small model spans two stools. Pull one end hard and the far stool tips. Two small turns lift the span.",
+      "exits": {
+        "south": "grass_span_start"
+      },
+      "items": [
+        "plant_fiber"
+      ]
+    },
+    {
+      "id": "grass_span_hub",
+      "name": "The Drum",
+      "description": "Each bank has a winch. Each crew has an ear pressed to the rope.",
+      "exits": {
+        "east": "grass_span_start"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:grass_span",
+          "target": "grass_span_end",
+          "locked_desc": "What beat will lift the bridge?"
+        }
+      }
+    },
+    {
+      "id": "grass_span_end",
+      "name": "The Far Mat",
+      "description": "A feast for both crews waits on a mat. A bowl of soup still sways.",
+      "exits": {
+        "east": "grass_span_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "What beat will lift the bridge?",
+    "steps": [
+      {
+        "room": "grass_span_hub",
+        "question": "What beat will lift the bridge?",
+        "prompt": "One long roll calls this crew alone. Two taps call both banks.",
+        "answers": [
+          "two taps",
+          "tap twice",
+          "two",
+          "both",
+          "both banks"
+        ],
+        "misses": [
+          "one roll",
+          "long roll",
+          "one",
+          "roll"
+        ],
+        "miss_text": "The far bank dips. A shout comes up the gorge.",
+        "details": {
+          "winch": "Each turn winds in a hand of slack.",
+          "rope": "Each turn winds in a hand of slack."
+        },
+        "hint": "Try the trick with the two stools.",
+        "success": "Tap. Tap. Four hands turn at once. The bridge lifts clear."
+      }
+    ],
+    "after": "The crews meet in the middle with bowls of hot soup."
+  },
+  "artifact": {
+    "id": "grass_span_find",
+    "name": "Grass Spindle",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "grass_span_end"
+    },
+    "hint_sensory": "grass spindle",
+    "notice_dc": -10,
+    "discovery_text": "You find the grass spindle. Fine blades twist into cord as it spins.",
+    "mote_value": 10,
+    "feed_effect": "Grass binds two roots into one. +10 motes.",
+    "keep_items": [
+      "rope",
+      "wire"
+    ],
+    "keep_effect": "You set the grass spindle on the pad. The crew trades you a rope and wire.",
+    "description": "Fine blades twist into cord as it spins. Keep it for a rope and wire. Or feed it for 10 motes."
+  }
+}

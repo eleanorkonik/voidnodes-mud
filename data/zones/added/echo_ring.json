@@ -1,0 +1,137 @@
+{
+  "id": "echo_ring",
+  "name": "Echo Ring",
+  "biome": "dry hills",
+  "trail": "Old roads",
+  "landing_clue": "Echo Ring — A stone ring spins in the dark.",
+  "aspect": {
+    "text": "Echo Ring",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "echo_ring_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "echo_ring_start"
+    ],
+    [
+      1,
+      2,
+      "echo_ring_side"
+    ],
+    [
+      1,
+      1,
+      "echo_ring_hub"
+    ],
+    [
+      2,
+      1,
+      "echo_ring_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "echo_ring_start",
+      "name": "Gate of Cheers",
+      "description": "A stone ring spins in the dark. The game is over. The cheers will not stop.",
+      "exits": {
+        "south": "echo_ring_hub",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "echo_ring_side",
+      "name": "Back Row",
+      "description": "Three arches bear a claw, a cup and a horn. Light shines through two. Dust spills from the horn.",
+      "exits": {
+        "west": "echo_ring_hub"
+      },
+      "items": [
+        "plant_fiber"
+      ]
+    },
+    {
+      "id": "echo_ring_hub",
+      "name": "The Split Stand",
+      "description": "A crowd of feet with no legs drums on the steps. Two lines jam at the claw.",
+      "exits": {
+        "north": "echo_ring_start",
+        "east": "echo_ring_side"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:echo_ring",
+          "target": "echo_ring_end",
+          "locked_desc": "Where can the second line go?"
+        }
+      }
+    },
+    {
+      "id": "echo_ring_end",
+      "name": "The Street",
+      "description": "A small boy made of dust still waves his flag.",
+      "exits": {
+        "north": "echo_ring_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Where can the second line go?",
+    "steps": [
+      {
+        "room": "echo_ring_hub",
+        "question": "Where can the second line go?",
+        "prompt": "A guard lifts two flags. One bears a cup. One bears a horn.",
+        "answers": [
+          "cup",
+          "cup flag",
+          "wave cup",
+          "raise cup"
+        ],
+        "misses": [
+          "horn",
+          "horn flag"
+        ],
+        "miss_text": "Stone falls from the horn. The front row backs up.",
+        "details": {
+          "flags": "His first flag still points at the claw.",
+          "guard": "His first flag still points at the claw."
+        },
+        "hint": "Find the free arch with light behind it.",
+        "success": "The cup flag snaps. Half the feet swing round. The steps clear."
+      }
+    ],
+    "after": "One pair of feet runs back for a flag."
+  },
+  "artifact": {
+    "id": "echo_ring_find",
+    "name": "Bronze Ticket",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "echo_ring_end"
+    },
+    "hint_sensory": "bronze ticket",
+    "notice_dc": -10,
+    "discovery_text": "You find the bronze ticket. Two feet race around its rim.",
+    "mote_value": 7,
+    "feed_effect": "A roar rolls through the roots. +7 motes.",
+    "keep_items": [
+      "rope",
+      "wire"
+    ],
+    "keep_effect": "You set the bronze ticket on the pad. The crew trades you a rope and wire.",
+    "description": "Two feet race around its rim. Keep it for a rope and wire. Or feed it for 7 motes."
+  }
+}

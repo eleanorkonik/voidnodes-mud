@@ -1,0 +1,139 @@
+{
+  "id": "deep_rut",
+  "name": "Deep Rut",
+  "biome": "oak wood",
+  "trail": "Old roads",
+  "landing_clue": "Deep Rut — A cart hangs over the end of a road.",
+  "aspect": {
+    "text": "Deep Rut",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "deep_rut_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "deep_rut_start"
+    ],
+    [
+      2,
+      2,
+      "deep_rut_side"
+    ],
+    [
+      1,
+      1,
+      "deep_rut_hub"
+    ],
+    [
+      0,
+      1,
+      "deep_rut_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "deep_rut_start",
+      "name": "The Broken Crown",
+      "description": "A cart hangs over the end of a road. Its load of stones floats on ahead.",
+      "exits": {
+        "north": "deep_rut_hub",
+        "east": "deep_rut_side",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "deep_rut_side",
+      "name": "The Cut",
+      "description": "A layer of slim white blocks rests on great black slabs. Cart wheels wore two grooves in the slabs long ago.",
+      "exits": {
+        "west": "deep_rut_start"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "deep_rut_hub",
+      "name": "The Soft Bend",
+      "description": "New white stones sink into the mud. The cart horse paws at the ground.",
+      "exits": {
+        "south": "deep_rut_start"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:deep_rut",
+          "target": "deep_rut_end",
+          "locked_desc": "What will bear the cart?"
+        }
+      }
+    },
+    {
+      "id": "deep_rut_end",
+      "name": "The Mile Post",
+      "description": "A stone hand points to a town long gone. A sparrow nests in its palm.",
+      "exits": {
+        "south": "deep_rut_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "What will bear the cart?",
+    "steps": [
+      {
+        "room": "deep_rut_hub",
+        "question": "What will bear the cart?",
+        "prompt": "The driver offers a shovel. Dig down or pile more stone on top?",
+        "answers": [
+          "dig",
+          "dig down",
+          "down",
+          "shovel"
+        ],
+        "misses": [
+          "pile",
+          "pile stone",
+          "pile more stone",
+          "top"
+        ],
+        "miss_text": "The pile sinks. Something hard knocks below.",
+        "details": {
+          "mud": "A black lip of stone pokes through the mud.",
+          "shovel": "A black lip of stone pokes through the mud."
+        },
+        "hint": "Where did the first carts run?",
+        "success": "You clear the mud from two old ruts. The wheels catch. The cart rolls on."
+      }
+    ],
+    "after": "Two dark lines lead out of the mire."
+  },
+  "artifact": {
+    "id": "deep_rut_find",
+    "name": "Road Fang",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "deep_rut_end"
+    },
+    "hint_sensory": "road fang",
+    "notice_dc": -10,
+    "discovery_text": "You find the road fang. A wedge of black stone bites into clay.",
+    "mote_value": 8,
+    "feed_effect": "A path of stone winds out from the seed. +8 motes.",
+    "keep_items": [
+      "basic_tools",
+      "metal_scraps"
+    ],
+    "keep_effect": "You set the road fang on the pad. The crew trades you tools and scrap.",
+    "description": "A wedge of black stone bites into clay. Keep it for tools and scrap. Or feed it for 8 motes."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "clay_throat",
+  "name": "Clay Throat",
+  "biome": "river plain",
+  "trail": "Water works",
+  "landing_clue": "Clay Throat — A street of packed earth floats above a brown river.",
+  "aspect": {
+    "text": "Clay Throat",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "clay_throat_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "clay_throat_start"
+    ],
+    [
+      1,
+      0,
+      "clay_throat_side"
+    ],
+    [
+      1,
+      1,
+      "clay_throat_hub"
+    ],
+    [
+      0,
+      1,
+      "clay_throat_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "clay_throat_start",
+      "name": "The Wet Street",
+      "description": "A street of packed earth floats above a brown river. Rain has found a way up.",
+      "exits": {
+        "north": "clay_throat_hub",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "clay_throat_side",
+      "name": "Pot Lane",
+      "description": "A potter taps the road. Solid ground goes thud. A hollow run of tiles sings from the kiln to the well.",
+      "exits": {
+        "east": "clay_throat_hub"
+      },
+      "items": [
+        "resin"
+      ]
+    },
+    {
+      "id": "clay_throat_hub",
+      "name": "The Puddle",
+      "description": "Water wells up under two slabs. One rings. One gives a dull thump.",
+      "exits": {
+        "south": "clay_throat_start",
+        "west": "clay_throat_side"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:clay_throat",
+          "target": "clay_throat_end",
+          "locked_desc": "Which slab hides the drain?"
+        }
+      }
+    },
+    {
+      "id": "clay_throat_end",
+      "name": "The Tile Mouth",
+      "description": "Red clay pipes poke through the torn edge of the street.",
+      "exits": {
+        "south": "clay_throat_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which slab hides the drain?",
+    "steps": [
+      {
+        "room": "clay_throat_hub",
+        "question": "Which slab hides the drain?",
+        "prompt": "A hook fits the dull slab or the one that rings.",
+        "answers": [
+          "ring",
+          "ringing",
+          "ringing slab",
+          "one that rings",
+          "lift ringing slab"
+        ],
+        "misses": [
+          "dull",
+          "dull slab",
+          "thump"
+        ],
+        "miss_text": "Solid clay. The puddle laps at your toes.",
+        "details": {
+          "hook": "A thin song runs under your feet toward the kiln.",
+          "slabs": "A thin song runs under your feet toward the kiln."
+        },
+        "hint": "Trace the sound of the pipes.",
+        "success": "You lift the slab and pull out a nest of reeds. Rain plunges down."
+      }
+    ],
+    "after": "A dry stripe crosses the street. The tiles hum below."
+  },
+  "artifact": {
+    "id": "clay_throat_find",
+    "name": "Clay Whistle",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "clay_throat_end"
+    },
+    "hint_sensory": "clay whistle",
+    "notice_dc": -10,
+    "discovery_text": "You find the clay whistle. A drop of water makes it sing.",
+    "mote_value": 7,
+    "feed_effect": "The seed whistles for rain. +7 motes.",
+    "keep_items": [
+      "water_filter",
+      "resin"
+    ],
+    "keep_effect": "You set the clay whistle on the pad. The crew trades you a water filter and resin.",
+    "description": "A drop of water makes it sing. Keep it for a water filter and resin. Or feed it for 7 motes."
+  }
+}

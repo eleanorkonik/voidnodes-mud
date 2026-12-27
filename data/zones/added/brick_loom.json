@@ -1,0 +1,138 @@
+{
+  "id": "brick_loom",
+  "name": "Brick Loom",
+  "biome": "river plain",
+  "trail": "Old roads",
+  "landing_clue": "Brick Loom — A neat row of houses ends halfway through a bed.",
+  "aspect": {
+    "text": "Brick Loom",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "brick_loom_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "brick_loom_start"
+    ],
+    [
+      0,
+      1,
+      "brick_loom_side"
+    ],
+    [
+      1,
+      1,
+      "brick_loom_hub"
+    ],
+    [
+      1,
+      2,
+      "brick_loom_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "brick_loom_start",
+      "name": "The Long Block",
+      "description": "A neat row of houses ends halfway through a bed. A toy cart rolls out.",
+      "exits": {
+        "east": "brick_loom_hub",
+        "west": "skerry_landing"
+      }
+    },
+    {
+      "id": "brick_loom_side",
+      "name": "The Yard",
+      "description": "Each row of bricks hides the seams below it. One loose row lines up seam on seam. Two wheel marks end there.",
+      "exits": {
+        "south": "brick_loom_hub"
+      },
+      "items": [
+        "torn_fabric"
+      ]
+    },
+    {
+      "id": "brick_loom_hub",
+      "name": "The Cart Stop",
+      "description": "A wheel sits deep in a crack. A brick slides back and forth in its bed.",
+      "exits": {
+        "west": "brick_loom_start",
+        "north": "brick_loom_side"
+      },
+      "locked_exits": {
+        "east": {
+          "condition": "solved:brick_loom",
+          "target": "brick_loom_end",
+          "locked_desc": "How far should the row slide?"
+        }
+      }
+    },
+    {
+      "id": "brick_loom_end",
+      "name": "The Toy Shop",
+      "description": "Tiny carts line the sill. Each holds one grain of rice.",
+      "exits": {
+        "west": "brick_loom_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "How far should the row slide?",
+    "steps": [
+      {
+        "room": "brick_loom_hub",
+        "question": "How far should the row slide?",
+        "prompt": "A peg fits at half a brick or a whole brick.",
+        "answers": [
+          "half",
+          "half brick",
+          "half a brick",
+          "slide half"
+        ],
+        "misses": [
+          "whole",
+          "whole brick",
+          "full brick"
+        ],
+        "miss_text": "The seams meet again. The wheel drops back in.",
+        "details": {
+          "seams": "A crack runs straight down through two rows.",
+          "row": "A crack runs straight down through two rows."
+        },
+        "hint": "Cover the join with the middle of a brick.",
+        "success": "The peg sinks home. The crack stops short. The cart bumps past."
+      }
+    ],
+    "after": "The toy cart makes a slow lap round your feet."
+  },
+  "artifact": {
+    "id": "brick_loom_find",
+    "name": "Brick Mold",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "brick_loom_end"
+    },
+    "hint_sensory": "brick mold",
+    "notice_dc": -10,
+    "discovery_text": "You find the brick mold. A row of tiny teeth marks the edge.",
+    "mote_value": 8,
+    "feed_effect": "Red steps spiral up the trunk. +8 motes.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "The brick mold lends a hand."
+    },
+    "keep_effect": "You give the brick mold a spot by the tools. You get +1 on a craft roll at home each day.",
+    "description": "A row of tiny teeth marks the edge. Keep it for +1 on a craft roll at home each day. Or feed it for 8 motes."
+  }
+}

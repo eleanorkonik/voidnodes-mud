@@ -1,0 +1,139 @@
+{
+  "id": "cloud_cups",
+  "name": "Cloud Cups",
+  "biome": "high mountains",
+  "trail": "Water works",
+  "landing_clue": "Cloud Cups — Half a peak hangs in a cloud.",
+  "aspect": {
+    "text": "Cloud Cups",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "cloud_cups_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "cloud_cups_start"
+    ],
+    [
+      0,
+      0,
+      "cloud_cups_side"
+    ],
+    [
+      1,
+      1,
+      "cloud_cups_hub"
+    ],
+    [
+      2,
+      1,
+      "cloud_cups_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "cloud_cups_start",
+      "name": "The Cloud Step",
+      "description": "Half a peak hangs in a cloud. Water falls from bowl to bowl.",
+      "exits": {
+        "south": "cloud_cups_hub",
+        "west": "cloud_cups_side",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "cloud_cups_side",
+      "name": "The Goat Path",
+      "description": "From the top down the bowls bear a sun, a fox, a bird and a star. A goat drinks at the fox. Dust fills the bird.",
+      "exits": {
+        "east": "cloud_cups_start"
+      },
+      "items": [
+        "resin"
+      ]
+    },
+    {
+      "id": "cloud_cups_hub",
+      "name": "The Last Pool",
+      "description": "A dry star shines through a bed of salt. A cord leads to each spout.",
+      "exits": {
+        "north": "cloud_cups_start"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:cloud_cups",
+          "target": "cloud_cups_end",
+          "locked_desc": "Which bowl first went dry?"
+        }
+      }
+    },
+    {
+      "id": "cloud_cups_end",
+      "name": "The Mist Seat",
+      "description": "A rainbow curls round a seat cut for two.",
+      "exits": {
+        "north": "cloud_cups_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which bowl first went dry?",
+    "steps": [
+      {
+        "room": "cloud_cups_hub",
+        "question": "Which bowl first went dry?",
+        "prompt": "The keeper tugs at the star cord. No luck. The fox and bird cords hang free.",
+        "answers": [
+          "bird",
+          "bird cord",
+          "pull bird cord",
+          "pull bird"
+        ],
+        "misses": [
+          "fox",
+          "fox cord",
+          "star",
+          "star cord"
+        ],
+        "miss_text": "The goat shakes its wet chin. The next bowl stays dry.",
+        "details": {
+          "cords": "Each cord clears the pipe that fills its bowl.",
+          "spout": "Each cord clears the pipe that fills its bowl."
+        },
+        "hint": "Follow the water down from the wet fox.",
+        "success": "A plug of moss pops out. The bird sings. The star fills."
+      }
+    ],
+    "after": "The goat has four pools to choose from."
+  },
+  "artifact": {
+    "id": "cloud_cups_find",
+    "name": "Mist Ladle",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "cloud_cups_end"
+    },
+    "hint_sensory": "mist ladle",
+    "notice_dc": -10,
+    "discovery_text": "You find the mist ladle. Fog turns to drops in its bowl.",
+    "mote_value": 9,
+    "feed_effect": "A fine mist falls on four new leaves. +9 motes.",
+    "keep_items": [
+      "water_filter",
+      "resin"
+    ],
+    "keep_effect": "You set the mist ladle on the pad. The crew trades you a water filter and resin.",
+    "description": "Fog turns to drops in its bowl. Keep it for a water filter and resin. Or feed it for 9 motes."
+  }
+}
