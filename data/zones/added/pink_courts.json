@@ -1,0 +1,164 @@
+{
+  "id": "pink_courts",
+  "name": "Pink Courts",
+  "biome": "coral port",
+  "trail": "Shore trade",
+  "landing_clue": "Pink Courts — A slice of warm sea fits under the town.",
+  "aspect": {
+    "text": "Pink Courts",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "pink_courts_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "pink_courts_start"
+    ],
+    [
+      2,
+      1,
+      "pink_courts_side"
+    ],
+    [
+      1,
+      1,
+      "pink_courts_hub"
+    ],
+    [
+      1,
+      0,
+      "pink_courts_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "pink_courts_start",
+      "name": "The Rose Port",
+      "description": "A slice of warm sea fits under the town. Pink coral blocks hold the last red light of day. A mason sits in the dust with her hands tied.",
+      "exits": {
+        "west": "pink_courts_hub",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "pink_courts_side",
+      "name": "The Pole Yard",
+      "description": "Six straight mangrove poles lie in six grooves. Each is four paces long. Each has lime on both ends. A pink scar runs down the middle of the yard.",
+      "exits": {
+        "north": "pink_courts_hub"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "pink_courts_hub",
+      "name": "The Roof Trial",
+      "description": "One room stands open to the stars. It is eight paces wide. A child points at two rows of holes high in the pink walls.",
+      "exits": {
+        "east": "pink_courts_start",
+        "south": "pink_courts_side"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:pink_courts",
+          "target": "pink_courts_end",
+          "locked_desc": "Who took half the roof?"
+        }
+      }
+    },
+    {
+      "id": "pink_courts_end",
+      "name": "The Small Court",
+      "description": "A breeze smells of cloves. Boats no bigger than a bowl ride the tide in a pool of pink stone.",
+      "exits": {
+        "east": "pink_courts_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Who took half the roof?",
+    "steps": [
+      {
+        "room": "pink_courts_hub",
+        "question": "Who took half the roof?",
+        "prompt": "The guard holds up a short pole. “She cut them all in half!” The mason shakes her head. Were the poles cut or whole?",
+        "answers": [
+          "whole",
+          "uncut",
+          "whole poles",
+          "no one",
+          "nobody"
+        ],
+        "misses": [
+          "cut",
+          "half",
+          "mason"
+        ],
+        "miss_text": "The guard lays two poles end to end. Both ends in the middle bear old lime.",
+        "details": {
+          "holes": "The tip of each pole still has bark. Its end sat on stone.",
+          "poles": "The tip of each pole still has bark. Its end sat on stone.",
+          "pole": "The tip of each pole still has bark. Its end sat on stone."
+        },
+        "hint": "What would be on a fresh cut?",
+        "success": "The guard rubs the lime. “Then what held up the ends?” He lets her hands go."
+      },
+      {
+        "room": "pink_courts_hub",
+        "question": "What stood on the pink scar?",
+        "prompt": "The mason sets out a small arch, a wall and a tall post. There are six holes on each side. Which piece fits the scar?",
+        "answers": [
+          "wall",
+          "cross wall",
+          "middle wall",
+          "build wall",
+          "replace wall"
+        ],
+        "misses": [
+          "post",
+          "arch",
+          "tall post"
+        ],
+        "miss_text": "One pair rests on the post. Five pairs fall.",
+        "details": {
+          "scar": "A straight row of pale blocks lies just under the dust. It runs the full length of the floor.",
+          "floor": "A straight row of pale blocks lies just under the dust. It runs the full length of the floor."
+        },
+        "hint": "How many rooms could each be four paces wide?",
+        "success": "She stands the wall on the scar. Two roofs fit. In the hush a boy says, “We took those stones for the well.”"
+      }
+    ],
+    "after": "The mason is free. The guard takes her place on the ground. He draws two small rooms in the dust."
+  },
+  "artifact": {
+    "id": "pink_courts_find",
+    "name": "Rose Plumb",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "pink_courts_end"
+    },
+    "hint_sensory": "rose plumb",
+    "notice_dc": -10,
+    "discovery_text": "You find the rose plumb. A lump of pink stone swings on a red thread.",
+    "mote_value": 18,
+    "feed_effect": "A pink ring of stone cups the new roots. +18 motes.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The rose plumb lends a hand."
+    },
+    "keep_effect": "You give the rose plumb a spot by the tools. You get +1 on an upgrade roll at home each day.",
+    "description": "A lump of pink stone swings on a red thread. Keep it for +1 on an upgrade roll at home each day. Or feed it for 18 motes."
+  }
+}

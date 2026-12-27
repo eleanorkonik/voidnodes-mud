@@ -1,0 +1,160 @@
+{
+  "id": "reed_teeth",
+  "name": "Reed Teeth",
+  "biome": "tidal creek",
+  "trail": "Shore trade",
+  "landing_clue": "Reed Teeth — A creek winds out of the dark and pours back in.",
+  "aspect": {
+    "text": "Reed Teeth",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "reed_teeth_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "reed_teeth_start"
+    ],
+    [
+      2,
+      2,
+      "reed_teeth_side"
+    ],
+    [
+      1,
+      1,
+      "reed_teeth_hub"
+    ],
+    [
+      0,
+      1,
+      "reed_teeth_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "reed_teeth_start",
+      "name": "The Bent Creek",
+      "description": "A creek winds out of the dark and pours back in. A child stands in a dry fish trap with a wet net.",
+      "exits": {
+        "north": "reed_teeth_hub",
+        "east": "reed_teeth_side",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "reed_teeth_side",
+      "name": "The Mud Fan",
+      "description": "Fine lines in the mud form a V. Small fish hug the bank. Deep marks from big tails point out to sea. The tide is on its way out.",
+      "exits": {
+        "west": "reed_teeth_start"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "reed_teeth_hub",
+      "name": "The Two Gates",
+      "description": "Stakes run from bank to bank. One trap mouth faces the sea. The other faces the creek. Both baskets are bare.",
+      "exits": {
+        "south": "reed_teeth_start"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:reed_teeth",
+          "target": "reed_teeth_end",
+          "locked_desc": "Which mouth will fill on the ebb?"
+        }
+      }
+    },
+    {
+      "id": "reed_teeth_end",
+      "name": "The Fish Run",
+      "description": "Small silver backs slip through the gaps. The reeds bow all at once as a big fish turns.",
+      "exits": {
+        "south": "reed_teeth_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which mouth will fill on the ebb?",
+    "steps": [
+      {
+        "room": "reed_teeth_hub",
+        "question": "Which mouth will fill on the ebb?",
+        "prompt": "A float drifts from the creek to the sea. Turn the basket mouth to the creek or the sea.",
+        "answers": [
+          "creek",
+          "upstream",
+          "face creek",
+          "turn to creek",
+          "creek mouth"
+        ],
+        "misses": [
+          "sea",
+          "downstream",
+          "sea mouth"
+        ],
+        "miss_text": "The float taps the back of the basket and slips past.",
+        "details": {
+          "float": "Fish travel with the float. The basket has one open end.",
+          "basket": "Fish travel with the float. The basket has one open end."
+        },
+        "hint": "Which way is the water coming from?",
+        "success": "The float bumps into the basket. Small fry crowd in behind it."
+      },
+      {
+        "room": "reed_teeth_hub",
+        "question": "What can get the fry out?",
+        "prompt": "A wide comb and a fine comb lean on the bank. Both fit the basket floor.",
+        "answers": [
+          "wide",
+          "wide comb",
+          "wide gaps"
+        ],
+        "misses": [
+          "fine",
+          "fine comb"
+        ],
+        "miss_text": "A tiny fin sticks fast. The child sets it free.",
+        "details": {
+          "comb": "A big fish is as wide as your fist. A fry fits between two fingers.",
+          "fry": "A big fish is as wide as your fist. A fry fits between two fingers."
+        },
+        "hint": "Leave a gap a small fish can swim through.",
+        "success": "The fry dart out. One fat fish stays. The child lets out a whoop."
+      }
+    ],
+    "after": "A line of fry slips past the stakes. There will be fish here next year."
+  },
+  "artifact": {
+    "id": "reed_teeth_find",
+    "name": "Reed Gauge",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "reed_teeth_end"
+    },
+    "hint_sensory": "reed gauge",
+    "notice_dc": -10,
+    "discovery_text": "You find the reed gauge. Two teeth fit the width of a young fish.",
+    "mote_value": 12,
+    "feed_effect": "Shoots spring up like stakes in a stream. +12 motes.",
+    "keep_items": [
+      "preserved_food",
+      "preserved_food"
+    ],
+    "keep_effect": "You set the reed gauge on the pad. The crew trades you two packs of food.",
+    "description": "Two teeth fit the width of a young fish. Keep it for two packs of food. Or feed it for 12 motes."
+  }
+}
