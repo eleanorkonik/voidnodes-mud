@@ -43,7 +43,7 @@
     {
       "id": "long_bone_yard_start",
       "name": "The Dry Lake",
-      "description": "Half a lake bed drifts past. White ribs rise from the mud. A straight tusk runs the length of a hut.",
+      "description": "Half a lake bed drifts past. Huge white ribs of an elephant rise from the mud. A straight tusk runs the length of a hut.",
       "exits": {
         "east": "long_bone_yard_hub",
         "west": "skerry_landing"
@@ -96,7 +96,9 @@
           "leg",
           "bone",
           "leg bone",
-          "long bone"
+          "long bone",
+          "elephant leg",
+          "elephant bone"
         ],
         "misses": [
           "tusk",

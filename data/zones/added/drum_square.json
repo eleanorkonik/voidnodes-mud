@@ -72,7 +72,7 @@
         "east": {
           "condition": "solved:drum_square",
           "target": "drum_square_end",
-          "locked_desc": "Where can the spring run free?"
+          "locked_desc": "Which path should you plug?"
         }
       }
     },
@@ -86,11 +86,11 @@
     }
   ],
   "mystery": {
-    "title": "Where can the spring run free?",
+    "title": "Which path should you plug?",
     "steps": [
       {
         "room": "drum_square_hub",
-        "question": "Where can the spring run free?",
+        "question": "Which path should you plug?",
         "prompt": "A plug can stop the drum path or the rim path. Water must pass the stalls.",
         "answers": [
           "plug drum",
@@ -98,12 +98,17 @@
           "drum path",
           "plug drum path",
           "under drum",
-          "send water along rim"
+          "send water along rim",
+          "drum",
+          "block drum path"
         ],
         "misses": [
           "plug rim",
           "stop rim path",
-          "plug rim path"
+          "plug rim path",
+          "rim",
+          "rim path",
+          "block rim path"
         ],
         "miss_text": "The drum fills with water. Its beat goes flat.",
         "details": {

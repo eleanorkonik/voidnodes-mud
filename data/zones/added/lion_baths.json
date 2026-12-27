@@ -91,17 +91,17 @@
       {
         "room": "lion_baths_hub",
         "question": "Which tank can fill the bath?",
-        "prompt": "The high tank feeds the lion. A low tank and a middle tank stand by.",
+        "prompt": "The high tank shoots past the bath. Only the low and middle tanks are left to try.",
         "answers": [
           "middle",
           "middle tank",
-          "switch to middle"
+          "switch to middle",
+          "middle jar"
         ],
         "misses": [
           "low",
           "low tank",
-          "high",
-          "high tank"
+          "low jar"
         ],
         "miss_text": "A mouse on the floor gets a bath. The pool stays dry.",
         "details": {
