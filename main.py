@@ -60,6 +60,9 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
            ExamineMixin, BuildingMixin, SkerryMgmtMixin, FarmingMixin, StoryMixin):
     """Main game controller."""
 
+    # Shared-terminal play. Live (networked) play sets this True in live.py.
+    is_live = False
+
     def __init__(self):
         self._slot_name = None
         self.state = None

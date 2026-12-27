@@ -420,8 +420,13 @@ def display_character_sheet(character, char_key=None, consequence_meta=None):
     print(f"  {BOLD}Fate Points:{RESET} {character.fate_points} (Refresh: {character.refresh})")
 
 
-def display_help(phase, seed_name="Tuft"):
-    """Display available commands for current phase."""
+def display_help(phase, seed_name="Tuft", live=False):
+    """Display available commands for current phase.
+
+    In live play (each person on their own terminal) PLAYERS and PASS are for
+    sharing one screen, so their wording changes, and HELP adds LEAVE plus how
+    to join a free seat. SWITCH stays the way to pick a role.
+    """
     header("Available Commands")
     general = [
         ("LOOK [thing]", "Look around or look at one thing"),
@@ -432,10 +437,14 @@ def display_help(phase, seed_name="Tuft"):
         ("INVENTORY", "See what you carry"),
         ("STATUS", "Show your character sheet"),
         ("MAP [zone/ALL]", "Show the zone map"),
-        ("SWITCH STEWARD", "Work at home. You can play both roles alone."),
-        ("SWITCH EXPLORER", "Go on trips. You keep your turn."),
-        ("PLAYERS <1-4>", "Share one screen. PLAYERS 1 for solo play."),
-        ("PASS [number]", "Share a screen? Pass the turn. Keep the role."),
+        ("SWITCH STEWARD", "Take the steward's role at your seat." if live
+         else "Work at home. You can play both roles alone."),
+        ("SWITCH EXPLORER", "Take the explorer's role at your seat." if live
+         else "Go on trips. You can play both roles alone."),
+        ("PLAYERS <1-4>", "One-screen play: set the group size." if live
+         else "Share one screen. PLAYERS 1 for solo play."),
+        ("PASS [number]", "One-screen play: pass the turn." if live
+         else "Share a screen? Pass the turn. Keep the role."),
         ("SAVE", "Save the game"),
         ("QUIT", "Save and exit"),
         ("HELP", "Show this help"),
@@ -525,6 +534,13 @@ def display_help(phase, seed_name="Tuft"):
         print(f"  {BOLD}{section_name:^40}{RESET}")
         for cmd, desc in cmds:
             print(f"  {BOLD}{cmd:<28}{RESET} {desc}")
+
+    if live:
+        divider()
+        print(f"  {BOLD}{'Playing apart?':^40}{RESET}")
+        print("  Each friend uses their own screen and keeps their own role.")
+        print("  LEAVE            Leave your seat. A friend can take it.")
+        print("  Take a free seat: join, pick your seat, then enter the code.")
 
 
 def title_screen():

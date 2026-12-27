@@ -935,4 +935,5 @@ class ExamineMixin:
         if self.state["current_phase"] == "steward" and self._house_waits():
             display.info("PLANT HOUSE BY SHELTER or PLANT HOUSE BY GARDEN. It stays there for good.")
 
-        display.display_help(self.state["current_phase"], seed_name=self.seed_name)
+        display.display_help(self.state["current_phase"], seed_name=self.seed_name,
+                             live=self.is_live)
