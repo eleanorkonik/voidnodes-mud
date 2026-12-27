@@ -189,19 +189,20 @@ class MovementMixin:
         if zone_id not in offered:
             offered.append(zone_id)
             print()
-            display.narrate("You know this place now. A hidden hollow hums underfoot — prying it open risks one stress.")
+            display.narrate("You know this place now. A hidden hollow hums in the ground. Reaching for it risks one stress.")
             display.narrate("Root around to reach for it, or leave it be.")
             self._log_event("hidden_cache_offered", comic_weight=3, zone=zone_id)
         else:
             print()
-            display.narrate("The hidden hollow here still waits — prying it open still risks one stress. Root to try, or leave it.")
+            display.narrate("The hidden hollow here still waits. Reaching for it still risks one stress. Root to try, or leave it be.")
 
     def _finalize_cache_consequence(self, severity):
-        """Name the fresh 'Pending' consequence a failed dig leaves at a full stress track."""
-        for i, entry in enumerate(self.explorer.consequences.get(severity, [])):
-            if entry.get("text") == "Pending":
-                entry["text"] = "A slip at the hidden hollow"
-                self._record_consequence("explorer", severity, i, entry["text"])
+        """Name the fresh 'Pending' consequence a failed try leaves at a full stress track."""
+        entries = self.explorer.consequences.get(severity, [])
+        for i in range(len(entries) - 1, -1, -1):
+            if entries[i].get("text") == "Pending":
+                entries[i]["text"] = "A slip at the hidden hollow"
+                self._record_consequence("explorer", severity, i, entries[i]["text"])
                 return
 
     def cmd_root(self, args):
@@ -209,7 +210,7 @@ class MovementMixin:
         if self.state["current_phase"] != "explorer":
             self._wrong_phase_narrate("explorer", "rooting for a hidden cache")
             return
-        if self.in_combat or self.in_recruit or self.in_social_encounter:
+        if self.in_combat or self.in_recruit or self.in_social_encounter or self.in_compel:
             display.error("Not now. See to what's in front of you.")
             return
         room = self.current_room()
@@ -217,13 +218,13 @@ class MovementMixin:
             return
         zone_id = room.zone
         if zone_id == "skerry":
-            display.narrate("There's no hidden hollow here worth the risk.")
+            display.narrate("There's no hidden hollow here.")
             return
         if not self._cache_available(zone_id):
-            display.narrate("Nothing here rewards a careful dig.")
+            display.narrate("There's no hollow here worth reaching for.")
             return
 
-        display.narrate("You brace — prying it open risks one stress.")
+        display.narrate("You reach for the hollow. This risks one stress.")
         notice_val = self.explorer.get_skill("Notice")
         total, shifts, dice_result = dice.skill_check(notice_val, 2)
         print(f"  Notice: {dice.roll_description(dice_result, notice_val, 'Notice')} vs DC 2")
@@ -247,10 +248,10 @@ class MovementMixin:
             self._log_event("hidden_cache_found", comic_weight=4, item=found, zone=zone_id)
         else:
             if self.explorer.is_taken_out():
-                display.warning("  Your hand slips. You're bruised all over — this opens an old wound.")
+                display.warning("  Your hand slips. You're hurt all over — it opens a wound.")
             else:
-                display.warning("  Your hand slips — a jolt of pain. One stress.")
-            taken_out, severity = self.explorer.apply_damage(1)
+                display.warning("  Your hand slips — it hurts. One stress.")
+            _, severity = self.explorer.apply_damage(1)
             if severity:
                 self._finalize_cache_consequence(severity)
             stress_str = "".join("[X]" if s else "[ ]" for s in self.explorer.stress)

@@ -107,7 +107,7 @@ class ReturnCacheTests(unittest.TestCase):
         self.assertEqual(len(g.explorer.inventory), before + 1)
         # Once found, the hollow has nothing left.
         again = handle(g, "root")
-        self.assertIn("nothing here rewards", again.lower())
+        self.assertIn("no hollow here", again.lower())
         self.assertEqual(g.state["zone_cache_found"], [zone])
 
     def test_failure_costs_one_stress_and_keeps_the_hollow_open(self):
@@ -144,7 +144,8 @@ class ReturnCacheTests(unittest.TestCase):
         g.explorer.stress = [True, True, True]
         with patch("commands.movement.dice.skill_check", return_value=FAILURE):
             out = handle(g, "root")
-        self.assertIn("old wound", out.lower())
+        self.assertIn("hand slips", out.lower())
+        self.assertIn("a wound", out.lower())
         wound = [e["text"] for e in g.explorer.consequences["mild"]]
         self.assertIn("A slip at the hidden hollow", wound)
         self.assertNotIn("Pending", wound)
@@ -168,7 +169,7 @@ class ReturnCacheTests(unittest.TestCase):
         self.assertEqual(len(g.explorer.inventory), before + 1)
 
         done = handle(g, "root")
-        self.assertIn("nothing here rewards", done.lower())
+        self.assertIn("no hollow here", done.lower())
 
     def test_shared_terminal(self):
         """The offer and the dig both work over a shared terminal after a reload."""
@@ -237,11 +238,17 @@ class ReturnCacheTests(unittest.TestCase):
         self.assertIn("hidden hollow", second.lower())
 
     def test_no_cache_in_a_cleared_zone(self):
-        """A cleared (depleted) zone never offers a hollow, however often it is visited."""
+        """A cleared (depleted) zone never offers a hollow, however often it is visited,
+        and ROOT there finds nothing."""
         g = self.start()
-        g.state["zone_visits"] = {"debris_field": 5}
-        g.state.setdefault("cleared_zones", []).append("debris_field")
-        self.assertFalse(g._cache_available("debris_field"))
+        handle(g, "south", "south", "seek dead ship")   # stand in the debris field
+        zone = g.current_room().zone
+        g.state["zone_visits"] = {zone: 5}
+        g.state.setdefault("cleared_zones", []).append(zone)
+        self.assertFalse(g._cache_available(zone))
+        out = handle(g, "root")
+        self.assertEqual(g.state.get("zone_cache_found", []), [])
+        self.assertNotIn("hollow gives", out.lower())
 
     def test_steward_gets_no_hollow_at_home(self):
         """The hollow is an explorer's risk; the steward rooting at home is turned away."""
@@ -252,6 +259,28 @@ class ReturnCacheTests(unittest.TestCase):
             g.handle_command(*parser.parse("switch steward"))
         out = handle(g, "root")
         self.assertEqual(g.state.get("zone_cache_found", []), [])
+        self.assertNotIn("hollow gives", out.lower())
+
+    def test_pry_alias_reaches_the_hollow(self):
+        """The offer says 'reaching for it'; a player who types PRY reaches for it too."""
+        g = self.start()
+        self.offered(g)
+        before = len(g.explorer.inventory)
+        with patch("commands.movement.dice.skill_check", return_value=SUCCESS):
+            out = handle(g, "pry")
+        self.assertIn("hollow gives", out.lower())
+        self.assertEqual(len(g.explorer.inventory), before + 1)
+        self.assertEqual(g.state["zone_cache_found"], [g.current_room().zone])
+
+    def test_dig_still_farms_and_misses_the_hollow(self):
+        """DIG is a steward/garden verb. In the explorer phase it is turned aside, so a
+        player who echoes 'dig' at the hollow does not reach it — a nearby case that must
+        behave differently, per DESIGN.md principle 1."""
+        g = self.start()
+        self.offered(g)
+        out = handle(g, "dig")
+        self.assertEqual(g.state.get("zone_cache_found", []), [])
+        self.assertTrue(g._cache_available(g.current_room().zone))
         self.assertNotIn("hollow gives", out.lower())
 
     def reload(self, cls=Game):

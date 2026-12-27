@@ -455,6 +455,7 @@ def display_help(phase, seed_name="Tuft"):
         ("PROBE <thing>", "Examine a discovered artifact or item"),
         ("SEEK [aspect]", "A beacon trip costs 1 mote each way." if phase == "steward"
          else "It costs 1 mote to go. Home is free."),
+        ("ROOT", "Root around for a hidden hollow on a return trip (risks one stress)"),
         ("RETREAT", f"Emergency retreat (costs {seed_name} motes)"),
         ("PLACE BEACON", "Mark a cleared spot for the steward"),
         ("RECLAIM BEACON", "Take your beacon back"),
