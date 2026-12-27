@@ -187,7 +187,7 @@ class BuildingMixin:
         skill_name = recipe.get("skill", "Crafts")
         dc = recipe["difficulty"]
         invoke_bonus = self._consume_invoke_bonus(skill=skill_name)
-        skill_val = char.get_skill(skill_name) + invoke_bonus
+        skill_val = char.get_skill(skill_name) + invoke_bonus + self._cake_bonus(skill_name)
         if (room and room.zone == "skerry"
                 and self.state["artifacts_status"].get("wax_feather") == "kept"
                 and self.state.get("feather_used_day") != self.state["day"]):
@@ -844,7 +844,7 @@ class BuildingMixin:
         skill_name = tier["skill"]
         dc = tier["dc"]
         invoke_bonus = self._consume_invoke_bonus(skill=skill_name)
-        skill_val = char.get_skill(skill_name) + invoke_bonus
+        skill_val = char.get_skill(skill_name) + invoke_bonus + self._cake_bonus(skill_name)
         label = f"{skill_name}+{invoke_bonus}" if invoke_bonus else skill_name
         total, shifts, dice_result = dice.skill_check(skill_val, dc)
         print(f"  {label}: {dice.roll_description(dice_result, skill_val, label)}")
@@ -999,7 +999,7 @@ class BuildingMixin:
         skill_name = tier["skill"]
         dc = tier["dc"]
         invoke_bonus = self._consume_invoke_bonus(skill=skill_name)
-        skill_val = char.get_skill(skill_name) + invoke_bonus
+        skill_val = char.get_skill(skill_name) + invoke_bonus + self._cake_bonus(skill_name)
         label = f"{skill_name}+{invoke_bonus}" if invoke_bonus else skill_name
         total, shifts, dice_result = dice.skill_check(skill_val, dc)
         print(f"  {label}: {dice.roll_description(dice_result, skill_val, label)}")

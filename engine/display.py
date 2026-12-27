@@ -473,7 +473,7 @@ def display_help(phase, seed_name="Tuft"):
         ("GIVE <item> TO <target>", f"Give to NPC, agent, or {seed_name}"),
         (f"FEED <item>", f"Shorthand for GIVE <item> TO {seed_name}"),
         ("USE <item>", "Use an item"),
-        ("EAT <food>", "Eat to clear stress."),
+        ("EAT <food>", "Eat a meal. LOOK at it to see what it does."),
         ("WEAR <item>", "Put on clothes or a rare item"),
         ("REMOVE <item>", "Take it off"),
         ("KEEP <item>", "Keep a rare item for its power"),

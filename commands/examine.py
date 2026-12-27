@@ -292,6 +292,8 @@ class ExamineMixin:
         char_key = "explorer" if phase == "explorer" else "steward"
         display.display_character_sheet(char, char_key=char_key,
                                         consequence_meta=self.state.get("consequence_meta", {}))
+        if self._cake_bonus("Crafts"):
+            display.info("Griddle Cakes give you +1 Crafts until dawn.")
         print()
         display.display_seed(self.seed.to_dict(), name=self.seed_name)
 

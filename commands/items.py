@@ -404,6 +404,13 @@ class ItemsMixin:
 
         display.narrate(f"You're not wearing anything called '{target}'.")
 
+    def _cake_bonus(self, skill):
+        role = self.state["current_phase"]
+        if self.state.get("cake_day", {}).get(role) != self.state["day"]:
+            return 0
+        buff = self.items_db["griddle_cakes_meal"]["buff"]
+        return buff["bonus"] if skill == buff["skill"] else 0
+
     def cmd_eat(self, args):
         if args[:1] == ["the"]:
             args = args[1:]
@@ -415,7 +422,7 @@ class ItemsMixin:
             target = "preserved food"
         char = self.current_character()
         item_id, item = self._find_entity(char.inventory, target, self.items_db)
-        if not item or item.get("special") != "restore_stress":
+        if not item or (item.get("special") != "restore_stress" and item_id != "griddle_cakes_meal"):
             display.error("You have no food like that in your pack.")
             return
         self.cmd_use([item_id])
@@ -522,6 +529,17 @@ class ItemsMixin:
                 self._log_event("food_consumed", comic_weight=1,
                                 item_id=item_id, item_name=item["name"],
                                 effect="stress_cleared")
+            elif item_id == "griddle_cakes_meal":
+                if self._cake_bonus("Crafts"):
+                    display.info("You still feel full. You keep the cakes.")
+                    return
+                char.remove_from_inventory(item_id)
+                role = self.state["current_phase"]
+                self.state.setdefault("cake_day", {})[role] = self.state["day"]
+                display.success("You eat the warm cakes. +1 Crafts until dawn.")
+                self._log_event("food_consumed", comic_weight=1,
+                                item_id=item_id, item_name=item["name"],
+                                effect="crafts_bonus")
             elif item.get("type") == "crafted" and item.get("stat_bonuses"):
                 display.narrate(f"The {item['name']} is already providing its bonus passively.")
             else:
@@ -902,7 +920,7 @@ class ItemsMixin:
 
         # Craft skill check + invoke bonus + workshop bonus
         invoke_bonus = self._consume_invoke_bonus(skill="Crafts")
-        skill_val = char.get_skill("Crafts") + invoke_bonus
+        skill_val = char.get_skill("Crafts") + invoke_bonus + self._cake_bonus("Crafts")
         workshop_bonus = 0
         if room and room.id == "skerry_workshop":
             workshop_bonus = 1 + room.tool_level

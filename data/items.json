@@ -336,7 +336,7 @@
     "hearty_stew_meal": {
         "id": "hearty_stew_meal",
         "name": "Hearty Stew",
-        "description": "A bowl of thick, warming stew. Smells like something worth fighting for.",
+        "description": "Steam curls from the thick stew. Eat it to clear stress.",
         "type": "consumable",
         "aspects": [],
         "mote_value": 0,
@@ -352,7 +352,7 @@
     "griddle_cakes_meal": {
         "id": "griddle_cakes_meal",
         "name": "Griddle Cakes",
-        "description": "Flat cakes cooked on hot metal. Simple but satisfying. The tuber starch makes them filling.",
+        "description": "The edges crunch. Eat these for +1 Crafts until dawn.",
         "type": "consumable",
         "aspects": [],
         "mote_value": 0,
@@ -368,7 +368,7 @@
     "spore_broth_meal": {
         "id": "spore_broth_meal",
         "name": "Spore Broth",
-        "description": "A luminous broth made from glowcap mushrooms. The glow fades as it cools, but the medicinal warmth lingers.",
+        "description": "The soup glows in the dark. Eat it to clear stress.",
         "type": "consumable",
         "aspects": [],
         "mote_value": 0,
