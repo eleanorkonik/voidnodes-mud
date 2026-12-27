@@ -1,0 +1,163 @@
+{
+  "id": "mothers_hall",
+  "name": "Mothers Hall",
+  "biome": "ruined river city",
+  "trail": "Strange games",
+  "landing_clue": "Mothers Hall — A street ends halfway through a door.",
+  "aspect": {
+    "text": "Mothers Hall",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "mothers_hall_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "mothers_hall_start"
+    ],
+    [
+      1,
+      2,
+      "mothers_hall_side"
+    ],
+    [
+      1,
+      1,
+      "mothers_hall_hub"
+    ],
+    [
+      2,
+      1,
+      "mothers_hall_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "mothers_hall_start",
+      "name": "The Torn City",
+      "description": "A street ends halfway through a door. Names run down the stone in lines from mother to child.",
+      "exits": {
+        "south": "mothers_hall_hub",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "mothers_hall_side",
+      "name": "The Family Wall",
+      "description": "Three sisters left three seals. A bee gave birth to a moth. A fish took the moth in. A hare taught her law. Only a birth seal can mend a cut line.",
+      "exits": {
+        "west": "mothers_hall_hub"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "mothers_hall_hub",
+      "name": "The Burnt Roll",
+      "description": "The hall roof is ash. In the charred book a moth hangs by one wing over a blank line.",
+      "exits": {
+        "north": "mothers_hall_start",
+        "east": "mothers_hall_side"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:mothers_hall",
+          "target": "mothers_hall_end",
+          "locked_desc": "Whose line was cut?"
+        }
+      }
+    },
+    {
+      "id": "mothers_hall_end",
+      "name": "The Open Roll",
+      "description": "A thousand names gleam on the back of the page. Each time a child is born, a new stroke dries.",
+      "exits": {
+        "north": "mothers_hall_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Whose line was cut?",
+    "steps": [
+      {
+        "room": "mothers_hall_hub",
+        "question": "Whose line was cut?",
+        "prompt": "Three wax seals turn in the heat. A fish, a hare and a bee. Which one belongs above the moth?",
+        "answers": [
+          "bee",
+          "bee seal",
+          "use bee seal",
+          "press bee"
+        ],
+        "misses": [
+          "fish",
+          "hare",
+          "fish seal",
+          "hare seal"
+        ],
+        "miss_text": "The moth lands on the seal. The cut stays open.",
+        "details": {
+          "moth": "One torn thread curls toward a drop of honey.",
+          "wing": "One torn thread curls toward a drop of honey."
+        },
+        "hint": "Here the line runs through the one who gave birth.",
+        "success": "The bee sinks into the wax. A second sheet peels loose."
+      },
+      {
+        "room": "mothers_hall_hub",
+        "question": "What did the fire hide?",
+        "prompt": "The back reads, “A child may have three mothers.” You can burn the old page or bind both pages.",
+        "answers": [
+          "bind",
+          "bind both",
+          "bind both pages",
+          "both",
+          "keep both"
+        ],
+        "misses": [
+          "burn",
+          "burn page",
+          "burn old page"
+        ],
+        "miss_text": "The moth folds her wings round the sheet. The fire dies.",
+        "details": {
+          "page": "One hand kept the child alive. One taught her to sign her name.",
+          "sheet": "One hand kept the child alive. One taught her to sign her name."
+        },
+        "hint": "Who else gave her a home?",
+        "success": "You bind the two sheets. The fish and hare appear beside the bee. The moth flies off the page."
+      }
+    ],
+    "after": "Names spread from the old roll to the houses. Each door finds its street."
+  },
+  "artifact": {
+    "id": "mothers_hall_find",
+    "name": "Kin Seal",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "mothers_hall_end"
+    },
+    "hint_sensory": "kin seal",
+    "notice_dc": -10,
+    "discovery_text": "You find the kin seal. Three prints fit under one thumb.",
+    "mote_value": 17,
+    "feed_effect": "Three shoots rise from one root. +17 motes.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The kin seal lends a hand."
+    },
+    "keep_effect": "You give the kin seal a spot by the tools. You get +1 on an upgrade roll at home each day.",
+    "description": "Three prints fit under one thumb. Keep it for +1 on an upgrade roll at home each day. Or feed it for 17 motes."
+  }
+}

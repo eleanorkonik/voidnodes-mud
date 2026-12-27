@@ -1,0 +1,159 @@
+{
+  "id": "bone_green",
+  "name": "Bone Green",
+  "biome": "upland meadow",
+  "trail": "Strange games",
+  "landing_clue": "Bone Green — The inn has gone.",
+  "aspect": {
+    "text": "Bone Green",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "bone_green_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "bone_green_start"
+    ],
+    [
+      1,
+      0,
+      "bone_green_side"
+    ],
+    [
+      1,
+      1,
+      "bone_green_hub"
+    ],
+    [
+      0,
+      1,
+      "bone_green_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "bone_green_start",
+      "name": "The Last Inn",
+      "description": "The inn has gone. Its bowling green still floats between two pines. A skull rolls back up the lane.",
+      "exits": {
+        "north": "bone_green_hub",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "bone_green_side",
+      "name": "The Boot Rack",
+      "description": "Nine pairs of boots. A shin sticks out of each left boot but one. On the shelf, a spare pin wears a red sock.",
+      "exits": {
+        "east": "bone_green_hub"
+      },
+      "items": [
+        "hide"
+      ]
+    },
+    {
+      "id": "bone_green_hub",
+      "name": "The Chalk Line",
+      "description": "Eight pins stand in a square with a gap in the middle. A row of thin white players wait for dawn.",
+      "exits": {
+        "south": "bone_green_start",
+        "west": "bone_green_side"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:bone_green",
+          "target": "bone_green_end",
+          "locked_desc": "Who took the ninth pin?"
+        }
+      }
+    },
+    {
+      "id": "bone_green_end",
+      "name": "The First Crow",
+      "description": "A rooster made of brass pecks at the chalk. Beyond the rail, pine cones hang in the air.",
+      "exits": {
+        "south": "bone_green_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Who took the ninth pin?",
+    "steps": [
+      {
+        "room": "bone_green_hub",
+        "question": "Who took the ninth pin?",
+        "prompt": "The score board shows a thief, a dog and a bowler. A bare knee hops past. Who has the pin?",
+        "answers": [
+          "bowler",
+          "player",
+          "bones",
+          "bowler has it",
+          "skeleton"
+        ],
+        "misses": [
+          "dog",
+          "thief"
+        ],
+        "miss_text": "The dog sniffs the air. It has no nose.",
+        "details": {
+          "knee": "One player has no right shin. His red sock is gone too.",
+          "players": "One player has no right shin. His red sock is gone too."
+        },
+        "hint": "Count the shins by the boots.",
+        "success": "A player grins. He sets his own shin in the gap."
+      },
+      {
+        "room": "bone_green_hub",
+        "question": "How can he bowl on one leg?",
+        "prompt": "The player tips. His mates offer him a crutch or a ball. He nods at the long rail.",
+        "answers": [
+          "crutch",
+          "give crutch",
+          "lean on rail",
+          "rail"
+        ],
+        "misses": [
+          "ball",
+          "give ball"
+        ],
+        "miss_text": "He takes the ball and falls in a heap. His mates put him back together.",
+        "details": {
+          "rail": "The rail is just the height of his arm."
+        },
+        "hint": "He needs one hand free.",
+        "success": "He leans, swings and scores. Nine pins fly. One runs back to him."
+      }
+    ],
+    "after": "The last player ties both shoes. The inn door swings open on thin air."
+  },
+  "artifact": {
+    "id": "bone_green_find",
+    "name": "Chalk Heel",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "bone_green_end"
+    },
+    "hint_sensory": "chalk heel",
+    "notice_dc": -10,
+    "discovery_text": "You find the chalk heel. A white mark skips ahead of your foot.",
+    "mote_value": 15,
+    "feed_effect": "The roots click like pins. One rolls back. +15 motes.",
+    "keep_items": [
+      "bone_needles",
+      "hide"
+    ],
+    "keep_effect": "You set the chalk heel on the pad. The crew trades you bone needles and hide.",
+    "description": "A white mark skips ahead of your foot. Keep it for bone needles and hide. Or feed it for 15 motes."
+  }
+}

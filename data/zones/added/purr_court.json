@@ -1,0 +1,164 @@
+{
+  "id": "purr_court",
+  "name": "Purr Court",
+  "biome": "cinder town",
+  "trail": "Strange games",
+  "landing_clue": "Purr Court — Three red desks sit in a ring of salt.",
+  "aspect": {
+    "text": "Purr Court",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "purr_court_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "purr_court_start"
+    ],
+    [
+      2,
+      0,
+      "purr_court_side"
+    ],
+    [
+      1,
+      1,
+      "purr_court_hub"
+    ],
+    [
+      1,
+      2,
+      "purr_court_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "purr_court_start",
+      "name": "The Demon Yard",
+      "description": "Three red desks sit in a ring of salt. Under the first lies a small cat with no breath. Its shadow still paces.",
+      "exits": {
+        "east": "purr_court_hub",
+        "south": "purr_court_side",
+        "west": "skerry_landing"
+      }
+    },
+    {
+      "id": "purr_court_side",
+      "name": "The Fine Print",
+      "description": "A dead moth lies on a bill. In tiny print it says, “A debt dies when the last question has its answer.” A wet paw print points at the well.",
+      "exits": {
+        "north": "purr_court_start"
+      },
+      "items": [
+        "luminous_moss"
+      ]
+    },
+    {
+      "id": "purr_court_hub",
+      "name": "A Well With No Echo",
+      "description": "Two bright eyes shine far below. A horned clerk holds a pen. The last line in his book reads, “What lives down there?” ",
+      "exits": {
+        "west": "purr_court_start"
+      },
+      "locked_exits": {
+        "east": {
+          "condition": "solved:purr_court",
+          "target": "purr_court_end",
+          "locked_desc": "Who is down the well?"
+        }
+      }
+    },
+    {
+      "id": "purr_court_end",
+      "name": "The Warm Desk",
+      "description": "A small bed of ash lies in a patch of sun. A long black tail has swept it clean.",
+      "exits": {
+        "west": "purr_court_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Who is down the well?",
+    "steps": [
+      {
+        "room": "purr_court_hub",
+        "question": "Who is down the well?",
+        "prompt": "A brass plate tips in the wind. You see the eyes blink when you blink. The clerk asks for a name.",
+        "answers": [
+          "me",
+          "myself",
+          "reflection",
+          "my reflection",
+          "mirror",
+          "my eyes"
+        ],
+        "misses": [
+          "cat",
+          "demon",
+          "clerk"
+        ],
+        "miss_text": "The clerk winks. The eyes stay wide.",
+        "details": {
+          "eyes": "You shut one eye. One light goes out.",
+          "well": "You shut one eye. One light goes out."
+        },
+        "hint": "Which face copies yours?",
+        "success": "The clerk writes your answer. One dark paw slips free of the page."
+      },
+      {
+        "room": "purr_court_hub",
+        "question": "What pays the debt?",
+        "prompt": "Three stamps sit in a row. GOLD. BLOOD. PAID IN FULL. The last question has an answer now.",
+        "answers": [
+          "paid",
+          "paid in full",
+          "stamp paid",
+          "stamp paid in full",
+          "satisfaction",
+          "answer"
+        ],
+        "misses": [
+          "gold",
+          "blood"
+        ],
+        "miss_text": "The ink rolls off. No price was set.",
+        "details": {
+          "bill": "The question mark has curled into a tail.",
+          "book": "The question mark has curled into a tail."
+        },
+        "hint": "Does the cat still owe a question?",
+        "success": "The last stamp lands. The cat sneezes out a puff of soot and bites the pen in half."
+      }
+    ],
+    "after": "A warm cat sleeps on the book. All three clerks stand very still."
+  },
+  "artifact": {
+    "id": "purr_court_find",
+    "name": "Soot Stamp",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "purr_court_end"
+    },
+    "hint_sensory": "soot stamp",
+    "notice_dc": -10,
+    "discovery_text": "You find the soot stamp. A paw print shines on the handle.",
+    "mote_value": 14,
+    "feed_effect": "A small purr runs up your arm. +14 motes.",
+    "keep_items": [
+      "torch",
+      "luminous_moss"
+    ],
+    "keep_effect": "You set the soot stamp on the pad. The crew trades you a torch and moss.",
+    "description": "A paw print shines on the handle. Keep it for a torch and moss. Or feed it for 14 motes."
+  }
+}
