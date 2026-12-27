@@ -1,17 +1,290 @@
 {
   "last_ferry": {
     "title": "One Last Fare",
-    "steps": [{
-      "room": "ferry_dock",
-      "question": "Who can still ride for free?",
-      "prompt": "A chalk hand points at a small boot. A small slot takes coins. A wide slot takes lost things.",
-      "details": {"boot": "A blue lace hangs loose. It has half a knot.", "slots": "The wide slot slopes down to the boat."},
-      "answers": ["boot", "send boot", "return boot", "boot on slot", "boot on wide slot", "put boot in slot", "put boot in wide slot", "send boot to boat", "send boot through slot"],
-      "misses": ["coin", "pay", "pay fare", "coin on slot"],
-      "miss_text": "The slot spits out a coin. No one here owes a fare.",
-      "hint": "What can ride free? There is a sign in the booth.",
-      "success": "The boot slides down the chute. Two heels click on the deck. The bell rings once."
-    }],
+    "steps": [
+      {
+        "room": "ferry_dock",
+        "question": "Who can still ride for free?",
+        "prompt": "A chalk hand points at a small boot. A small slot takes coins. A wide slot takes lost things.",
+        "details": {
+          "boot": "A blue lace hangs loose. It has half a knot.",
+          "slots": "The wide slot slopes down to the boat."
+        },
+        "answers": [
+          "boot",
+          "send boot",
+          "return boot",
+          "boot on slot",
+          "boot on wide slot",
+          "put boot in slot",
+          "put boot in wide slot",
+          "send boot to boat",
+          "send boot through slot"
+        ],
+        "misses": [
+          "coin",
+          "pay",
+          "pay fare",
+          "coin on slot"
+        ],
+        "miss_text": "The slot spits out a coin. No one here owes a fare.",
+        "hint": "What can ride free? There is a sign in the booth.",
+        "success": "The boot slides down the chute. Two heels click on the deck. The bell rings once."
+      }
+    ],
     "after": "Two small boots tap out a dance on the boat."
+  },
+  "debris_field": {
+    "title": "Whose voice is in the beam?",
+    "steps": [
+      {
+        "room": "df_entrance",
+        "question": "Whose voice is in the beam?",
+        "prompt": "A ship log skips on the same three notes. A bent beam hums the first two. Its short end and long end ring at a tap.",
+        "answers": [
+          "short",
+          "short end",
+          "tap short end",
+          "tap short"
+        ],
+        "misses": [
+          "long",
+          "long end",
+          "tap long end"
+        ],
+        "miss_text": "A low note rolls away. The log waits for a high one.",
+        "details": {
+          "beam": "Three notes climb like steps. The short end gives a high ping.",
+          "log": "Three notes climb like steps. The short end gives a high ping."
+        },
+        "hint": "Which end can sing the top note?",
+        "success": "Ping. A voice breaks through. “I got them all out. Even the cook.” A second voice says, “I heard that.”"
+      }
+    ],
+    "after": "Two voices laugh in the low hum."
+  },
+  "frozen_wreck": {
+    "title": "When did the last watch end?",
+    "steps": [
+      {
+        "room": "fw_observation",
+        "question": "When did the last watch end?",
+        "prompt": "The desk clock says six. The wall clock says nine. A note reads, “My watch ends when the heat cuts out.”",
+        "answers": [
+          "six",
+          "6",
+          "desk",
+          "desk clock"
+        ],
+        "misses": [
+          "nine",
+          "9",
+          "wall",
+          "wall clock"
+        ],
+        "miss_text": "The long hand on the wall moves. Tick. It still has power.",
+        "details": {
+          "clock": "One cord fed the desk clock and the heat. A lump of ice holds the plug.",
+          "clocks": "One cord fed the desk clock and the heat. A lump of ice holds the plug.",
+          "desk": "One cord fed the desk clock and the heat. A lump of ice holds the plug."
+        },
+        "hint": "Which clock stopped with the heat?",
+        "success": "The sixth page slips out. A small mitten lies inside. “Back by ten. Keep this warm.”"
+      }
+    ],
+    "after": "A wet print of a hand dries on page six."
+  },
+  "coral_thicket": {
+    "title": "What feeds the glow?",
+    "steps": [
+      {
+        "room": "ct_grove",
+        "question": "What feeds the glow?",
+        "prompt": "A fan turns pale. A clear stream and a stream of fine dust fork round it. A shell can turn one stream its way.",
+        "answers": [
+          "dust",
+          "dusty stream",
+          "turn dust",
+          "turn dusty stream",
+          "fine dust"
+        ],
+        "misses": [
+          "clear",
+          "clear stream",
+          "turn clear stream"
+        ],
+        "miss_text": "The fan waves. Its tiny mouths stay open.",
+        "details": {
+          "fan": "One speck sticks to a lip. A blue spark hops to the next branch.",
+          "mouths": "One speck sticks to a lip. A blue spark hops to the next branch."
+        },
+        "hint": "Watch what the tiny mouths catch.",
+        "success": "The specks vanish one by one. Blue fire races to the tips."
+      }
+    ],
+    "after": "A blue pulse jumps from fan to fan with each puff of dust."
+  },
+  "night_fold": {
+    "title": "How does a lamb spin thread?",
+    "steps": [
+      {
+        "room": "night_fold_pen",
+        "question": "How does a lamb spin thread?",
+        "prompt": "A tuft of black wool snags on the fence. One end is loose. One end twists round a thorn. A lamb paws at it.",
+        "answers": [
+          "twist",
+          "twist wool",
+          "spin",
+          "twist tuft",
+          "roll"
+        ],
+        "misses": [
+          "pull",
+          "pull wool",
+          "tug"
+        ],
+        "miss_text": "The loose end parts in a cloud. The twist holds.",
+        "details": {
+          "wool": "Each turn of the thorn draws more wool into a thin line.",
+          "tuft": "Each turn of the thorn draws more wool into a thin line."
+        },
+        "hint": "Copy the thorn.",
+        "success": "You roll the tuft. A thread runs from your thumb to the first star."
+      }
+    ],
+    "after": "A black thread tugs at a star. The lamb tugs back."
+  },
+  "glass_dunes": {
+    "title": "Which way will the shade go?",
+    "steps": [
+      {
+        "room": "glass_dunes_pan",
+        "question": "Which way will the shade go?",
+        "prompt": "A scrap of cloth on a stick casts a thin line. The sun sinks in the west. Two stones mark east and west.",
+        "answers": [
+          "east",
+          "east stone",
+          "to east"
+        ],
+        "misses": [
+          "west",
+          "west stone"
+        ],
+        "miss_text": "The west stone grows hot. The line creeps away from the sun.",
+        "details": {
+          "stick": "The stick blocks light on the side away from the sun.",
+          "cloth": "The stick blocks light on the side away from the sun."
+        },
+        "hint": "Which side of the stick faces away from the sun?",
+        "success": "You mark the east stone. The shade touches it. A forked tongue tastes the cool glass."
+      }
+    ],
+    "after": "A dark line rests on the east stone. A small scale shines there."
+  },
+  "storm_crag": {
+    "title": "Which finger rings the storm bell?",
+    "steps": [
+      {
+        "room": "storm_crag_lift",
+        "question": "Which finger rings the storm bell?",
+        "prompt": "A loose wire hangs from a bell. Five iron fingers stand in a row. The tips bear one to five dents.",
+        "answers": [
+          "three",
+          "third",
+          "3",
+          "middle",
+          "third finger",
+          "middle finger",
+          "wire to third finger"
+        ],
+        "misses": [
+          "one",
+          "two",
+          "four",
+          "five",
+          "first",
+          "second",
+          "fourth",
+          "fifth"
+        ],
+        "miss_text": "A spark spits out. The bell gives three small clicks.",
+        "details": {
+          "wire": "Three brass bumps stick out of the plug. Each needs a dent.",
+          "bell": "Three brass bumps stick out of the plug. Each needs a dent."
+        },
+        "hint": "Count the bumps on the plug.",
+        "success": "Three bumps slip into three dents. Thunder answers the bell."
+      }
+    ],
+    "after": "A bell swings high above the rail. Even the clouds shake."
+  },
+  "ink_fen": {
+    "title": "What can a pen draw from a well?",
+    "steps": [
+      {
+        "room": "ink_fen_well",
+        "question": "What can a pen draw from a well?",
+        "prompt": "A girl holds up a cup with no bottom. A mouse clings to the rim. “Draw me a drink or a way out.”",
+        "answers": [
+          "path",
+          "way out",
+          "draw path",
+          "draw way out",
+          "line",
+          "draw line",
+          "road",
+          "map",
+          "ladder",
+          "draw ladder"
+        ],
+        "misses": [
+          "water",
+          "drink",
+          "draw water",
+          "draw drink"
+        ],
+        "miss_text": "Ink drains through the cup. The mouse climbs higher.",
+        "details": {
+          "cup": "The mouse can walk on a line of ink. It takes one step on a stray mark.",
+          "mouse": "The mouse can walk on a line of ink. It takes one step on a stray mark."
+        },
+        "hint": "Give the mouse a way to walk.",
+        "success": "A thin ink line curls over the rim. The mouse runs up it and shakes ink from its feet."
+      }
+    ],
+    "after": "Small black prints cross the lip of the well."
+  },
+  "ash_grove": {
+    "title": "Where did the fire stop?",
+    "steps": [
+      {
+        "room": "ash_grove_shop",
+        "question": "Where did the fire stop?",
+        "prompt": "Soot hides half a plan. A smith drew a red brick wall and a silver line. A dry leaf lies on the other side.",
+        "answers": [
+          "silver",
+          "silver line",
+          "trace silver line",
+          "trace line",
+          "thread",
+          "silver thread"
+        ],
+        "misses": [
+          "brick",
+          "wall",
+          "red",
+          "brick wall",
+          "trace wall"
+        ],
+        "miss_text": "A red fleck burns through the plan. The leaf stays whole.",
+        "details": {
+          "plan": "A thin bright mark curls round the leaf. No ash lies inside it.",
+          "leaf": "A thin bright mark curls round the leaf. No ash lies inside it."
+        },
+        "hint": "Find the leaf by the wall.",
+        "success": "You trace the silver line. A tiny shop rises from the page. A moth taps at the glass."
+      }
+    ],
+    "after": "A paper shop sits on the plan. A dry leaf makes its roof."
   }
 }
