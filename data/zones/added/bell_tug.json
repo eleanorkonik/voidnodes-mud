@@ -1,0 +1,161 @@
+{
+  "id": "bell_tug",
+  "name": "Bell Tug",
+  "biome": "deep void",
+  "trail": "Loose ends",
+  "landing_clue": "Bell Tug — A tug tows a line of empty boots through the dark.",
+  "aspect": {
+    "text": "Bell Tug",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "bell_tug_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "bell_tug_start"
+    ],
+    [
+      0,
+      2,
+      "bell_tug_side"
+    ],
+    [
+      1,
+      1,
+      "bell_tug_hub"
+    ],
+    [
+      1,
+      0,
+      "bell_tug_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "bell_tug_start",
+      "name": "The Tow Line",
+      "description": "A tug tows a line of empty boots through the dark. A bell rings for each one.",
+      "exits": {
+        "west": "bell_tug_hub",
+        "north": "bell_tug_side",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "bell_tug_side",
+      "name": "The Bunk Room",
+      "description": "Four hooks. Four coats. Five names. The last name is scratched low on the wall. A small tin bowl sits on the floor.",
+      "exits": {
+        "south": "bell_tug_start"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "bell_tug_hub",
+      "name": "The Wheel",
+      "description": "A brass hand counts four pairs of boots. It reaches for the bell again.",
+      "exits": {
+        "east": "bell_tug_start"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:bell_tug",
+          "target": "bell_tug_end",
+          "locked_desc": "Who is still out there?"
+        }
+      }
+    },
+    {
+      "id": "bell_tug_end",
+      "name": "The Life Boat",
+      "description": "Small teeth marks ring the end of a rope. A warm dent fills a coil of wool.",
+      "exits": {
+        "east": "bell_tug_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Who is still out there?",
+    "steps": [
+      {
+        "room": "bell_tug_hub",
+        "question": "Who is still out there?",
+        "prompt": "A slate lists four hands and a dog. The brass hand waits for a fifth pair of boots.",
+        "answers": [
+          "dog",
+          "pup",
+          "puppy",
+          "ship dog"
+        ],
+        "misses": [
+          "hand",
+          "sailor",
+          "crew",
+          "captain"
+        ],
+        "miss_text": "Four hands. Four pairs. A soft whine slips through the bell rope.",
+        "details": {
+          "slate": "Each pair bears a name. No boot bears the low name.",
+          "boots": "Each pair bears a name. No boot bears the low name."
+        },
+        "hint": "Who ate from the bowl on the floor?",
+        "success": "A wet nose pokes over the rail. The brass hand lifts two boots."
+      },
+      {
+        "room": "bell_tug_hub",
+        "question": "How can the tug count four paws?",
+        "prompt": "One plate counts heels. One counts weight. The dog plants both front paws on the rail.",
+        "answers": [
+          "weight",
+          "weight plate",
+          "weigh dog"
+        ],
+        "misses": [
+          "heels",
+          "heel plate",
+          "boots"
+        ],
+        "miss_text": "The dog fetches a boot. The count goes up by half.",
+        "details": {
+          "plates": "A paw print dents the plate for loads.",
+          "plate": "A paw print dents the plate for loads."
+        },
+        "hint": "A dog can stand on a scale.",
+        "success": "The dog jumps on the plate. A fifth bell rings. The tug lets go of the boots."
+      }
+    ],
+    "after": "A dog snores at the wheel. The brass hand pats its head."
+  },
+  "artifact": {
+    "id": "bell_tug_find",
+    "name": "Wake Hammer",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "bell_tug_end"
+    },
+    "hint_sensory": "wake hammer",
+    "notice_dc": -10,
+    "discovery_text": "You find the wake hammer. It taps twice when a bolt works loose.",
+    "mote_value": 10,
+    "feed_effect": "A fifth beat joins the rest. +10 motes.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The wake hammer lends a hand."
+    },
+    "keep_effect": "You give the wake hammer a spot by the tools. You get +1 on an upgrade roll at home each day.",
+    "description": "It taps twice when a bolt works loose. Keep it for +1 on an upgrade roll at home each day. Or feed it for 10 motes."
+  }
+}

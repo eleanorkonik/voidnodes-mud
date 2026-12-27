@@ -1,0 +1,162 @@
+{
+  "id": "hem_day",
+  "name": "Hem Day",
+  "biome": "mill town",
+  "trail": "Loose ends",
+  "landing_clue": "Hem Day — Half a shop drifts by.",
+  "aspect": {
+    "text": "Hem Day",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "hem_day_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "hem_day_start"
+    ],
+    [
+      1,
+      2,
+      "hem_day_side"
+    ],
+    [
+      1,
+      1,
+      "hem_day_hub"
+    ],
+    [
+      2,
+      1,
+      "hem_day_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "hem_day_start",
+      "name": "The Last Fitting",
+      "description": "Half a shop drifts by. A white dress spins at the edge. A needle still dips in and out of thin air.",
+      "exits": {
+        "south": "hem_day_hub",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "hem_day_side",
+      "name": "The Scrap Bin",
+      "description": "Each scrap has a row of red loops on the back. Pull the short tail and the whole row slips out. A knot stops it.",
+      "exits": {
+        "west": "hem_day_hub"
+      },
+      "items": [
+        "torn_fabric"
+      ]
+    },
+    {
+      "id": "hem_day_hub",
+      "name": "The Treadle",
+      "description": "One long red thread runs out over the void. The last stitch slips free each time the wheel turns.",
+      "exits": {
+        "north": "hem_day_start",
+        "east": "hem_day_side"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:hem_day",
+          "target": "hem_day_end",
+          "locked_desc": "What will hold the last stitch?"
+        }
+      }
+    },
+    {
+      "id": "hem_day_end",
+      "name": "The Glass",
+      "description": "A small face peers out of a tall mirror. The white dress in the glass has both sleeves.",
+      "exits": {
+        "north": "hem_day_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "What will hold the last stitch?",
+    "steps": [
+      {
+        "room": "hem_day_hub",
+        "question": "What will hold the last stitch?",
+        "prompt": "A snip will cut the tail. A hook can tie a knot.",
+        "answers": [
+          "knot",
+          "tie knot",
+          "hook",
+          "tie it",
+          "use hook"
+        ],
+        "misses": [
+          "snip",
+          "cut",
+          "cut tail"
+        ],
+        "miss_text": "The end slips back through the loop. The wheel starts the row again.",
+        "details": {
+          "thread": "The end darts through the last red loop like a fish.",
+          "tail": "The end darts through the last red loop like a fish."
+        },
+        "hint": "Try a scrap from the bin.",
+        "success": "The hook turns. A knot holds. A small voice asks for a turn."
+      },
+      {
+        "room": "hem_day_hub",
+        "question": "Who can try it on?",
+        "prompt": "The shop has a headless stand and a tall mirror. Two small hands press on the glass from inside.",
+        "answers": [
+          "mirror",
+          "glass",
+          "girl",
+          "child",
+          "in mirror"
+        ],
+        "misses": [
+          "stand",
+          "headless stand"
+        ],
+        "miss_text": "The dress hangs limp. Soft knocks come from behind you.",
+        "details": {
+          "hands": "One finger draws a heart in the mist.",
+          "mirror": "One finger draws a heart in the mist."
+        },
+        "hint": "Where did the voice come from?",
+        "success": "You hold the dress to the glass. The hands slip into two sleeves. The skirt flares out."
+      }
+    ],
+    "after": "A white skirt spins in the glass. The wheel is still."
+  },
+  "artifact": {
+    "id": "hem_day_find",
+    "name": "Thumb Shield",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "hem_day_end"
+    },
+    "hint_sensory": "thumb shield",
+    "notice_dc": -10,
+    "discovery_text": "You find the thumb shield. A cup of brass fits the tip of your thumb.",
+    "mote_value": 9,
+    "feed_effect": "A red thread draws two leaves together. +9 motes.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "The thumb shield lends a hand."
+    },
+    "keep_effect": "You give the thumb shield a spot by the tools. You get +1 on a craft roll at home each day.",
+    "description": "A cup of brass fits the tip of your thumb. Keep it for +1 on a craft roll at home each day. Or feed it for 9 motes."
+  }
+}
