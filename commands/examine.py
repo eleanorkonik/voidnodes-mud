@@ -30,6 +30,11 @@ class ExamineMixin:
     def _inspect_scenery(self, room, target):
         if self._salt_pool(target):
             return True
+        if self._hollow_here(room):
+            word = target.removeprefix("at ").removeprefix("the ")
+            if word in ("hollow", "hidden hollow"):
+                display.narrate("Something is tucked deep in the hollow. " + self._hollow_risk())
+                return True
         if room:
             word = target.removeprefix("at ").removeprefix("the ")
             for names, detail in _WHITE_STEPS.get(room.id, ()):
@@ -238,6 +243,10 @@ class ExamineMixin:
                 if not self.state.get("basket_raised"):
                     sights.extend(["basket", "loop"])
             display.narrate("  " + ", ".join(sights))
+            has_contents = True
+
+        if self._hollow_here(room):
+            display.narrate("  hidden hollow")
             has_contents = True
 
         # Items (including specimens and masterwork)
