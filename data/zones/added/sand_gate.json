@@ -1,0 +1,138 @@
+{
+  "id": "sand_gate",
+  "name": "Sand Gate",
+  "biome": "dune coast",
+  "trail": "High halls",
+  "landing_clue": "Sand Gate — A gate sails alone on a dune.",
+  "aspect": {
+    "text": "Sand Gate",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "sand_gate_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "sand_gate_start"
+    ],
+    [
+      2,
+      2,
+      "sand_gate_side"
+    ],
+    [
+      1,
+      1,
+      "sand_gate_hub"
+    ],
+    [
+      0,
+      1,
+      "sand_gate_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "sand_gate_start",
+      "name": "The Lost Wall",
+      "description": "A gate sails alone on a dune. The wall has blown away.",
+      "exits": {
+        "north": "sand_gate_hub",
+        "east": "sand_gate_side",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "sand_gate_side",
+      "name": "The Brick Pile",
+      "description": "A wedge sits between two sloped bricks. Its wide end points up. A square block lies loose below.",
+      "exits": {
+        "west": "sand_gate_start"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "sand_gate_hub",
+      "name": "The Arch",
+      "description": "A cart jams under a gate. Two blocks hang low above its load.",
+      "exits": {
+        "south": "sand_gate_start"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:sand_gate",
+          "target": "sand_gate_end",
+          "locked_desc": "Which block can come out?"
+        }
+      }
+    },
+    {
+      "id": "sand_gate_end",
+      "name": "The Market",
+      "description": "A date pit sprouts in a broken cup. A cart rolls past.",
+      "exits": {
+        "south": "sand_gate_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which block can come out?",
+    "steps": [
+      {
+        "room": "sand_gate_hub",
+        "question": "Which block can come out?",
+        "prompt": "A square block brushes the load. A wedge rests at the crown.",
+        "answers": [
+          "square",
+          "square block",
+          "remove square block",
+          "pull square"
+        ],
+        "misses": [
+          "wedge",
+          "crown",
+          "remove wedge"
+        ],
+        "miss_text": "The whole arch groans. You push it back.",
+        "details": {
+          "blocks": "Bricks on both sides press hard on the wedge.",
+          "wedge": "Bricks on both sides press hard on the wedge."
+        },
+        "hint": "Look for the block with no weight on it.",
+        "success": "The square slides free. The driver ducks and rolls through."
+      }
+    ],
+    "after": "The wedge holds. The gate casts a long clear shadow."
+  },
+  "artifact": {
+    "id": "sand_gate_find",
+    "name": "Arch Tooth",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "sand_gate_end"
+    },
+    "hint_sensory": "arch tooth",
+    "notice_dc": -10,
+    "discovery_text": "You find the arch tooth. Two slant sides fit snug under a load.",
+    "mote_value": 8,
+    "feed_effect": "A root lifts a stone and holds it high. +8 motes.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The arch tooth lends a hand."
+    },
+    "keep_effect": "You give the arch tooth a spot by the tools. You get +1 on an upgrade roll at home each day.",
+    "description": "Two slant sides fit snug under a load. Keep it for +1 on an upgrade roll at home each day. Or feed it for 8 motes."
+  }
+}

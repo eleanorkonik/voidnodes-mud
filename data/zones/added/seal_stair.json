@@ -1,0 +1,139 @@
+{
+  "id": "seal_stair",
+  "name": "Seal Stair",
+  "biome": "dry plain",
+  "trail": "High halls",
+  "landing_clue": "Seal Stair — A tower of steps stands on a lone brick.",
+  "aspect": {
+    "text": "Seal Stair",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "seal_stair_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "seal_stair_start"
+    ],
+    [
+      0,
+      0,
+      "seal_stair_side"
+    ],
+    [
+      1,
+      1,
+      "seal_stair_hub"
+    ],
+    [
+      2,
+      1,
+      "seal_stair_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "seal_stair_start",
+      "name": "The Tall Store",
+      "description": "A tower of steps stands on a lone brick. Grain pours up its side in sacks.",
+      "exits": {
+        "south": "seal_stair_hub",
+        "west": "seal_stair_side",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "seal_stair_side",
+      "name": "The Clay Rack",
+      "description": "A sack earns a dot at the foot, a bar halfway up and a ring at the top. The marks go on the same lump of clay.",
+      "exits": {
+        "east": "seal_stair_start"
+      },
+      "items": [
+        "torn_fabric"
+      ]
+    },
+    {
+      "id": "seal_stair_hub",
+      "name": "The Runner",
+      "description": "A boy comes down with a ring of keys. His twin waits with a sack and a clay slip.",
+      "exits": {
+        "north": "seal_stair_start"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:seal_stair",
+          "target": "seal_stair_end",
+          "locked_desc": "Where did the slip miss a mark?"
+        }
+      }
+    },
+    {
+      "id": "seal_stair_end",
+      "name": "The Grain Loft",
+      "description": "A mouse weighs a single grain on a gold scale.",
+      "exits": {
+        "north": "seal_stair_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Where did the slip miss a mark?",
+    "steps": [
+      {
+        "room": "seal_stair_hub",
+        "question": "Where did the slip miss a mark?",
+        "prompt": "A dot and a ring touch on the clay. Three desks serve the foot, middle and top.",
+        "answers": [
+          "middle",
+          "middle desk",
+          "halfway",
+          "bar"
+        ],
+        "misses": [
+          "foot",
+          "top",
+          "top desk",
+          "foot desk"
+        ],
+        "miss_text": "The clerk fits his seal into a mark already there.",
+        "details": {
+          "slip": "There is space for one slim stroke between the marks.",
+          "clay": "There is space for one slim stroke between the marks."
+        },
+        "hint": "Read the steps on the clay rack.",
+        "success": "A bar joins the dot to the ring. The twins trade places."
+      }
+    ],
+    "after": "Two sets of tracks run up and down in the dust."
+  },
+  "artifact": {
+    "id": "seal_stair_find",
+    "name": "Mouse Scale",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "seal_stair_end"
+    },
+    "hint_sensory": "mouse scale",
+    "notice_dc": -10,
+    "discovery_text": "You find the mouse scale. A grain tips one brass pan.",
+    "mote_value": 8,
+    "feed_effect": "A seed coat tips open. +8 motes.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "The mouse scale lends a hand."
+    },
+    "keep_effect": "You give the mouse scale a spot by the tools. You get +1 on a craft roll at home each day.",
+    "description": "A grain tips one brass pan. Keep it for +1 on a craft roll at home each day. Or feed it for 8 motes."
+  }
+}

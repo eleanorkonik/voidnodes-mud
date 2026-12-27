@@ -1,0 +1,140 @@
+{
+  "id": "tar_track",
+  "name": "Tar Track",
+  "biome": "salt marsh",
+  "trail": "Old roads",
+  "landing_clue": "Tar Track — A cart track curls up at the edge of the sky.",
+  "aspect": {
+    "text": "Tar Track",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "tar_track_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "tar_track_start"
+    ],
+    [
+      2,
+      1,
+      "tar_track_side"
+    ],
+    [
+      1,
+      1,
+      "tar_track_hub"
+    ],
+    [
+      1,
+      0,
+      "tar_track_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "tar_track_start",
+      "name": "The Soft Road",
+      "description": "A cart track curls up at the edge of the sky. Hot bubbles break through it.",
+      "exits": {
+        "west": "tar_track_hub",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "tar_track_side",
+      "name": "The Sand Tray",
+      "description": "One strip of pitch has sand mixed in. A wheel left a clean line on it. The plain strip still holds half a wheel.",
+      "exits": {
+        "north": "tar_track_hub"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "tar_track_hub",
+      "name": "The Gap",
+      "description": "The road crew waits by a fire. Their boots stick to the ground.",
+      "exits": {
+        "east": "tar_track_start",
+        "south": "tar_track_side"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:tar_track",
+          "target": "tar_track_end",
+          "locked_desc": "Which pitch will let the wheels go?"
+        }
+      }
+    },
+    {
+      "id": "tar_track_end",
+      "name": "The Dry Turn",
+      "description": "A track runs straight into a bank of stars.",
+      "exits": {
+        "east": "tar_track_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which pitch will let the wheels go?",
+    "steps": [
+      {
+        "room": "tar_track_hub",
+        "question": "Which pitch will let the wheels go?",
+        "prompt": "A smooth pot and a sandy pot sit on the coals.",
+        "answers": [
+          "sandy",
+          "sand",
+          "sandy pot",
+          "sandy pitch",
+          "mix sand"
+        ],
+        "misses": [
+          "smooth",
+          "plain",
+          "smooth pot",
+          "plain pitch"
+        ],
+        "miss_text": "The brush sticks fast. A boot comes off.",
+        "details": {
+          "pots": "The smooth pitch makes long black strings.",
+          "brush": "The smooth pitch makes long black strings."
+        },
+        "hint": "Which strip let go of the wheel?",
+        "success": "The sand bites. A cart rolls over the patch and leaves two clean lines."
+      }
+    ],
+    "after": "A loose boot stands in a pot. The road is clear."
+  },
+  "artifact": {
+    "id": "tar_track_find",
+    "name": "Pitch Knife",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "tar_track_end"
+    },
+    "hint_sensory": "pitch knife",
+    "notice_dc": -10,
+    "discovery_text": "You find the pitch knife. Black tar slides off its edge.",
+    "mote_value": 8,
+    "feed_effect": "A dark seam seals the bark. +8 motes.",
+    "keep_items": [
+      "basic_tools",
+      "metal_scraps"
+    ],
+    "keep_effect": "You set the pitch knife on the pad. The crew trades you tools and scrap.",
+    "description": "Black tar slides off its edge. Keep it for tools and scrap. Or feed it for 8 motes."
+  }
+}

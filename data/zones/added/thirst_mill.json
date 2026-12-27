@@ -1,0 +1,138 @@
+{
+  "id": "thirst_mill",
+  "name": "Thirst Mill",
+  "biome": "flood plain",
+  "trail": "Water works",
+  "landing_clue": "Thirst Mill — Half a field rides a flood.",
+  "aspect": {
+    "text": "Thirst Mill",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "thirst_mill_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "thirst_mill_start"
+    ],
+    [
+      1,
+      2,
+      "thirst_mill_side"
+    ],
+    [
+      1,
+      1,
+      "thirst_mill_hub"
+    ],
+    [
+      2,
+      1,
+      "thirst_mill_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "thirst_mill_start",
+      "name": "The Tilted Field",
+      "description": "Half a field rides a flood. The other half is bone dry.",
+      "exits": {
+        "south": "thirst_mill_hub",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "thirst_mill_side",
+      "name": "The Test Trough",
+      "description": "A toy screw lies in a pan. Turn the red grip and a pea rolls down. Turn the blue and it climbs.",
+      "exits": {
+        "west": "thirst_mill_hub"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "thirst_mill_hub",
+      "name": "The Long Screw",
+      "description": "A mill wheel spins. Water runs out of the screw into the flood below.",
+      "exits": {
+        "north": "thirst_mill_start",
+        "east": "thirst_mill_side"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:thirst_mill",
+          "target": "thirst_mill_end",
+          "locked_desc": "How can water climb?"
+        }
+      }
+    },
+    {
+      "id": "thirst_mill_end",
+      "name": "The Top Row",
+      "description": "Green shoots bend over the lip of a full ditch.",
+      "exits": {
+        "north": "thirst_mill_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "How can water climb?",
+    "steps": [
+      {
+        "room": "thirst_mill_hub",
+        "question": "How can water climb?",
+        "prompt": "Two grips turn the screw. One is red. One is blue.",
+        "answers": [
+          "blue",
+          "blue grip",
+          "turn blue",
+          "turn blue grip"
+        ],
+        "misses": [
+          "red",
+          "red grip",
+          "turn red"
+        ],
+        "miss_text": "The last drops run down. The wheel spins faster.",
+        "details": {
+          "grips": "The screw has the same twist as the toy.",
+          "screw": "The screw has the same twist as the toy."
+        },
+        "hint": "Which grip lifts a pea?",
+        "success": "The wheel bucks. Each turn lifts a bright scoop of water."
+      }
+    ],
+    "after": "A thin stream runs uphill in the sun."
+  },
+  "artifact": {
+    "id": "thirst_mill_find",
+    "name": "Flood Crank",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "thirst_mill_end"
+    },
+    "hint_sensory": "flood crank",
+    "notice_dc": -10,
+    "discovery_text": "You find the flood crank. Its handle turns with one finger.",
+    "mote_value": 8,
+    "feed_effect": "Water coils round the stem. +8 motes.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The flood crank lends a hand."
+    },
+    "keep_effect": "You give the flood crank a spot by the tools. You get +1 on an upgrade roll at home each day.",
+    "description": "Its handle turns with one finger. Keep it for +1 on an upgrade roll at home each day. Or feed it for 8 motes."
+  }
+}

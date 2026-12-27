@@ -1,0 +1,139 @@
+{
+  "id": "silt_house",
+  "name": "Silt House",
+  "biome": "river bank",
+  "trail": "Water works",
+  "landing_clue": "Silt House — A house drifts past with one wall gone.",
+  "aspect": {
+    "text": "Silt House",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "silt_house_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "silt_house_start"
+    ],
+    [
+      2,
+      0,
+      "silt_house_side"
+    ],
+    [
+      1,
+      1,
+      "silt_house_hub"
+    ],
+    [
+      1,
+      2,
+      "silt_house_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "silt_house_start",
+      "name": "A Slice of Home",
+      "description": "A house drifts past with one wall gone. Rain falls inside on a clear day.",
+      "exits": {
+        "east": "silt_house_hub",
+        "south": "silt_house_side",
+        "west": "skerry_landing"
+      }
+    },
+    {
+      "id": "silt_house_side",
+      "name": "The Loft",
+      "description": "A jar of milk sits in dry flour. Wet red clay rings a jar of wash water. A thin crack runs to the stair.",
+      "exits": {
+        "north": "silt_house_start"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "silt_house_hub",
+      "name": "The Byre",
+      "description": "Pink drops fall on a goat. It keeps moving its bed.",
+      "exits": {
+        "west": "silt_house_start"
+      },
+      "locked_exits": {
+        "east": {
+          "condition": "solved:silt_house",
+          "target": "silt_house_end",
+          "locked_desc": "Which jar needs a patch?"
+        }
+      }
+    },
+    {
+      "id": "silt_house_end",
+      "name": "The Cool Room",
+      "description": "A wet hoof print dries beside a stool.",
+      "exits": {
+        "west": "silt_house_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which jar needs a patch?",
+    "steps": [
+      {
+        "room": "silt_house_hub",
+        "question": "Which jar needs a patch?",
+        "prompt": "The milk jar and the wash jar stand just above the goat.",
+        "answers": [
+          "wash",
+          "wash jar",
+          "water",
+          "wash water",
+          "patch wash jar"
+        ],
+        "misses": [
+          "milk",
+          "milk jar",
+          "patch milk jar"
+        ],
+        "miss_text": "A puff of flour falls. The goat sneezes.",
+        "details": {
+          "drops": "The drops leave red grit on its coat.",
+          "goat": "The drops leave red grit on its coat."
+        },
+        "hint": "Trace the red grit upstairs.",
+        "success": "You press clay into a split. The last drop lands on a horn."
+      }
+    ],
+    "after": "The goat sleeps on its back with all four feet in the air."
+  },
+  "artifact": {
+    "id": "silt_house_find",
+    "name": "Silt Pad",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "silt_house_end"
+    },
+    "hint_sensory": "silt pad",
+    "notice_dc": -10,
+    "discovery_text": "You find the silt pad. Soft clay seals a hole at a touch.",
+    "mote_value": 7,
+    "feed_effect": "A coat of red clay holds the rain. +7 motes.",
+    "keep_items": [
+      "shelter_patch",
+      "torn_fabric"
+    ],
+    "keep_effect": "You set the silt pad on the pad. The crew trades you a patch and cloth.",
+    "description": "Soft clay seals a hole at a touch. Keep it for a patch and cloth. Or feed it for 7 motes."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "lost_quay",
+  "name": "Lost Quay",
+  "biome": "dry coast",
+  "trail": "Old roads",
+  "landing_clue": "Lost Quay — Ships turn in half a wheel of sea.",
+  "aspect": {
+    "text": "Lost Quay",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "lost_quay_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "lost_quay_start"
+    ],
+    [
+      1,
+      0,
+      "lost_quay_side"
+    ],
+    [
+      1,
+      1,
+      "lost_quay_hub"
+    ],
+    [
+      0,
+      1,
+      "lost_quay_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "lost_quay_start",
+      "name": "The Half Port",
+      "description": "Ships turn in half a wheel of sea. The other half is stars.",
+      "exits": {
+        "north": "lost_quay_hub",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "lost_quay_side",
+      "name": "The Tally Wall",
+      "description": "A fish boat left blue paint. An oil boat left a black ring. A salt boat left white grit.",
+      "exits": {
+        "east": "lost_quay_hub"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "lost_quay_hub",
+      "name": "The Blank Pier",
+      "description": "One ship has lost its mark. Blue flakes and a black ring stain the two full berths.",
+      "exits": {
+        "south": "lost_quay_start",
+        "west": "lost_quay_side"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:lost_quay",
+          "target": "lost_quay_end",
+          "locked_desc": "Which load went missing?"
+        }
+      }
+    },
+    {
+      "id": "lost_quay_end",
+      "name": "The Hold",
+      "description": "A white crust shines on the ribs of a ship.",
+      "exits": {
+        "south": "lost_quay_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which load went missing?",
+    "steps": [
+      {
+        "room": "lost_quay_hub",
+        "question": "Which load went missing?",
+        "prompt": "Three stamps show fish, oil and salt. The last berth is bare.",
+        "answers": [
+          "salt",
+          "salt boat",
+          "salt stamp",
+          "stamp salt"
+        ],
+        "misses": [
+          "fish",
+          "oil",
+          "fish boat",
+          "oil boat"
+        ],
+        "miss_text": "A bell rings twice. That ship is here already.",
+        "details": {
+          "pier": "A gull pecks at a white grain in a crack.",
+          "berth": "A gull pecks at a white grain in a crack."
+        },
+        "hint": "Match the two stains first.",
+        "success": "A ship slides out of the stars. Salt falls on the pier like snow."
+      }
+    ],
+    "after": "Three boats rock in a row. A gull drinks from a bucket."
+  },
+  "artifact": {
+    "id": "lost_quay_find",
+    "name": "Salt Seal",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "lost_quay_end"
+    },
+    "hint_sensory": "salt seal",
+    "notice_dc": -10,
+    "discovery_text": "You find the salt seal. A ship in white stone leaves a print in wax.",
+    "mote_value": 9,
+    "feed_effect": "White sails unfurl among the leaves. +9 motes.",
+    "keep_items": [
+      "ancient_alloys",
+      "wire"
+    ],
+    "keep_effect": "You set the salt seal on the pad. The crew trades you old metal and wire.",
+    "description": "A ship in white stone leaves a print in wax. Keep it for old metal and wire. Or feed it for 9 motes."
+  }
+}
