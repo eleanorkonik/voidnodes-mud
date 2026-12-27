@@ -4,7 +4,7 @@
         {
             "id": "skerry_central",
             "name": "Central Clearing",
-            "description": "Four paths meet here. You feel the ground hum under your feet. A shelter stands to the north. The path south leads to the edge of the island.",
+            "description": "Four paths meet here. You feel the ground hum under your feet. A shelter stands to the north. The south path ends at the rim. Half a stone arch hangs in the dark beyond it.",
             "zone": "skerry",
             "exits": {"north": "skerry_shelter", "east": "skerry_hollow", "south": "skerry_landing", "west": "skerry_junkyard"},
             "aspects": ["The Ground Hums With Something Alive"],

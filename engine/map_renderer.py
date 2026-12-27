@@ -280,13 +280,17 @@ def _render_grid(grid, zone_name, zone_id, rooms, current_room_id):
     return lines
 
 
-def render_zone_map(zone_id, rooms, current_room_id):
+def zone_layouts(zones):
+    return {**ZONE_LAYOUTS, **{key: z for key, z in zones.items() if z.get("grid")}}
+
+
+def render_zone_map(zone_id, rooms, current_room_id, zones=None):
     """Render a fog-of-war ASCII map for a single zone."""
     if zone_id == "skerry":
         grid = _build_skerry_grid(rooms)
         return _render_grid(grid, "The Skerry", "skerry", rooms, current_room_id)
 
-    layout = ZONE_LAYOUTS.get(zone_id)
+    layout = zone_layouts(zones or {}).get(zone_id)
     if not layout:
         return [f"  Unknown zone: {zone_id}"]
 
@@ -299,7 +303,7 @@ def render_all_zones_overview(zones_data, rooms, current_room_id):
     lines.append(f"  {display.BOLD}Zone Overview{display.RESET}")
     lines.append("")
 
-    current_zone = get_zone_for_room(current_room_id)
+    current_zone = rooms[current_room_id].zone if current_room_id in rooms else None
 
     # Skerry (dynamic)
     skerry_grid = _build_skerry_grid(rooms)
@@ -310,8 +314,7 @@ def render_all_zones_overview(zones_data, rooms, current_room_id):
     bar = "\u2588" * skerry_discovered + "\u2591" * (skerry_total - skerry_discovered)
     lines.append(f"  {display.GREEN}The Skerry{display.RESET} [{bar}] {skerry_discovered}/{skerry_total}{marker}")
 
-    # Other zones (hardcoded)
-    for zone_id, layout in ZONE_LAYOUTS.items():
+    for zone_id, layout in zone_layouts(zones_data).items():
         grid = layout["grid"]
         total = len(grid)
         discovered = sum(1 for _, _, rid in grid

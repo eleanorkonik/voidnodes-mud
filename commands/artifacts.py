@@ -66,7 +66,9 @@ class ArtifactsMixin:
                 self.state.setdefault("artifacts_status", {})[art_id] = "kept"
                 self._on_artifact_resolved(art_id)
 
-                if art_id in ("wax_feather", "eliok_house"):
+                if art_id in ("wax_feather", "eliok_house") or art.get("keep_items"):
+                    for item in art.get("keep_items", []):
+                        self.rooms["skerry_landing"].add_item(item)
                     # These finds stay at home for both roles.
                     char.remove_from_inventory(art_id)
                     self._move_artifact(art_id, None, None)

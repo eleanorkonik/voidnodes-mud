@@ -135,6 +135,9 @@ def display_room(room, game_state):
         else:
             narrate("A basket bobs in the pool. A loop sticks up from the lid.")
     if room.id == "skerry_landing":
+        for zone in game_state.get("zones", {}).values():
+            if zone.get("landing_clue"):
+                narrate(zone["landing_clue"])
         feather = game_state.get("artifacts_status", {}).get("wax_feather")
         if feather == "kept":
             narrate("A white feather hangs by the fire. A bead of wax shines on its tip.")
@@ -498,7 +501,7 @@ def display_help(phase, seed_name="Tuft"):
     ]
     farming = [
         ("PLANT <specimen> [plot]", "Plant a specimen in a garden plot"),
-        ("HARVEST [plot]", "Harvest ready crops"),
+        ("HARVEST [name or number]", "Pick one crop. HARVEST picks all ripe crops."),
         ("TEND <plot>", "Check a crop for free"),
         ("TEND <plot> WITH MOTE", "Spend 1 mote for up to 3 more growth points. Once a day."),
         ("SURVEY", "View all garden plots and growth"),

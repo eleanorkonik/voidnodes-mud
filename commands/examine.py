@@ -499,8 +499,7 @@ class ExamineMixin:
                     else:
                         print(f"    {display.DIM}Working:   —{display.RESET}")
                 elif room.id == "skerry_landing":
-                    node_count = sum(1 for dest in room.exits.values()
-                                     if not dest.startswith("skerry_"))
+                    node_count = len(self._get_void_crossings(room))
                     print(f"    {display.DIM}{node_count} node{'s' if node_count != 1 else ''} within sensing distance{display.RESET}")
                 else:
                     print(f"    {display.DIM}—{display.RESET}")
@@ -862,7 +861,11 @@ class ExamineMixin:
             return
 
         if args:
-            zone_id = map_renderer.resolve_zone_name(args[0])
+            query = " ".join(args).lower()
+            zone_id = next((key for key, z in self.state["zones"].items()
+                            if z.get("grid") and query in (key, z["name"].lower(),
+                                                           z["name"].lower().removeprefix("the "))),
+                           map_renderer.resolve_zone_name(args[0]))
             if not zone_id:
                 display.error(f"Unknown zone: '{args[0]}'. Try: skerry, debris, coral, wreck, verdant, steps")
                 return
@@ -873,7 +876,7 @@ class ExamineMixin:
                     if r.id.startswith("skerry_")
                 )
             else:
-                layout = map_renderer.ZONE_LAYOUTS.get(zone_id, {})
+                layout = map_renderer.zone_layouts(self.state["zones"]).get(zone_id, {})
                 discovered = any(
                     self.rooms.get(rid) and self.rooms[rid].discovered
                     for _, _, rid in layout.get("grid", [])
@@ -881,16 +884,16 @@ class ExamineMixin:
             if not discovered:
                 display.error(f"You haven't discovered anything in that zone yet.")
                 return
-            lines = map_renderer.render_zone_map(zone_id, self.rooms, current_id)
+            lines = map_renderer.render_zone_map(zone_id, self.rooms, current_id, self.state["zones"])
             for line in lines:
                 print(line)
             return
 
         # Default: show current zone
         if current_id:
-            zone_id = map_renderer.get_zone_for_room(current_id)
+            zone_id = current.zone
             if zone_id:
-                lines = map_renderer.render_zone_map(zone_id, self.rooms, current_id)
+                lines = map_renderer.render_zone_map(zone_id, self.rooms, current_id, self.state["zones"])
                 for line in lines:
                     print(line)
                 return

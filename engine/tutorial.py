@@ -135,7 +135,7 @@ def hint(game):
         elif room and room.id == "skerry_junkyard":
             display.info("LOOK shows the exits. Type a direction to walk.")
         else:
-            display.info("Someone on this island needs a hand. Look for a roof.")
+            display.info("Someone on this skerry needs a hand. Look for a roof.")
     elif game.in_combat:
         display.info("You can ATTACK, DEFEND or RETREAT.")
     elif room and room.zone == "skerry" and "wax_feather" in game.current_character().inventory:

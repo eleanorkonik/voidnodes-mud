@@ -58,13 +58,18 @@ class MovementMixin:
         """Look up the chosen artifact for a zone from game state."""
         return self.state.get("zone_artifacts", {}).get(zone_id)
 
-    def _get_void_crossings(self, room):
+    def _get_void_crossings(self, room, *, include_drifters=True):
         """Find exits from this room that cross into a different zone."""
         crossings = {}
         for direction, target_id in room.exits.items():
             target = self.rooms.get(target_id)
             if target and target.zone != room.zone:
                 crossings[direction] = target
+        # SEEK can reach a drifting zone without taking a compass exit.
+        if include_drifters and room.id == "skerry_landing":
+            for key, zone in self.state["zones"].items():
+                if zone.get("landing_clue") and zone["entry_room"] in self.rooms:
+                    crossings["seek:" + key] = self.rooms[zone["entry_room"]]
         return crossings
 
     def _get_zone_aspect_for_zone(self, zone_id):
@@ -374,7 +379,7 @@ class MovementMixin:
 
         if not self._pay_for_launch(target_room.zone):
             return
-        target_id = room.exits[direction]
+        target_id = target_room.id
         phase = self.state["current_phase"]
         self.state[f"{phase}_location"] = target_id
         first_visit = not target_room.discovered
@@ -531,7 +536,7 @@ class MovementMixin:
         if not room:
             return
 
-        crossings = self._get_void_crossings(room)
+        crossings = self._get_void_crossings(room, include_drifters=False)
         if not crossings:
             display.error("There's no void to cross here.")
             return
@@ -545,7 +550,7 @@ class MovementMixin:
             target_room = crossings[direction]
             if not self._pay_for_launch(target_room.zone):
                 return
-            target_id = room.exits[direction]
+            target_id = target_room.id
             phase = self.state["current_phase"]
             self.state[f"{phase}_location"] = target_id
             target_room.discover()

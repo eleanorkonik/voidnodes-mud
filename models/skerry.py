@@ -1,4 +1,4 @@
-"""Skerry state — the home base, expandable island in the void."""
+"""Skerry state — the growing home base in the void."""
 
 from models.room import Room
 from engine import farming

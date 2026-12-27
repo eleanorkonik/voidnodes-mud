@@ -81,6 +81,7 @@ def load_game(slot_name):
     if not isinstance(state, dict):
         raise ValueError("Missing world")
     _migrate_state(state)
+    _add_zones(state)
     return state
 
 
@@ -440,6 +441,33 @@ def _load_zones():
     return zones
 
 
+def _add_zones(state):
+    """Install new self-contained zones once. Saved rooms and finds win on reload."""
+    zones = state["zones"]
+    occupied = {r["id"] for z in [state["skerry"], *zones.values()] for r in z["rooms"]}
+    for path in sorted((DATA_DIR / "zones" / "added").glob("*.json")):
+        if path.stem in zones:
+            continue
+        zone = json.loads(path.read_text(encoding="utf-8"))
+        key = zone["id"]
+        art = zone.pop("artifact")
+        rooms = {r["id"]: r for r in zone["rooms"]}
+        if (key != path.stem or len(rooms) != len(zone["rooms"]) or occupied.intersection(rooms)
+                or art["id"] in state["artifacts"] or art["id"] in state["items_db"]):
+            raise ValueError(f"Check zone and item IDs in {path.name}")
+        zone["artifact_pool"] = [art["id"]]
+        art["originZone"] = key
+        for room in rooms.values():
+            room["zone"] = key
+            for field in ("npcs", "enemies", "items", "aspects"):
+                room.setdefault(field, [])
+        zones[key] = zone
+        occupied.update(rooms)
+        state["rooms"].update(rooms)
+        state["artifacts"][art["id"]] = art
+        state["zone_artifacts"][key] = art["id"]
+
+
 def _spawn_zone_npcs(zones, npcs, all_rooms):
     """Randomly select which NPCs spawn per zone. Zones without npc_pool spawn all NPCs as before."""
     for zone_id, zone in zones.items():
@@ -548,7 +576,7 @@ def new_game_state():
         "artifacts_status": {},  # tracks discovered/kept/fed
         "event_log": [{"day": 1, "phase": "prologue", "type": "game_start", "actor": "miria",
                        "location": "skerry_central", "comic_weight": 5,
-                       "details": "Arrived at the skerry, a tiny island of solid ground in the endless void."}],
+                       "details": "Arrived at the skerry, a patch of solid ground in the endless void."}],
         "extractions": 0,
         "explorer_location": "skerry_shelter",
         "steward_location": "skerry_junkyard",
@@ -565,4 +593,5 @@ def new_game_state():
         "consequence_meta": {},  # {char_sev_idx: {taken_at: N, cure: item_id}}
         "beacons": {},  # {zone_id: entry_room_id}
     }
+    _add_zones(state)
     return state

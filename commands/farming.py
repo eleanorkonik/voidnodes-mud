@@ -130,8 +130,8 @@ class FarmingMixin:
 
         plots = self._current_garden_plots()
 
-        # If no args, harvest all ready plots
-        if not args:
+        target = " ".join(args).removeprefix("the ")
+        if not args or target == "all":
             harvested_any = False
             for plot in plots:
                 if farming.is_harvestable(plot):
@@ -149,13 +149,23 @@ class FarmingMixin:
                 display.narrate("Nothing ready to harvest.")
             return
 
-        # Harvest specific plot
-        plot_num = " ".join(args).strip()
         try:
-            plot_id = int(plot_num)
+            plot_id = int(target.removeprefix("plot "))
         except ValueError:
-            display.error("HARVEST [plot number] — specify which plot, or just HARVEST for all.")
-            return
+            # Match whole words so a typo cannot spend a different crop.
+            matches = []
+            for plot in plots:
+                plant = plot.get("plant")
+                if plant and target and f" {target} " in f" {plant['name'].lower()} ":
+                    matches.append(plot["id"])
+            if not matches:
+                display.error("No crop by that name grows here.")
+                return
+            if len(matches) > 1:
+                numbers = ", ".join(map(str, matches))
+                display.info(f"Which plot? Pick a number from this list: {numbers}.")
+                return
+            plot_id = matches[0]
 
         plot = self.skerry.get_plot(plot_id)
         if not plot:
