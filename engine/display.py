@@ -134,6 +134,8 @@ def display_room(room, game_state):
             narrate("A torn net hangs on the rocks. The pool is still.")
         else:
             narrate("A basket bobs in the pool. A loop sticks up from the lid.")
+    if game_state.get("hollow_here"):
+        narrate("You know this place now. A hidden hollow hums in the ground.")
     if room.id == "skerry_landing":
         for zone in game_state.get("zones", {}).values():
             if zone.get("landing_clue"):
@@ -458,7 +460,7 @@ def display_help(phase, seed_name="Tuft"):
         ("PROBE <thing>", "Examine a discovered artifact or item"),
         ("SEEK [aspect]", "A beacon trip costs 1 mote each way." if phase == "steward"
          else "It costs 1 mote to go. Home is free."),
-        ("ROOT", "Root around for a hidden hollow on a return trip (risks one stress)"),
+        ("ROOT", "Try a hidden hollow (risks one stress, or a wound if stress is full)"),
         ("RETREAT", f"Emergency retreat (costs {seed_name} motes)"),
         ("PLACE BEACON", "Mark a cleared spot for the steward"),
         ("RECLAIM BEACON", "Take your beacon back"),

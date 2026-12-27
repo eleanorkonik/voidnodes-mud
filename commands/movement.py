@@ -159,12 +159,17 @@ class MovementMixin:
 
     # ── Return-trip hidden cache (#141) ──────────────────────────
 
-    def _record_zone_visit(self, zone_id):
-        """Count an explorer outing to a zone, so a return trip can offer a hidden cache."""
+    def _record_zone_visit(self, room):
+        """Count an outing. The second one binds a hidden hollow to the arrival room."""
+        zone_id = room.zone
         if zone_id == "skerry":
             return
         visits = self.state.setdefault("zone_visits", {})
         visits[zone_id] = visits.get(zone_id, 0) + 1
+        rooms = self.state.setdefault("zone_cache_rooms", {})
+        if self._cache_available(zone_id) and zone_id not in rooms:
+            rooms[zone_id] = room.id
+            self._log_event("hidden_cache_offered", comic_weight=3, zone=zone_id)
 
     def _cache_available(self, zone_id):
         """A hidden cache waits from the second outing to a zone until it is found or cleared."""
@@ -176,30 +181,17 @@ class MovementMixin:
             return False
         return zone_id not in self.state.get("zone_cache_found", [])
 
-    def _present_hidden_cache(self, room):
-        """Offer a hidden cache on a return outing, at the risk of one stress.
+    def _hollow_here(self, room):
+        """True when the explorer stands in the room that holds an unclaimed hollow."""
+        return bool(room and self.state["current_phase"] == "explorer"
+                    and self._cache_available(room.zone)
+                    and self.state.get("zone_cache_rooms", {}).get(room.zone) == room.id)
 
-        Runs after the existing passive Notice check on explorer arrival, and never
-        in combat. The full offer is shown the first time; later outings get a short
-        reminder, so a player who ignored it can still reach for it with ROOT.
-        """
-        if self.state["current_phase"] != "explorer":
-            return
-        if self.in_combat or self.in_recruit or self.in_social_encounter or self.in_compel:
-            return
-        zone_id = room.zone
-        if not self._cache_available(zone_id):
-            return
-        offered = self.state.setdefault("zone_cache_offered", [])
-        if zone_id not in offered:
-            offered.append(zone_id)
-            print()
-            display.narrate("You know this place now. A hidden hollow hums in the ground. Reaching for it risks one stress.")
-            display.narrate("Root around to reach for it, or leave it be.")
-            self._log_event("hidden_cache_offered", comic_weight=3, zone=zone_id)
-        else:
-            print()
-            display.narrate("The hidden hollow here still waits. Reaching for it still risks one stress. Root to try, or leave it be.")
+    def _hollow_risk(self):
+        """Say what a slip costs right now."""
+        if self.explorer.is_taken_out():
+            return "Your stress is full. A slip here will leave a wound."
+        return "A slip here costs one stress."
 
     def _finalize_cache_consequence(self, severity):
         """Name the fresh 'Pending' consequence a failed try leaves at a full stress track."""
@@ -225,14 +217,19 @@ class MovementMixin:
         if zone_id == "skerry":
             display.narrate("There's no hidden hollow here.")
             return
-        if not self._cache_available(zone_id):
-            display.narrate("There's no hollow here worth reaching for.")
+        if not self._hollow_here(room):
+            if self._cache_available(zone_id) and zone_id in self.state.get("zone_cache_rooms", {}):
+                display.narrate("The hollow is not here. It hums back where you landed.")
+            else:
+                display.narrate("There's no hollow here worth reaching for.")
             return
 
-        display.narrate("You reach for the hollow. This risks one stress.")
-        notice_val = self.explorer.get_skill("Notice")
+        display.narrate("You reach for the hollow. " + self._hollow_risk())
+        invoke_bonus = self._consume_invoke_bonus(skill="Notice")
+        notice_val = self.explorer.get_skill("Notice") + invoke_bonus
+        label = f"Notice+{invoke_bonus}" if invoke_bonus else "Notice"
         total, shifts, dice_result = dice.skill_check(notice_val, 2)
-        print(f"  Notice: {dice.roll_description(dice_result, notice_val, 'Notice')} vs DC 2")
+        print(f"  Notice: {dice.roll_description(dice_result, notice_val, label)} vs DC 2")
 
         if shifts >= 0:
             zone = self.state["zones"].get(zone_id, {})
@@ -405,6 +402,8 @@ class MovementMixin:
         else:
             self._narrate_void_crossing(room, target_room)
 
+        if phase == "explorer":
+            self._record_zone_visit(target_room)
         display.display_room(target_room, self.game_context())
 
         # Check for aggressive enemies (explorer only) + passive artifact discovery
@@ -412,10 +411,6 @@ class MovementMixin:
             self._on_room_enter(target_room)
         else:
             self._check_passive_artifact_discovery(target_room)
-
-        if phase == "explorer" and target_room.zone != "skerry":
-            self._record_zone_visit(target_room.zone)
-            self._present_hidden_cache(target_room)
 
     def _steward_seek(self, args):
         """SEEK for steward — travel to beaconed zones or return home."""
@@ -565,15 +560,13 @@ class MovementMixin:
                 self._day_transition()
             else:
                 self._narrate_void_crossing(room, target_room)
+            if phase == "explorer":
+                self._record_zone_visit(target_room)
             display.display_room(target_room, self.game_context())
             if self.state["current_phase"] == "explorer":
                 self._on_room_enter(target_room)
             else:
                 self._check_passive_artifact_discovery(target_room)
-
-            if self.state["current_phase"] == "explorer" and target_room.zone != "skerry":
-                self._record_zone_visit(target_room.zone)
-                self._present_hidden_cache(target_room)
             return
 
         # Multiple crossings — show what the seed senses and prompt SEEK

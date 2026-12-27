@@ -1,9 +1,8 @@
 """Regression tests for the return-trip hidden cache (#141).
 
-On the second outing to a zone that is not cleared yet — and once per zone after
-that until it is found — the explorer can ROOT around for a hidden cache at the
-risk of one stress. The game states that risk before the choice, so a player can
-ignore it or reach for it. These drive the real commands through the parser from a
+The second outing to a zone that is not cleared yet binds a hidden hollow to the
+arrival room. The room shows the sign until the find is made. LOOK HOLLOW tells the
+risk, and HELP alone names ROOT. A player can ignore it or reach for it. These drive the real commands through the parser from a
 fresh, isolated save (never a player's). Notice rolls are patched so success and
 failure are decided independently of the dice, per the test-coverage playbook.
 
@@ -28,6 +27,7 @@ from test_combat import handle
 # only for the on-screen description, so it must stay a valid FATE roll.
 SUCCESS = (3, 1, [1, 1, 0, -1])
 FAILURE = (0, -1, [-1, -1, 0, 0])
+SIGN = "A hidden hollow hums in the ground."
 
 
 class ReturnCacheTests(unittest.TestCase):
@@ -83,15 +83,17 @@ class ReturnCacheTests(unittest.TestCase):
         g = self.start()
         out = self.offered(g)
         zone = g.current_room().zone
-        self.assertIn("hidden hollow", out.lower())
-        self.assertIn("risk", out.lower())
-        self.assertIn("ROOT", out.upper())
+        self.assertIn(SIGN, out)
+        # The sign tells no command. HELP does.
+        self.assertNotIn("root", out.lower())
+        self.assertNotIn("leave it be", out.lower())
+        self.assertIn("ROOT  ", handle(g, "help"))
         # Ignored: nothing spent, nothing found, the hollow still waits.
         self.assertEqual(g.state.get("zone_cache_found", []), [])
         self.assertTrue(g._cache_available(zone))
         # Go home and out once more: the hollow still waits to be tried.
         reminder = handle(g, "seek home", "south", "south", "seek dead ship")
-        self.assertIn("still waits", reminder.lower())
+        self.assertEqual(reminder.count(SIGN), 1)
         self.assertEqual(g.state.get("zone_cache_found", []), [])
 
     def test_success_finds_a_cache_once(self):
@@ -218,7 +220,7 @@ class ReturnCacheTests(unittest.TestCase):
         self.outing(g)
         self.back_to_the_ship(g)
         zone = g.current_room().zone
-        for key in ("zone_visits", "zone_cache_found", "zone_cache_offered"):
+        for key in ("zone_visits", "zone_cache_found", "zone_cache_rooms"):
             g.state.pop(key, None)
         g.save_game(silent=True)
         slot = save._slot_name_for(g.state["world_seed_name"])
@@ -282,6 +284,111 @@ class ReturnCacheTests(unittest.TestCase):
         self.assertEqual(g.state.get("zone_cache_found", []), [])
         self.assertTrue(g._cache_available(g.current_room().zone))
         self.assertNotIn("hollow gives", out.lower())
+
+    def test_look_shows_the_sign_again(self):
+        """LOOK and IH both show the hollow until it is found, and not after."""
+        g = self.start()
+        self.offered(g)
+        self.assertEqual(handle(g, "look").count(SIGN), 1)
+        self.assertIn("hidden hollow", handle(g, "ih"))
+        with patch("commands.movement.dice.skill_check", return_value=SUCCESS):
+            handle(g, "root")
+        self.assertNotIn("hollow", handle(g, "look", "ih").lower())
+        self.assertIn("don't see", handle(g, "look hollow"))
+
+    def test_look_hollow_tells_the_risk_and_costs_nothing(self):
+        g = self.start()
+        self.offered(g)
+        for line in ("look hollow", "look at the hidden hollow", "ih hollow", "probe hollow"):
+            out = handle(g, line)
+            self.assertIn("costs one stress", out, line)
+            self.assertNotIn("root", out.lower())
+        self.assertFalse(any(g.explorer.stress))
+        self.assertEqual(g.state.get("zone_cache_found", []), [])
+
+    def test_reload_shows_the_sign_and_the_risk(self):
+        """A player back from a break sees the sign as the game opens, before any LOOK."""
+        g = self.start()
+        self.offered(g)
+        g.save_game(silent=True)
+        out = io.StringIO()
+        with patch("sys.stdin", io.StringIO("1\nlook\nlook hollow\nquit\n")), redirect_stdout(out):
+            Game().start()
+        self.assertEqual(out.getvalue().count(SIGN), 2)
+        self.assertIn("costs one stress", out.getvalue())
+
+    def test_another_room_costs_nothing_and_coming_back_works(self):
+        """The hollow stays in the arrival room. A try elsewhere spends no stress or boost."""
+        g = self.start()
+        self.offered(g)
+        home = g.current_room()
+        way, away = next((d, g.rooms[r]) for d, r in home.exits.items()
+                         if g.rooms[r].zone == home.zone)
+        back = next(d for d, r in away.exits.items() if r == home.id)
+        away.enemies = []
+        self.assertNotIn(SIGN, handle(g, "go " + way))
+        self.assertIs(g.current_room(), away)
+        self.assertNotIn("hollow", handle(g, "look").lower())
+        self.assertIn("don't see", handle(g, "look hollow"))
+        g.pending_invoke_bonus = 2
+        with patch("commands.movement.dice.skill_check") as roll:
+            out = handle(g, "root")
+        roll.assert_not_called()
+        self.assertIn("hollow is not here", out)
+        self.assertFalse(any(g.explorer.stress))
+        self.assertEqual(g.pending_invoke_bonus, 2)
+        self.assertEqual(g.state.get("zone_cache_found", []), [])
+
+        self.assertIn(SIGN, handle(g, "go " + back))
+        with patch("commands.movement.dice.skill_check", return_value=SUCCESS):
+            self.assertIn("hollow gives", handle(g, "root"))
+
+    def test_full_stress_warns_of_the_wound_before_the_roll(self):
+        g = self.start()
+        self.offered(g)
+        g.explorer.stress = [True] * len(g.explorer.stress)
+        self.assertIn("will leave a wound", handle(g, "look hollow"))
+        self.assertIn("a wound if stress is full", handle(g, "help"))
+        with patch("commands.movement.dice.skill_check", return_value=SUCCESS):
+            out = handle(g, "root")
+        self.assertLess(out.index("will leave a wound"), out.index("Notice:"))
+        self.assertNotIn("one stress", out)
+        self.assertFalse(g.explorer.consequences["mild"])
+
+    def test_a_paid_notice_boost_counts(self):
+        """Notice 2, dice -2 and a +2 boost meet DC 2. Without the boost they miss."""
+        g = self.start()
+        self.offered(g)
+        self.assertEqual(g.explorer.get_skill("Notice"), 2)
+        handle(g, "invoke dead ship")
+        self.assertIn("Notice", g.pending_invoke_affinity)
+        with patch("engine.dice.roll_4df", return_value=[-1, -1, 0, 0]):
+            out = handle(g, "root")
+        self.assertIn("Notice+2", out)
+        self.assertIn("hollow gives", out)
+        self.assertFalse(any(g.explorer.stress))
+        self.assertEqual(g.pending_invoke_bonus, 0)
+
+    def test_a_spent_boost_frees_the_live_turn(self):
+        """ROOT uses up the boost, hit or miss, so the next seat can move after a reload."""
+        g = self.start()
+        self.offered(g)
+        g.state["live_roles"] = {"2": "explorer", "3": "explorer"}
+        g.save_game(silent=True)
+        slot = save.SAVE_DIR / "tuft.json"
+        ready = slot.read_bytes()
+        for dice_roll in ([0, 0, 0, 0], [-1, -1, -1, -1]):
+            with self.subTest(dice=dice_roll):
+                slot.write_bytes(ready)
+                session = Session(self.reload(LiveGame))
+                session.turn("2", "invoke drifts", session.view("2"))
+                self.assertEqual(session.game.state["live_owner"], "2")
+                with patch("engine.dice.roll_4df", return_value=dice_roll):
+                    session.turn("2", "root", session.view("2"))
+                session = Session(self.reload(LiveGame))
+                self.assertNotIn("live_owner", session.game.state)
+                out = session.turn("3", "inventory", session.view("3"))
+                self.assertNotIn("Player 2", out)
 
     def reload(self, cls=Game):
         game = cls()
