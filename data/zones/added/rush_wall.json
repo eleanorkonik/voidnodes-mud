@@ -1,0 +1,138 @@
+{
+  "id": "rush_wall",
+  "name": "Rush Wall",
+  "biome": "oasis",
+  "trail": "Water works",
+  "landing_clue": "Rush Wall — A wall cups a handful of palms.",
+  "aspect": {
+    "text": "Rush Wall",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "rush_wall_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "rush_wall_start"
+    ],
+    [
+      1,
+      2,
+      "rush_wall_side"
+    ],
+    [
+      1,
+      1,
+      "rush_wall_hub"
+    ],
+    [
+      2,
+      1,
+      "rush_wall_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "rush_wall_start",
+      "name": "The Palm Ring",
+      "description": "A wall cups a handful of palms. Mud hangs on the leaves like fruit.",
+      "exits": {
+        "south": "rush_wall_hub",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "rush_wall_side",
+      "name": "The Reed Bed",
+      "description": "The flood bent each stem with the flow. Roots cling to the hill side. Tips lie flat toward the palms.",
+      "exits": {
+        "west": "rush_wall_hub"
+      },
+      "items": [
+        "resin"
+      ]
+    },
+    {
+      "id": "rush_wall_hub",
+      "name": "The Silt Gate",
+      "description": "A crew waits to brace the wall. Fresh mud oozes through the joints.",
+      "exits": {
+        "north": "rush_wall_start",
+        "east": "rush_wall_side"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:rush_wall",
+          "target": "rush_wall_end",
+          "locked_desc": "Where did the flood start?"
+        }
+      }
+    },
+    {
+      "id": "rush_wall_end",
+      "name": "The Clear Spring",
+      "description": "A palm dips its fronds in a round pool.",
+      "exits": {
+        "north": "rush_wall_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Where did the flood start?",
+    "steps": [
+      {
+        "room": "rush_wall_hub",
+        "question": "Where did the flood start?",
+        "prompt": "The crew faces the palms. The hill rises behind them.",
+        "answers": [
+          "hill",
+          "hill side",
+          "from hill",
+          "hills"
+        ],
+        "misses": [
+          "palms",
+          "palm side",
+          "pool"
+        ],
+        "miss_text": "The pool lies low. Reed tips point straight at it.",
+        "details": {
+          "mud": "Stones have piled up on the hill face.",
+          "wall": "Stones have piled up on the hill face."
+        },
+        "hint": "Trace the reeds from root to tip.",
+        "success": "The crew packs stones against the hill face. The next rush splits in two."
+      }
+    ],
+    "after": "Two thin streams pass outside the wall. The pool runs clear."
+  },
+  "artifact": {
+    "id": "rush_wall_find",
+    "name": "Reed Fan",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "rush_wall_end"
+    },
+    "hint_sensory": "reed fan",
+    "notice_dc": -10,
+    "discovery_text": "You find the reed fan. Mud drops out of water that runs through it.",
+    "mote_value": 8,
+    "feed_effect": "A ring of clear water spreads. +8 motes.",
+    "keep_items": [
+      "water_filter",
+      "resin"
+    ],
+    "keep_effect": "You set the reed fan on the pad. The crew trades you a water filter and resin.",
+    "description": "Mud drops out of water that runs through it. Keep it for a water filter and resin. Or feed it for 8 motes."
+  }
+}

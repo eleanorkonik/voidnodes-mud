@@ -1,0 +1,139 @@
+{
+  "id": "stone_vee",
+  "name": "Stone Vee",
+  "biome": "dry steppe",
+  "trail": "Old roads",
+  "landing_clue": "Stone Vee — Two lines of loose stone run across a scrap of plain.",
+  "aspect": {
+    "text": "Stone Vee",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "stone_vee_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "stone_vee_start"
+    ],
+    [
+      2,
+      0,
+      "stone_vee_side"
+    ],
+    [
+      1,
+      1,
+      "stone_vee_hub"
+    ],
+    [
+      1,
+      2,
+      "stone_vee_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "stone_vee_start",
+      "name": "The Long Lines",
+      "description": "Two lines of loose stone run across a scrap of plain. A herd circles in a cloud of dust.",
+      "exits": {
+        "east": "stone_vee_hub",
+        "south": "stone_vee_side",
+        "west": "skerry_landing"
+      }
+    },
+    {
+      "id": "stone_vee_side",
+      "name": "The High Seat",
+      "description": "The lines start far apart and end at a pit. Hooves have worn a path along each wall toward the point.",
+      "exits": {
+        "north": "stone_vee_start"
+      },
+      "items": [
+        "hide"
+      ]
+    },
+    {
+      "id": "stone_vee_hub",
+      "name": "The Pen",
+      "description": "A row of horns turns as one. A line of flags blocks the wide end.",
+      "exits": {
+        "west": "stone_vee_start"
+      },
+      "locked_exits": {
+        "east": {
+          "condition": "solved:stone_vee",
+          "target": "stone_vee_end",
+          "locked_desc": "Which end offers a way out?"
+        }
+      }
+    },
+    {
+      "id": "stone_vee_end",
+      "name": "The Open Plain",
+      "description": "Dust scatters into the void. One tuft of grass stands up again.",
+      "exits": {
+        "west": "stone_vee_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which end offers a way out?",
+    "steps": [
+      {
+        "room": "stone_vee_hub",
+        "question": "Which end offers a way out?",
+        "prompt": "You can drop the flags or open the gate at the point.",
+        "answers": [
+          "flags",
+          "drop flags",
+          "wide",
+          "wide end",
+          "lower flags"
+        ],
+        "misses": [
+          "gate",
+          "point",
+          "open gate"
+        ],
+        "miss_text": "The lead doe smells the drop and backs away.",
+        "details": {
+          "gate": "The gate swings out over a deep hole.",
+          "flags": "The gate swings out over a deep hole."
+        },
+        "hint": "Look down on the two lines from above.",
+        "success": "The flags fall flat. One doe turns. A hundred follow."
+      }
+    ],
+    "after": "A trail of hoof prints fans out like a bird tail."
+  },
+  "artifact": {
+    "id": "stone_vee_find",
+    "name": "Horn Shuttle",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "stone_vee_end"
+    },
+    "hint_sensory": "horn shuttle",
+    "notice_dc": -10,
+    "discovery_text": "You find the horn shuttle. A thread runs through a smooth curve of horn.",
+    "mote_value": 9,
+    "feed_effect": "Grass springs up in a wide fan. +9 motes.",
+    "keep_items": [
+      "bone_needles",
+      "hide"
+    ],
+    "keep_effect": "You set the horn shuttle on the pad. The crew trades you bone needles and hide.",
+    "description": "A thread runs through a smooth curve of horn. Keep it for bone needles and hide. Or feed it for 9 motes."
+  }
+}

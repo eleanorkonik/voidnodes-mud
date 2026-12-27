@@ -1,0 +1,136 @@
+{
+  "id": "painted_wing",
+  "name": "Painted Wing",
+  "biome": "bamboo slopes",
+  "trail": "High halls",
+  "landing_clue": "Painted Wing — A red roof glides past like a wing.",
+  "aspect": {
+    "text": "Painted Wing",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "painted_wing_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "painted_wing_start"
+    ],
+    [
+      2,
+      1,
+      "painted_wing_side"
+    ],
+    [
+      1,
+      1,
+      "painted_wing_hub"
+    ],
+    [
+      1,
+      0,
+      "painted_wing_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "painted_wing_start",
+      "name": "The Flying Roof",
+      "description": "A red roof glides past like a wing. Tiles ride it in neat rows.",
+      "exits": {
+        "west": "painted_wing_hub",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "painted_wing_side",
+      "name": "The Beam Ends",
+      "description": "Paint rubs off where each wood block slides a little on the next. No nail holes show.",
+      "exits": {
+        "north": "painted_wing_hub"
+      },
+      "items": [
+        "torn_fabric"
+      ]
+    },
+    {
+      "id": "painted_wing_hub",
+      "name": "The Bare Corner",
+      "description": "A beam sags under a great clay bird. A row of blocks stops short of its feet.",
+      "exits": {
+        "east": "painted_wing_start",
+        "south": "painted_wing_side"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:painted_wing",
+          "target": "painted_wing_end",
+          "locked_desc": "What fits the gap?"
+        }
+      }
+    },
+    {
+      "id": "painted_wing_end",
+      "name": "The Bird Seat",
+      "description": "A real bird has made a nest in the clay beak.",
+      "exits": {
+        "east": "painted_wing_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "What fits the gap?",
+    "steps": [
+      {
+        "room": "painted_wing_hub",
+        "question": "What fits the gap?",
+        "prompt": "One block has a lip. One has a spike to hold it still.",
+        "answers": [
+          "lip",
+          "block with lip",
+          "lipped block"
+        ],
+        "misses": [
+          "spike",
+          "spiked block"
+        ],
+        "miss_text": "The spike bites. The beam twists out of line.",
+        "details": {
+          "gap": "A smooth ledge stops just short of a red stripe.",
+          "blocks": "A smooth ledge stops just short of a red stripe."
+        },
+        "hint": "Leave room for the blocks to slide.",
+        "success": "The lip catches the ledge. The beam gives a bit and springs back."
+      }
+    ],
+    "after": "A sparrow lands. The whole wing dips to greet it."
+  },
+  "artifact": {
+    "id": "painted_wing_find",
+    "name": "Red Bracket",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "painted_wing_end"
+    },
+    "hint_sensory": "red bracket",
+    "notice_dc": -10,
+    "discovery_text": "You find the red bracket. A wood hook slides in a shallow track.",
+    "mote_value": 7,
+    "feed_effect": "A branch lifts a nest. +7 motes.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "The red bracket lends a hand."
+    },
+    "keep_effect": "You give the red bracket a spot by the tools. You get +1 on a craft roll at home each day.",
+    "description": "A wood hook slides in a shallow track. Keep it for +1 on a craft roll at home each day. Or feed it for 7 motes."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "bell_pine",
+  "name": "Bell Pine",
+  "biome": "mountain forest",
+  "trail": "High halls",
+  "landing_clue": "Bell Pine — A tower rocks on a chip of hill.",
+  "aspect": {
+    "text": "Bell Pine",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "bell_pine_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "bell_pine_start"
+    ],
+    [
+      0,
+      1,
+      "bell_pine_side"
+    ],
+    [
+      1,
+      1,
+      "bell_pine_hub"
+    ],
+    [
+      1,
+      2,
+      "bell_pine_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "bell_pine_start",
+      "name": "The Long Shake",
+      "description": "A tower rocks on a chip of hill. Bells ring on every floor but one.",
+      "exits": {
+        "east": "bell_pine_hub",
+        "west": "skerry_landing"
+      }
+    },
+    {
+      "id": "bell_pine_side",
+      "name": "The Model",
+      "description": "A thin post hangs inside a wooden box. Shake the box and the post swings the other way. A pin locks both parts. A crack starts at the pin.",
+      "exits": {
+        "south": "bell_pine_hub"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "bell_pine_hub",
+      "name": "The Silent Floor",
+      "description": "The post and floor jerk as one. A new pin shines in an old slot.",
+      "exits": {
+        "west": "bell_pine_start",
+        "north": "bell_pine_side"
+      },
+      "locked_exits": {
+        "east": {
+          "condition": "solved:bell_pine",
+          "target": "bell_pine_end",
+          "locked_desc": "What will ease the strain?"
+        }
+      }
+    },
+    {
+      "id": "bell_pine_end",
+      "name": "The Eaves",
+      "description": "One small bell sings low as a bee.",
+      "exits": {
+        "west": "bell_pine_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "What will ease the strain?",
+    "steps": [
+      {
+        "room": "bell_pine_hub",
+        "question": "What will ease the strain?",
+        "prompt": "A mallet can drive the pin in or knock it out.",
+        "answers": [
+          "out",
+          "knock it out",
+          "knock pin out",
+          "remove pin",
+          "pull pin"
+        ],
+        "misses": [
+          "in",
+          "drive it in",
+          "drive pin in"
+        ],
+        "miss_text": "The wood gives a sharp cry. The pin slips back.",
+        "details": {
+          "pin": "A long worn track runs past the pin.",
+          "slot": "A long worn track runs past the pin."
+        },
+        "hint": "See which way the free post swings.",
+        "success": "The pin pops free. The post sways past. A bell sings."
+      }
+    ],
+    "after": "The floor rolls like a slow wave. Each bell gets a turn."
+  },
+  "artifact": {
+    "id": "bell_pine_find",
+    "name": "Pine Clapper",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "bell_pine_end"
+    },
+    "hint_sensory": "pine clapper",
+    "notice_dc": -10,
+    "discovery_text": "You find the pine clapper. It swings against the pull of your hand.",
+    "mote_value": 9,
+    "feed_effect": "The trunk sways. No twig breaks. +9 motes.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The pine clapper lends a hand."
+    },
+    "keep_effect": "You give the pine clapper a spot by the tools. You get +1 on an upgrade roll at home each day.",
+    "description": "It swings against the pull of your hand. Keep it for +1 on an upgrade roll at home each day. Or feed it for 9 motes."
+  }
+}

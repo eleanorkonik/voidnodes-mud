@@ -1,0 +1,138 @@
+{
+  "id": "sun_gap",
+  "name": "Sun Gap",
+  "biome": "rain forest",
+  "trail": "High halls",
+  "landing_clue": "Sun Gap — A flight of stone steps climbs out of the trees into bare sky..",
+  "aspect": {
+    "text": "Sun Gap",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "sun_gap_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "sun_gap_start"
+    ],
+    [
+      0,
+      2,
+      "sun_gap_side"
+    ],
+    [
+      1,
+      1,
+      "sun_gap_hub"
+    ],
+    [
+      1,
+      0,
+      "sun_gap_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "sun_gap_start",
+      "name": "The Cut Stair",
+      "description": "A flight of stone steps climbs out of the trees into bare sky.",
+      "exits": {
+        "west": "sun_gap_hub",
+        "north": "sun_gap_side",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "sun_gap_side",
+      "name": "The Twin Wall",
+      "description": "Each step casts a dark tooth on the wall. At noon each tip meets a white dot. One dot stands in full sun.",
+      "exits": {
+        "south": "sun_gap_start"
+      },
+      "items": [
+        "luminous_moss"
+      ]
+    },
+    {
+      "id": "sun_gap_hub",
+      "name": "The Loose Stones",
+      "description": "Two steps lie on their backs. One has a short nose. One has a long nose.",
+      "exits": {
+        "east": "sun_gap_start"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:sun_gap",
+          "target": "sun_gap_end",
+          "locked_desc": "Which step is missing?"
+        }
+      }
+    },
+    {
+      "id": "sun_gap_end",
+      "name": "The Last Dot",
+      "description": "A row of dark teeth grins at the sun.",
+      "exits": {
+        "east": "sun_gap_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which step is missing?",
+    "steps": [
+      {
+        "room": "sun_gap_hub",
+        "question": "Which step is missing?",
+        "prompt": "A short stone and a long stone sit by the gap. Noon is near.",
+        "answers": [
+          "long",
+          "long stone",
+          "long nose",
+          "long step"
+        ],
+        "misses": [
+          "short",
+          "short stone",
+          "short step"
+        ],
+        "miss_text": "A sliver of sun still splits the row.",
+        "details": {
+          "gap": "The bare dot sits twice as far out as its mates.",
+          "dot": "The bare dot sits twice as far out as its mates."
+        },
+        "hint": "Compare the reach of the shadows.",
+        "success": "The long nose cuts off the last dot of light. A stone jaw yawns."
+      }
+    ],
+    "after": "A line of shadow bites the wall from end to end."
+  },
+  "artifact": {
+    "id": "sun_gap_find",
+    "name": "Noon Tooth",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "sun_gap_end"
+    },
+    "hint_sensory": "noon tooth",
+    "notice_dc": -10,
+    "discovery_text": "You find the noon tooth. Its shadow points straight up.",
+    "mote_value": 8,
+    "feed_effect": "One leaf opens at noon. +8 motes.",
+    "keep_items": [
+      "torch",
+      "luminous_moss"
+    ],
+    "keep_effect": "You set the noon tooth on the pad. The crew trades you a torch and moss.",
+    "description": "Its shadow points straight up. Keep it for a torch and moss. Or feed it for 8 motes."
+  }
+}
