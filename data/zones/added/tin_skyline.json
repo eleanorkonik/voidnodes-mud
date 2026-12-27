@@ -1,0 +1,139 @@
+{
+  "id": "tin_skyline",
+  "name": "Tin Skyline",
+  "biome": "city roofs",
+  "trail": "Water works",
+  "landing_clue": "Tin Skyline — Three roofs sail on a scrap of street.",
+  "aspect": {
+    "text": "Tin Skyline",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "tin_skyline_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "tin_skyline_start"
+    ],
+    [
+      0,
+      0,
+      "tin_skyline_side"
+    ],
+    [
+      1,
+      1,
+      "tin_skyline_hub"
+    ],
+    [
+      2,
+      1,
+      "tin_skyline_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "tin_skyline_start",
+      "name": "The Top Floor",
+      "description": "Three roofs sail on a scrap of street. Sheets flap on a line with no ends.",
+      "exits": {
+        "south": "tin_skyline_hub",
+        "west": "tin_skyline_side",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "tin_skyline_side",
+      "name": "The Wash Room",
+      "description": "A hose climbs from a low barrel. Water stops at a chalk line level with the top of the barrel.",
+      "exits": {
+        "east": "tin_skyline_start"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "tin_skyline_hub",
+      "name": "The Dry Tap",
+      "description": "A tin tank hangs just below the last tap. A lift can move it up one floor or down two.",
+      "exits": {
+        "north": "tin_skyline_start"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:tin_skyline",
+          "target": "tin_skyline_end",
+          "locked_desc": "How can the last floor drink?"
+        }
+      }
+    },
+    {
+      "id": "tin_skyline_end",
+      "name": "The Roof Garden",
+      "description": "A small red fruit shines in a pot made from a shoe.",
+      "exits": {
+        "north": "tin_skyline_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "How can the last floor drink?",
+    "steps": [
+      {
+        "room": "tin_skyline_hub",
+        "question": "How can the last floor drink?",
+        "prompt": "The lift has an up chain and a down chain. The tank is full.",
+        "answers": [
+          "up",
+          "up chain",
+          "pull up chain",
+          "raise tank",
+          "lift tank"
+        ],
+        "misses": [
+          "down",
+          "down chain",
+          "lower tank"
+        ],
+        "miss_text": "Air sighs in the pipe. The bucket stays light.",
+        "details": {
+          "tap": "The tap sits one hand above the water line.",
+          "chain": "The tap sits one hand above the water line."
+        },
+        "hint": "Where did the water stop in the hose?",
+        "success": "The tank rises. A cold stream strikes the pail."
+      }
+    ],
+    "after": "A child floats a paper boat in the pail."
+  },
+  "artifact": {
+    "id": "tin_skyline_find",
+    "name": "Tin Float",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "tin_skyline_end"
+    },
+    "hint_sensory": "tin float",
+    "notice_dc": -10,
+    "discovery_text": "You find the tin float. A hollow ball lifts a small arm.",
+    "mote_value": 9,
+    "feed_effect": "A silver drop lifts the first leaf. +9 motes.",
+    "keep_items": [
+      "basic_tools",
+      "metal_scraps"
+    ],
+    "keep_effect": "You set the tin float on the pad. The crew trades you tools and scrap.",
+    "description": "A hollow ball lifts a small arm. Keep it for tools and scrap. Or feed it for 9 motes."
+  }
+}

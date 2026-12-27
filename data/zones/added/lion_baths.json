@@ -1,0 +1,138 @@
+{
+  "id": "lion_baths",
+  "name": "Lion Baths",
+  "biome": "rocky coast",
+  "trail": "Water works",
+  "landing_clue": "Lion Baths — A pool cut in two holds its shape in the dark.",
+  "aspect": {
+    "text": "Lion Baths",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "lion_baths_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "lion_baths_start"
+    ],
+    [
+      2,
+      2,
+      "lion_baths_side"
+    ],
+    [
+      1,
+      1,
+      "lion_baths_hub"
+    ],
+    [
+      0,
+      1,
+      "lion_baths_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "lion_baths_start",
+      "name": "The Split Bath",
+      "description": "A pool cut in two holds its shape in the dark. A jet of water leaps clear over it.",
+      "exits": {
+        "north": "lion_baths_hub",
+        "east": "lion_baths_side",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "lion_baths_side",
+      "name": "The Pipe Rack",
+      "description": "Three jars feed three pipes. The low jet wets the floor. The high jet hits the wall. The middle jet falls in a bowl.",
+      "exits": {
+        "west": "lion_baths_start"
+      },
+      "items": [
+        "resin"
+      ]
+    },
+    {
+      "id": "lion_baths_hub",
+      "name": "The Lion Head",
+      "description": "A stone lion spits at the far wall. The bathers wait with damp towels.",
+      "exits": {
+        "south": "lion_baths_start"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:lion_baths",
+          "target": "lion_baths_end",
+          "locked_desc": "Which tank can fill the bath?"
+        }
+      }
+    },
+    {
+      "id": "lion_baths_end",
+      "name": "The Warm Seat",
+      "description": "Steam beads on a row of stone toes.",
+      "exits": {
+        "south": "lion_baths_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which tank can fill the bath?",
+    "steps": [
+      {
+        "room": "lion_baths_hub",
+        "question": "Which tank can fill the bath?",
+        "prompt": "The high tank feeds the lion. A low tank and a middle tank stand by.",
+        "answers": [
+          "middle",
+          "middle tank",
+          "switch to middle"
+        ],
+        "misses": [
+          "low",
+          "low tank",
+          "high",
+          "high tank"
+        ],
+        "miss_text": "A mouse on the floor gets a bath. The pool stays dry.",
+        "details": {
+          "lion": "The pool sits halfway from the lion to the wall.",
+          "pipes": "The pool sits halfway from the lion to the wall."
+        },
+        "hint": "See how far each jet flies at the rack.",
+        "success": "The jet falls short of the wall. A towel hits the floor with a slap."
+      }
+    ],
+    "after": "Stone cubs appear in the ripples under the lion."
+  },
+  "artifact": {
+    "id": "lion_baths_find",
+    "name": "Lion Spout",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "lion_baths_end"
+    },
+    "hint_sensory": "lion spout",
+    "notice_dc": -10,
+    "discovery_text": "You find the lion spout. A tiny jaw shuts tight on a drip.",
+    "mote_value": 8,
+    "feed_effect": "A spring leaps out between two roots. +8 motes.",
+    "keep_items": [
+      "water_filter",
+      "resin"
+    ],
+    "keep_effect": "You set the lion spout on the pad. The crew trades you a water filter and resin.",
+    "description": "A tiny jaw shuts tight on a drip. Keep it for a water filter and resin. Or feed it for 8 motes."
+  }
+}

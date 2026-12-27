@@ -1,0 +1,140 @@
+{
+  "id": "wind_wells",
+  "name": "Wind Wells",
+  "biome": "desert",
+  "trail": "Water works",
+  "landing_clue": "Wind Wells — A string of wells joins two scraps of sand.",
+  "aspect": {
+    "text": "Wind Wells",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "wind_wells_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "wind_wells_start"
+    ],
+    [
+      1,
+      0,
+      "wind_wells_side"
+    ],
+    [
+      1,
+      1,
+      "wind_wells_hub"
+    ],
+    [
+      0,
+      1,
+      "wind_wells_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "wind_wells_start",
+      "name": "The Dust Chain",
+      "description": "A string of wells joins two scraps of sand. A cool breath slips out of one.",
+      "exits": {
+        "north": "wind_wells_hub",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "wind_wells_side",
+      "name": "The Kite Line",
+      "description": "Strips of silk dip into each shaft. The first two pull toward the hill. The last two hang slack.",
+      "exits": {
+        "east": "wind_wells_hub"
+      },
+      "items": [
+        "luminous_moss"
+      ]
+    },
+    {
+      "id": "wind_wells_hub",
+      "name": "The Dry Cut",
+      "description": "Four shafts feed one deep cut. A digger waits with a short spade.",
+      "exits": {
+        "south": "wind_wells_start",
+        "west": "wind_wells_side"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:wind_wells",
+          "target": "wind_wells_end",
+          "locked_desc": "Where does the draft stop?"
+        }
+      }
+    },
+    {
+      "id": "wind_wells_end",
+      "name": "The Blue Tile",
+      "description": "A strip of blue shines through wet grit.",
+      "exits": {
+        "south": "wind_wells_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Where does the draft stop?",
+    "steps": [
+      {
+        "room": "wind_wells_hub",
+        "question": "Where does the draft stop?",
+        "prompt": "The shafts run in order from one to four. Three gaps bear the marks 1-2, 2-3 and 3-4.",
+        "answers": [
+          "2-3",
+          "two and three",
+          "between two and three",
+          "middle",
+          "2 and 3"
+        ],
+        "misses": [
+          "1-2",
+          "3-4",
+          "first",
+          "last"
+        ],
+        "miss_text": "The spade rings on hard tile. No sand to lift here.",
+        "details": {
+          "shafts": "The silk at two pulls tight. At three it hangs like a wet sock.",
+          "silk": "The silk at two pulls tight. At three it hangs like a wet sock."
+        },
+        "hint": "Find the gap between wind and still air.",
+        "success": "Sand pours out of the middle gap. Four silk tails snap tight."
+      }
+    ],
+    "after": "Water runs under the sand. The silk flicks at your heels."
+  },
+  "artifact": {
+    "id": "wind_wells_find",
+    "name": "Draft Lamp",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "wind_wells_end"
+    },
+    "hint_sensory": "draft lamp",
+    "notice_dc": -10,
+    "discovery_text": "You find the draft lamp. A small flame bows to the least breath.",
+    "mote_value": 9,
+    "feed_effect": "A cool wind stirs the husk. +9 motes.",
+    "keep_items": [
+      "torch",
+      "luminous_moss"
+    ],
+    "keep_effect": "You set the draft lamp on the pad. The crew trades you a torch and moss.",
+    "description": "A small flame bows to the least breath. Keep it for a torch and moss. Or feed it for 9 motes."
+  }
+}

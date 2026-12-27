@@ -1,0 +1,140 @@
+{
+  "id": "drum_square",
+  "name": "Drum Square",
+  "biome": "cloud forest",
+  "trail": "Water works",
+  "landing_clue": "Drum Square — A market square spins like a plate.",
+  "aspect": {
+    "text": "Drum Square",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "drum_square_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "drum_square_start"
+    ],
+    [
+      0,
+      1,
+      "drum_square_side"
+    ],
+    [
+      1,
+      1,
+      "drum_square_hub"
+    ],
+    [
+      1,
+      2,
+      "drum_square_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "drum_square_start",
+      "name": "The Wet Fair",
+      "description": "A market square spins like a plate. Water creeps up the legs of the stalls.",
+      "exits": {
+        "east": "drum_square_hub",
+        "west": "skerry_landing"
+      }
+    },
+    {
+      "id": "drum_square_side",
+      "name": "The Painted Curb",
+      "description": "A line of frogs runs down a stone lip. Each frog spits into the mouth of the next. The last spits past the stalls.",
+      "exits": {
+        "south": "drum_square_hub"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "drum_square_hub",
+      "name": "The Spring",
+      "description": "Two gullies leave the spring. One goes under the great drum. One skirts the square.",
+      "exits": {
+        "west": "drum_square_start",
+        "north": "drum_square_side"
+      },
+      "locked_exits": {
+        "east": {
+          "condition": "solved:drum_square",
+          "target": "drum_square_end",
+          "locked_desc": "Where can the spring run free?"
+        }
+      }
+    },
+    {
+      "id": "drum_square_end",
+      "name": "The Dance Floor",
+      "description": "A child taps a heel on the first dry stone.",
+      "exits": {
+        "west": "drum_square_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Where can the spring run free?",
+    "steps": [
+      {
+        "room": "drum_square_hub",
+        "question": "Where can the spring run free?",
+        "prompt": "A plug can stop the drum path or the rim path. Water must pass the stalls.",
+        "answers": [
+          "plug drum",
+          "stop drum path",
+          "drum path",
+          "plug drum path",
+          "under drum",
+          "send water along rim"
+        ],
+        "misses": [
+          "plug rim",
+          "stop rim path",
+          "plug rim path"
+        ],
+        "miss_text": "The drum fills with water. Its beat goes flat.",
+        "details": {
+          "gullies": "Carved webbed feet line the rim. The drum path ends in a bowl.",
+          "frogs": "Carved webbed feet line the rim. The drum path ends in a bowl."
+        },
+        "hint": "Leave the frogs a drink.",
+        "success": "You stop the flow under the drum. Water skips from frog to frog."
+      }
+    ],
+    "after": "The drum booms. Wet feet slap dry stone."
+  },
+  "artifact": {
+    "id": "drum_square_find",
+    "name": "Frog Tongue",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "drum_square_end"
+    },
+    "hint_sensory": "frog tongue",
+    "notice_dc": -10,
+    "discovery_text": "You find the frog tongue. A strip of metal sings when it bends.",
+    "mote_value": 8,
+    "feed_effect": "Small green throats sing in the roots. +8 motes.",
+    "keep_items": [
+      "ancient_alloys",
+      "wire"
+    ],
+    "keep_effect": "You set the frog tongue on the pad. The crew trades you old metal and wire.",
+    "description": "A strip of metal sings when it bends. Keep it for old metal and wire. Or feed it for 8 motes."
+  }
+}

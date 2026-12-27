@@ -1,0 +1,140 @@
+{
+  "id": "snail_stair",
+  "name": "Snail Stair",
+  "biome": "coastal desert",
+  "trail": "Water works",
+  "landing_clue": "Snail Stair — Three great spirals of stone hang under a strip of sand.",
+  "aspect": {
+    "text": "Snail Stair",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "snail_stair_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "snail_stair_start"
+    ],
+    [
+      2,
+      1,
+      "snail_stair_side"
+    ],
+    [
+      1,
+      1,
+      "snail_stair_hub"
+    ],
+    [
+      1,
+      0,
+      "snail_stair_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "snail_stair_start",
+      "name": "The Sand Shells",
+      "description": "Three great spirals of stone hang under a strip of sand. A thin song rises from below.",
+      "exits": {
+        "west": "snail_stair_hub",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "snail_stair_side",
+      "name": "The Listening Post",
+      "description": "The first spiral roars. The next one coughs. The last lies still. A twig dropped at the first floats up in the second.",
+      "exits": {
+        "north": "snail_stair_hub"
+      },
+      "items": [
+        "plant_fiber"
+      ]
+    },
+    {
+      "id": "snail_stair_hub",
+      "name": "The Rope Shed",
+      "description": "A coil of rope holds a rake. Three bells call down to crews below.",
+      "exits": {
+        "east": "snail_stair_start",
+        "south": "snail_stair_side"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:snail_stair",
+          "target": "snail_stair_end",
+          "locked_desc": "Which spiral caught the snag?"
+        }
+      }
+    },
+    {
+      "id": "snail_stair_end",
+      "name": "The Last Turn",
+      "description": "Light curls down the wall and rests on the water.",
+      "exits": {
+        "east": "snail_stair_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which spiral caught the snag?",
+    "steps": [
+      {
+        "room": "snail_stair_hub",
+        "question": "Which spiral caught the snag?",
+        "prompt": "The first bell is gold. The second is tin. The last is clay.",
+        "answers": [
+          "second",
+          "tin",
+          "tin bell",
+          "ring tin bell",
+          "second spiral"
+        ],
+        "misses": [
+          "first",
+          "gold",
+          "last",
+          "clay"
+        ],
+        "miss_text": "The rake comes up bare. A cough echoes in the next shaft.",
+        "details": {
+          "rake": "The rake must catch the twig where it spins in place.",
+          "bells": "The rake must catch the twig where it spins in place."
+        },
+        "hint": "Follow the twig as far as it goes.",
+        "success": "A mat of twigs comes up with a slurp. All three shafts roar."
+      }
+    ],
+    "after": "A wet twig sails out into the stars."
+  },
+  "artifact": {
+    "id": "snail_stair_find",
+    "name": "Spiral Rake",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "snail_stair_end"
+    },
+    "hint_sensory": "spiral rake",
+    "notice_dc": -10,
+    "discovery_text": "You find the spiral rake. Hooks curl round a coil of fine cord.",
+    "mote_value": 10,
+    "feed_effect": "Roots curl deep in search of water. +10 motes.",
+    "keep_items": [
+      "rope",
+      "wire"
+    ],
+    "keep_effect": "You set the spiral rake on the pad. The crew trades you a rope and wire.",
+    "description": "Hooks curl round a coil of fine cord. Keep it for a rope and wire. Or feed it for 10 motes."
+  }
+}
