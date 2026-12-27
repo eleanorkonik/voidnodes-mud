@@ -1,0 +1,140 @@
+{
+  "id": "sap_post",
+  "name": "Sap Post",
+  "biome": "boreal forest",
+  "trail": "Wild trails",
+  "landing_clue": "Sap Post — A mail shed rides a raft of roots.",
+  "aspect": {
+    "text": "Sap Post",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "sap_post_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "sap_post_start"
+    ],
+    [
+      0,
+      1,
+      "sap_post_side"
+    ],
+    [
+      1,
+      1,
+      "sap_post_hub"
+    ],
+    [
+      1,
+      2,
+      "sap_post_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "sap_post_start",
+      "name": "Pine Stop",
+      "description": "A mail shed rides a raft of roots. The trees have grown through its roof.",
+      "exits": {
+        "east": "sap_post_hub",
+        "west": "skerry_landing"
+      }
+    },
+    {
+      "id": "sap_post_side",
+      "name": "The Saw Cut",
+      "description": "The first ring hugs the heart of a pine. Each new year wraps the last. A scrap of blue wool lies deep inside.",
+      "exits": {
+        "south": "sap_post_hub"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "sap_post_hub",
+      "name": "The Sorting Bench",
+      "description": "A warm palm print glows on a letter. Two beads of sap hold two winters still.",
+      "exits": {
+        "west": "sap_post_start",
+        "north": "sap_post_side"
+      },
+      "locked_exits": {
+        "east": {
+          "condition": "solved:sap_post",
+          "target": "sap_post_end",
+          "locked_desc": "Which winter lost a glove?"
+        }
+      }
+    },
+    {
+      "id": "sap_post_end",
+      "name": "The Doorstep",
+      "description": "Snow melts in the shape of a hand. A blue mitten waits on a hook.",
+      "exits": {
+        "west": "sap_post_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which winter lost a glove?",
+    "steps": [
+      {
+        "room": "sap_post_hub",
+        "question": "Which winter lost a glove?",
+        "prompt": "A blue thread runs from the letter into the wood. The post has an inner slot and an outer slot.",
+        "answers": [
+          "inner",
+          "inner slot",
+          "inside",
+          "first",
+          "oldest"
+        ],
+        "misses": [
+          "outer",
+          "outer slot",
+          "outside",
+          "last"
+        ],
+        "miss_text": "A bare twig taps the glass. That winter has yet to lose a leaf.",
+        "details": {
+          "wood": "The thread ends just past the heart of the tree.",
+          "thread": "The thread ends just past the heart of the tree."
+        },
+        "hint": "Find the first year the tree held wool.",
+        "success": "The letter slips through. A small hand takes it. Snow slides off the roof."
+      }
+    ],
+    "after": "Two blue mittens wave from the door."
+  },
+  "artifact": {
+    "id": "sap_post_find",
+    "name": "Amber Stamp",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "sap_post_end"
+    },
+    "hint_sensory": "amber stamp",
+    "notice_dc": -10,
+    "discovery_text": "You find the amber stamp. A pine twig sleeps in the gold.",
+    "mote_value": 9,
+    "feed_effect": "One ring of gold grows round the seed. +9 motes.",
+    "keep_items": [
+      "shelter_patch",
+      "torn_fabric"
+    ],
+    "keep_effect": "You set the amber stamp on the pad. The crew trades you a patch and cloth.",
+    "description": "A pine twig sleeps in the gold. Keep it for a patch and cloth. Or feed it for 9 motes."
+  }
+}

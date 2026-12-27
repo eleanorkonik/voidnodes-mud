@@ -1,0 +1,139 @@
+{
+  "id": "moving_mile",
+  "name": "Moving Mile",
+  "biome": "tundra",
+  "trail": "Wild trails",
+  "landing_clue": "Moving Mile — A mile of snow drifts past a still sun.",
+  "aspect": {
+    "text": "Moving Mile",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "moving_mile_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      0,
+      1,
+      "moving_mile_start"
+    ],
+    [
+      1,
+      2,
+      "moving_mile_side"
+    ],
+    [
+      1,
+      1,
+      "moving_mile_hub"
+    ],
+    [
+      2,
+      1,
+      "moving_mile_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "moving_mile_start",
+      "name": "The Snow Fence",
+      "description": "A mile of snow drifts past a still sun. The fence walks with it.",
+      "exits": {
+        "south": "moving_mile_hub",
+        "north": "skerry_landing"
+      }
+    },
+    {
+      "id": "moving_mile_side",
+      "name": "The Bank",
+      "description": "Two sets of small hoof prints go up the hill. One set comes down. At each turn a wide mark cuts the snow.",
+      "exits": {
+        "west": "moving_mile_hub"
+      },
+      "items": [
+        "plant_fiber"
+      ]
+    },
+    {
+      "id": "moving_mile_hub",
+      "name": "The Wind Gap",
+      "description": "A calf calls from the white blur. Two ropes lead up the hill.",
+      "exits": {
+        "north": "moving_mile_start",
+        "east": "moving_mile_side"
+      },
+      "locked_exits": {
+        "south": {
+          "condition": "solved:moving_mile",
+          "target": "moving_mile_end",
+          "locked_desc": "Which rope has the sled?"
+        }
+      }
+    },
+    {
+      "id": "moving_mile_end",
+      "name": "The Ridge",
+      "description": "A sled rests on its side. A calf licks salt off a rail.",
+      "exits": {
+        "north": "moving_mile_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which rope has the sled?",
+    "steps": [
+      {
+        "room": "moving_mile_hub",
+        "question": "Which rope has the sled?",
+        "prompt": "The high rope hums in the wind. The low rope lies in a groove.",
+        "answers": [
+          "low",
+          "low rope",
+          "pull low",
+          "pull low rope"
+        ],
+        "misses": [
+          "high",
+          "high rope",
+          "pull high",
+          "pull high rope"
+        ],
+        "miss_text": "The fence bows. A whole mile of snow shakes.",
+        "details": {
+          "groove": "The groove is as wide as the mark at each turn.",
+          "ropes": "The groove is as wide as the mark at each turn."
+        },
+        "hint": "What made a mark as it slid down the hill?",
+        "success": "You tug. One calf jumps clear. Its twin runs back up to meet it."
+      }
+    ],
+    "after": "Two sets of prints lead down the hill at last."
+  },
+  "artifact": {
+    "id": "moving_mile_find",
+    "name": "Wind Dial",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "moving_mile_end"
+    },
+    "hint_sensory": "wind dial",
+    "notice_dc": -10,
+    "discovery_text": "You find the wind dial. A bone hand points into the wind.",
+    "mote_value": 8,
+    "feed_effect": "The leaves turn as one. +8 motes.",
+    "keep_items": [
+      "rope",
+      "wire"
+    ],
+    "keep_effect": "You set the wind dial on the pad. The crew trades you a rope and wire.",
+    "description": "A bone hand points into the wind. Keep it for a rope and wire. Or feed it for 8 motes."
+  }
+}

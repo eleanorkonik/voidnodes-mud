@@ -1,0 +1,139 @@
+{
+  "id": "rain_ladder",
+  "name": "Rain Ladder",
+  "biome": "tropical rainforest",
+  "trail": "Wild trails",
+  "landing_clue": "Rain Ladder — Rain falls in a thin green sheet.",
+  "aspect": {
+    "text": "Rain Ladder",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "rain_ladder_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "rain_ladder_start"
+    ],
+    [
+      2,
+      0,
+      "rain_ladder_side"
+    ],
+    [
+      1,
+      1,
+      "rain_ladder_hub"
+    ],
+    [
+      1,
+      2,
+      "rain_ladder_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "rain_ladder_start",
+      "name": "A Slice of Rain",
+      "description": "Rain falls in a thin green sheet. Beyond it the stars are dry.",
+      "exits": {
+        "east": "rain_ladder_hub",
+        "south": "rain_ladder_side",
+        "west": "skerry_landing"
+      }
+    },
+    {
+      "id": "rain_ladder_side",
+      "name": "The Low Fork",
+      "description": "A drop hits a full leaf with a plop. An empty one rings like a bell. Water spills from each full cup to the next.",
+      "exits": {
+        "north": "rain_ladder_start"
+      },
+      "items": [
+        "resin"
+      ]
+    },
+    {
+      "id": "rain_ladder_hub",
+      "name": "The Nest",
+      "description": "A snake with green wings curls round a pale egg. Its tail grips the top rung.",
+      "exits": {
+        "west": "rain_ladder_start"
+      },
+      "locked_exits": {
+        "east": {
+          "condition": "solved:rain_ladder",
+          "target": "rain_ladder_end",
+          "locked_desc": "Which cup will fill next?"
+        }
+      }
+    },
+    {
+      "id": "rain_ladder_end",
+      "name": "The Shell",
+      "description": "Two bits of shell rock on a leaf. A tiny green wing pokes out.",
+      "exits": {
+        "west": "rain_ladder_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which cup will fill next?",
+    "steps": [
+      {
+        "room": "rain_ladder_hub",
+        "question": "Which cup will fill next?",
+        "prompt": "One leaf rings. Two go plop. A root can tip the left or right cup.",
+        "answers": [
+          "left",
+          "left cup",
+          "tip left",
+          "tip left cup"
+        ],
+        "misses": [
+          "right",
+          "right cup",
+          "tip right",
+          "tip right cup"
+        ],
+        "miss_text": "Water falls to the ground. The bell still rings.",
+        "details": {
+          "cups": "The right cup hangs low. The left one leans over the bell.",
+          "leaves": "The right cup hangs low. The left one leans over the bell."
+        },
+        "hint": "Find the cup that can spill into the bell.",
+        "success": "A last drop rolls off the left lip. The bell goes plop. The egg splits."
+      }
+    ],
+    "after": "A small tail grips the rung next to a big one."
+  },
+  "artifact": {
+    "id": "rain_ladder_find",
+    "name": "Rain Comb",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "rain_ladder_end"
+    },
+    "hint_sensory": "rain comb",
+    "notice_dc": -10,
+    "discovery_text": "You find the rain comb. Drops cling to its teeth in a neat row.",
+    "mote_value": 10,
+    "feed_effect": "Rain runs up the stem. +10 motes.",
+    "keep_items": [
+      "water_filter",
+      "resin"
+    ],
+    "keep_effect": "You set the rain comb on the pad. The crew trades you a water filter and resin.",
+    "description": "Drops cling to its teeth in a neat row. Keep it for a water filter and resin. Or feed it for 10 motes."
+  }
+}

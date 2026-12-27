@@ -1,0 +1,139 @@
+{
+  "id": "crab_roof",
+  "name": "Crab Roof",
+  "biome": "marine coast",
+  "trail": "Wild trails",
+  "landing_clue": "Crab Roof — Half a pier juts into the void.",
+  "aspect": {
+    "text": "Crab Roof",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "crab_roof_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "crab_roof_start"
+    ],
+    [
+      2,
+      2,
+      "crab_roof_side"
+    ],
+    [
+      1,
+      1,
+      "crab_roof_hub"
+    ],
+    [
+      0,
+      1,
+      "crab_roof_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "crab_roof_start",
+      "name": "The Split Pier",
+      "description": "Half a pier juts into the void. A rock pool hangs under it like a drop of ink.",
+      "exits": {
+        "north": "crab_roof_hub",
+        "east": "crab_roof_side",
+        "south": "skerry_landing"
+      }
+    },
+    {
+      "id": "crab_roof_side",
+      "name": "Shell Row",
+      "description": "Each fall of the tide leaves one pale ring. Three rings mark the first post. Two mark the next. One marks the last.",
+      "exits": {
+        "west": "crab_roof_start"
+      },
+      "items": [
+        "torn_fabric"
+      ]
+    },
+    {
+      "id": "crab_roof_hub",
+      "name": "The Crab Walk",
+      "description": "A crab climbs the posts with a key in one claw. The tide shrinks above your head.",
+      "exits": {
+        "south": "crab_roof_start"
+      },
+      "locked_exits": {
+        "north": {
+          "condition": "solved:crab_roof",
+          "target": "crab_roof_end",
+          "locked_desc": "Where will the crab run out of water first?"
+        }
+      }
+    },
+    {
+      "id": "crab_roof_end",
+      "name": "The Dry Box",
+      "description": "A box hangs open under the boards. Salt curls off its lid.",
+      "exits": {
+        "south": "crab_roof_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Where will the crab run out of water first?",
+    "steps": [
+      {
+        "room": "crab_roof_hub",
+        "question": "Where will the crab run out of water first?",
+        "prompt": "Three posts bear a star, a moon and a fish. A cup hangs by a string.",
+        "answers": [
+          "fish",
+          "fish post",
+          "under fish",
+          "cup under fish"
+        ],
+        "misses": [
+          "star",
+          "moon",
+          "star post",
+          "moon post"
+        ],
+        "miss_text": "The cup fills with brine. The crab climbs on.",
+        "details": {
+          "posts": "Three rings on the star. Two on the moon. One on the fish. The last wet ring fades as you watch.",
+          "rings": "Three rings on the star. Two on the moon. One on the fish. The last wet ring fades as you watch."
+        },
+        "hint": "Count the tides left on each post.",
+        "success": "The last drop dries on the fish. The crab drops the key in your cup."
+      }
+    ],
+    "after": "The crab drums on the open lid."
+  },
+  "artifact": {
+    "id": "crab_roof_find",
+    "name": "Tide Rule",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "crab_roof_end"
+    },
+    "hint_sensory": "tide rule",
+    "notice_dc": -10,
+    "discovery_text": "You find the tide rule. A shell slides down a strip of brass.",
+    "mote_value": 8,
+    "feed_effect": "A tide lifts the roots and sets them down. +8 motes.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "The tide rule lends a hand."
+    },
+    "keep_effect": "You give the tide rule a spot by the tools. You get +1 on a craft roll at home each day.",
+    "description": "A shell slides down a strip of brass. Keep it for +1 on a craft roll at home each day. Or feed it for 8 motes."
+  }
+}

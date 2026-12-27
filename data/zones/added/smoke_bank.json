@@ -1,0 +1,139 @@
+{
+  "id": "smoke_bank",
+  "name": "Smoke Bank",
+  "biome": "Mediterranean shrubland",
+  "trail": "Wild trails",
+  "landing_clue": "Smoke Bank — A hill hangs by one root.",
+  "aspect": {
+    "text": "Smoke Bank",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "smoke_bank_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "smoke_bank_start"
+    ],
+    [
+      2,
+      1,
+      "smoke_bank_side"
+    ],
+    [
+      1,
+      1,
+      "smoke_bank_hub"
+    ],
+    [
+      1,
+      0,
+      "smoke_bank_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "smoke_bank_start",
+      "name": "The Burn",
+      "description": "A hill hangs by one root. White ash smells of mint.",
+      "exits": {
+        "west": "smoke_bank_hub",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "smoke_bank_side",
+      "name": "The Fire Line",
+      "description": "Black pods lie open on the hot side. On the cool side they still grip their seeds. Tan pods split on both sides.",
+      "exits": {
+        "north": "smoke_bank_hub"
+      },
+      "items": [
+        "seeds"
+      ]
+    },
+    {
+      "id": "smoke_bank_hub",
+      "name": "The Seed Shed",
+      "description": "A clay bird sits on a stove. Two heaps of pods fill its wings.",
+      "exits": {
+        "east": "smoke_bank_start",
+        "south": "smoke_bank_side"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:smoke_bank",
+          "target": "smoke_bank_end",
+          "locked_desc": "Which pods need fire?"
+        }
+      }
+    },
+    {
+      "id": "smoke_bank_end",
+      "name": "The First Green",
+      "description": "Fresh tips pierce the ash. Each wears a small black cap.",
+      "exits": {
+        "east": "smoke_bank_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Which pods need fire?",
+    "steps": [
+      {
+        "room": "smoke_bank_hub",
+        "question": "Which pods need fire?",
+        "prompt": "The bird holds black pods and tan pods. A coal glows in its beak.",
+        "answers": [
+          "black",
+          "black pods",
+          "heat black pods",
+          "burn black pods"
+        ],
+        "misses": [
+          "tan",
+          "tan pods",
+          "heat tan pods"
+        ],
+        "miss_text": "The tan pods pop at a touch. The coal rolls back.",
+        "details": {
+          "bird": "One wing shakes as loose seeds roll about. The black wing is still.",
+          "wings": "One wing shakes as loose seeds roll about. The black wing is still."
+        },
+        "hint": "Which pods stayed shut in the cold?",
+        "success": "Black shells snap. Seeds drum on the roof. The bird lifts off."
+      }
+    ],
+    "after": "A trail of green runs where the fire ran."
+  },
+  "artifact": {
+    "id": "smoke_bank_find",
+    "name": "Ember Bell",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "smoke_bank_end"
+    },
+    "hint_sensory": "ember bell",
+    "notice_dc": -10,
+    "discovery_text": "You find the ember bell. A dry seed ticks inside.",
+    "mote_value": 10,
+    "feed_effect": "A crack runs down the husk. Green fills it. +10 motes.",
+    "keep_items": [
+      "seeds",
+      "seeds",
+      "resin"
+    ],
+    "keep_effect": "You set the ember bell on the pad. The crew trades you seeds and resin.",
+    "description": "A dry seed ticks inside. Keep it for seeds and resin. Or feed it for 10 motes."
+  }
+}

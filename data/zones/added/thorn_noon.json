@@ -1,0 +1,138 @@
+{
+  "id": "thorn_noon",
+  "name": "Thorn Noon",
+  "biome": "tropical savanna",
+  "trail": "Wild trails",
+  "landing_clue": "Thorn Noon — A strip of gold grass ends in black sky.",
+  "aspect": {
+    "text": "Thorn Noon",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "thorn_noon_start",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "plant_fiber",
+    "wire",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      2,
+      "thorn_noon_start"
+    ],
+    [
+      0,
+      2,
+      "thorn_noon_side"
+    ],
+    [
+      1,
+      1,
+      "thorn_noon_hub"
+    ],
+    [
+      1,
+      0,
+      "thorn_noon_end"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "thorn_noon_start",
+      "name": "The Hot Edge",
+      "description": "A strip of gold grass ends in black sky. Dust still rises in hoof beats.",
+      "exits": {
+        "west": "thorn_noon_hub",
+        "north": "thorn_noon_side",
+        "east": "skerry_landing"
+      }
+    },
+    {
+      "id": "thorn_noon_side",
+      "name": "The Trail",
+      "description": "Short grass leads to a flat stone. Beyond it the grass stands tall. Gnats sip at a wet seam.",
+      "exits": {
+        "south": "thorn_noon_start"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "thorn_noon_hub",
+      "name": "The Lone Thorn",
+      "description": "A herd of shadows crowds under one tree. No beast stands above them.",
+      "exits": {
+        "east": "thorn_noon_start"
+      },
+      "locked_exits": {
+        "west": {
+          "condition": "solved:thorn_noon",
+          "target": "thorn_noon_end",
+          "locked_desc": "Where did the herd stop?"
+        }
+      }
+    },
+    {
+      "id": "thorn_noon_end",
+      "name": "The Cool Pit",
+      "description": "Cold drops bead on the roof. Long tongues lap at a pool in the dark.",
+      "exits": {
+        "east": "thorn_noon_hub"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Where did the herd stop?",
+    "steps": [
+      {
+        "room": "thorn_noon_hub",
+        "question": "Where did the herd stop?",
+        "prompt": "A calf of shade noses two stones. One lies flat. One stands tall.",
+        "answers": [
+          "flat",
+          "flat stone",
+          "lift flat stone",
+          "under flat stone"
+        ],
+        "misses": [
+          "tall",
+          "tall stone",
+          "lift tall stone"
+        ],
+        "miss_text": "Dust. No hoof has bent the grass here.",
+        "details": {
+          "stones": "A thin whine comes from the foot of the flat stone.",
+          "calf": "A thin whine comes from the foot of the flat stone."
+        },
+        "hint": "Look where the last mouth took a bite.",
+        "success": "You lift the flat stone. A gust of wet air calls the shadows home."
+      }
+    ],
+    "after": "Just one patch of shade rests under the thorn. It has leaves."
+  },
+  "artifact": {
+    "id": "thorn_noon_find",
+    "name": "Noon Veil",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "thorn_noon_end"
+    },
+    "hint_sensory": "noon veil",
+    "notice_dc": -10,
+    "discovery_text": "You find the noon veil. Sun slides off this fine cloth.",
+    "mote_value": 9,
+    "feed_effect": "A cool pool forms under the roots. +9 motes.",
+    "keep_items": [
+      "shelter_patch",
+      "torn_fabric"
+    ],
+    "keep_effect": "You set the noon veil on the pad. The crew trades you a patch and cloth.",
+    "description": "Sun slides off this fine cloth. Keep it for a patch and cloth. Or feed it for 9 motes."
+  }
+}
