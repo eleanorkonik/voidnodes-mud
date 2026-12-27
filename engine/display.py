@@ -497,7 +497,7 @@ def display_help(phase, seed_name="Tuft"):
     ]
     farming = [
         ("PLANT <specimen> [plot]", "Plant a specimen in a garden plot"),
-        ("HARVEST [plot]", "Harvest ready crops"),
+        ("HARVEST [name or number]", "Pick one crop. HARVEST picks all ripe crops."),
         ("TEND <plot>", "Check a crop for free"),
         ("TEND <plot> WITH MOTE", "Spend 1 mote for up to 3 more growth points. Once a day."),
         ("SURVEY", "View all garden plots and growth"),

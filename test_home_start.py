@@ -75,6 +75,32 @@ class HomeStartTests(unittest.TestCase):
         self.assertEqual(parser.parse("look at an old bell"), ("look", ["old", "bell"]))
         self.assertEqual(parser.parse("down"), ("go", ["down"]))
 
+    def test_harvest_by_name_after_reload(self):
+        self.dig()
+        self.play("plant vine")
+        self.assertIn("Not ready", self.play("harvest vine"))
+        self.play("rest", "rest", "rest")
+        self.reload()
+        self.assertIn("No crop", self.play("harvest vin"))
+        self.assertIn("Harvested", self.play("HARVEST THE TANGLE VINE CUTTING"))
+        self.reload()
+        self.assertIn("No crop", self.play("harvest vine"))
+        self.assertIn("plant_fiber", self.g.steward.inventory)
+
+    def test_harvest_asks_before_picking_matching_plots(self):
+        from copy import deepcopy
+        self.dig()
+        self.play("plant vine", "rest", "rest", "rest")
+        plots = next(iter(self.g.skerry.gardens.values()))["plots"]
+        plots.append(dict(deepcopy(plots[0]), id=2))
+        self.assertIn("1, 2", self.play("harvest vine"))
+        self.assertTrue(all(plot["plant"] for plot in plots))
+        self.play("harvest plot 2")
+        self.assertTrue(plots[0]["plant"])
+        self.assertFalse(plots[1]["plant"])
+        self.play("harvest all")
+        self.assertFalse(plots[0]["plant"])
+
     def test_vine_to_rope_and_handoff(self):
         self.dig()
         self.play("plant vine")
