@@ -43,7 +43,7 @@
     {
       "id": "pink_courts_start",
       "name": "The Rose Port",
-      "description": "A slice of warm sea fits under the town. Pink coral blocks hold the last red light of day. A mason sits in the dust with her hands tied.",
+      "description": "Warm waves lap at the cut edge of the port. Pink coral blocks hold the last red light. A guard stands by a mason with bound hands.",
       "exits": {
         "west": "pink_courts_hub",
         "east": "skerry_landing"
@@ -52,7 +52,7 @@
     {
       "id": "pink_courts_side",
       "name": "The Pole Yard",
-      "description": "Six straight mangrove poles lie in six grooves. Each is four paces long. Each has lime on both ends. A pink scar runs down the middle of the yard.",
+      "description": "Twelve mangrove poles lie in the yard. Each is four paces long. Bark curls around both ends. Old lime clings to both tips.",
       "exits": {
         "north": "pink_courts_hub"
       },
@@ -63,7 +63,7 @@
     {
       "id": "pink_courts_hub",
       "name": "The Roof Trial",
-      "description": "One room stands open to the stars. It is eight paces wide. A child points at two rows of holes high in the pink walls.",
+      "description": "The room is eight paces wide. Stars shine in where the roof should be. Six holes face six more in the pink walls. A straight scar runs down the floor.",
       "exits": {
         "east": "pink_courts_start",
         "south": "pink_courts_side"
@@ -91,7 +91,7 @@
       {
         "room": "pink_courts_hub",
         "question": "Who took half the roof?",
-        "prompt": "The guard holds up a short pole. “She cut them all in half!” The mason shakes her head. Were the poles cut or whole?",
+        "prompt": "The guard holds up a pole. “She cut our poles in half.” The mason shakes her head. Did she cut them, or are they whole?",
         "answers": [
           "whole",
           "uncut",
@@ -104,19 +104,19 @@
           "half",
           "mason"
         ],
-        "miss_text": "The guard lays two poles end to end. Both ends in the middle bear old lime.",
+        "miss_text": "The guard sets two poles end to end. Old lime flakes off both tips. There is no bare wood.",
         "details": {
-          "holes": "The tip of each pole still has bark. Its end sat on stone.",
-          "poles": "The tip of each pole still has bark. Its end sat on stone.",
-          "pole": "The tip of each pole still has bark. Its end sat on stone."
+          "holes": "The holes face each other in pairs. Old lime lines each hole.",
+          "poles": "Both tips have bark and old lime. A new cut would show pale wood.",
+          "pole": "Both tips have bark and old lime. A new cut would show pale wood."
         },
-        "hint": "What would be on a fresh cut?",
-        "success": "The guard rubs the lime. “Then what held up the ends?” He lets her hands go."
+        "hint": "Look at both tips. What would a fresh cut show?",
+        "success": "The guard rubs a tip. Lime flakes onto his thumb. “So what held up the ends in the middle?” He cuts the cord on her wrists."
       },
       {
         "room": "pink_courts_hub",
         "question": "What stood on the pink scar?",
-        "prompt": "The mason sets out a small arch, a wall and a tall post. There are six holes on each side. Which piece fits the scar?",
+        "prompt": "The mason lays short sticks on a model of the room. She sets out a small arch, a post and a wall. Which piece fits the scar?",
         "answers": [
           "wall",
           "cross wall",
@@ -129,16 +129,16 @@
           "arch",
           "tall post"
         ],
-        "miss_text": "One pair rests on the post. Five pairs fall.",
+        "miss_text": "Two sticks stay up. The rest drop into the model. The mason gathers them for you to try again.",
         "details": {
-          "scar": "A straight row of pale blocks lies just under the dust. It runs the full length of the floor.",
-          "floor": "A straight row of pale blocks lies just under the dust. It runs the full length of the floor."
+          "scar": "A line of pale blocks peeks through the dust. It runs down the middle, past all six pairs of holes.",
+          "floor": "A line of pale blocks peeks through the dust. It runs down the middle, past all six pairs of holes."
         },
-        "hint": "How many rooms could each be four paces wide?",
-        "success": "She stands the wall on the scar. Two roofs fit. In the hush a boy says, “We took those stones for the well.”"
+        "hint": "Each pair of poles needs a place to rest in the middle.",
+        "success": "She sets the wall on the scar. Each pair of sticks meets on top. A boy looks down. “We took those stones to mend the well.”"
       }
     ],
-    "after": "The mason is free. The guard takes her place on the ground. He draws two small rooms in the dust."
+    "after": "The mason rubs her wrists. The guard takes a stick and marks a new line in the dust. “We can use the loose blocks here.” The boy brings her a cup from the well."
   },
   "artifact": {
     "id": "pink_courts_find",
