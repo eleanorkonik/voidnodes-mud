@@ -3,7 +3,7 @@
   "name": "Reed Teeth",
   "biome": "tidal creek",
   "trail": "Shore trade",
-  "landing_clue": "Reed Teeth — A creek winds out of the dark and pours back in.",
+  "landing_clue": "Reed Teeth — A creek spills off a torn bank.",
   "aspect": {
     "text": "Reed Teeth",
     "affinity": [
@@ -43,7 +43,7 @@
     {
       "id": "reed_teeth_start",
       "name": "The Bent Creek",
-      "description": "A creek winds out of the dark and pours back in. A child stands in a dry fish trap with a wet net.",
+      "description": "A creek hangs in the dark. At the cut bank, water spills into the void. A child lifts an empty net. “It’s our turn to bring fish home.”",
       "exits": {
         "north": "reed_teeth_hub",
         "east": "reed_teeth_side",
@@ -53,7 +53,7 @@
     {
       "id": "reed_teeth_side",
       "name": "The Mud Fan",
-      "description": "Fine lines in the mud form a V. Small fish hug the bank. Deep marks from big tails point out to sea. The tide is on its way out.",
+      "description": "A fence of reeds makes a V in the mud. Its narrow end meets the gates. A red leaf sweeps along the fence from the creek.",
       "exits": {
         "west": "reed_teeth_start"
       },
@@ -64,7 +64,7 @@
     {
       "id": "reed_teeth_hub",
       "name": "The Two Gates",
-      "description": "Stakes run from bank to bank. One trap mouth faces the sea. The other faces the creek. Both baskets are bare.",
+      "description": "Two baskets slide up and down on poles. One opens toward the creek. The other opens toward the sea. A red float tugs hard toward the sea.",
       "exits": {
         "south": "reed_teeth_start"
       },
@@ -72,69 +72,83 @@
         "north": {
           "condition": "solved:reed_teeth",
           "target": "reed_teeth_end",
-          "locked_desc": "Which mouth will fill on the ebb?"
+          "locked_desc": "The child has the plank up. “Wait till the fish are clear.”"
         }
       }
     },
     {
       "id": "reed_teeth_end",
       "name": "The Fish Run",
-      "description": "Small silver backs slip through the gaps. The reeds bow all at once as a big fish turns.",
+      "description": "The creek runs clear past the gates. Small fish flash like bits of tin. A flat stone holds a tool with two reed teeth.",
       "exits": {
         "south": "reed_teeth_hub"
       }
     }
   ],
   "mystery": {
-    "title": "Which mouth will fill on the ebb?",
+    "title": "Which basket will catch a fish?",
     "steps": [
       {
         "room": "reed_teeth_hub",
-        "question": "Which mouth will fill on the ebb?",
-        "prompt": "A float drifts from the creek to the sea. Turn the basket mouth to the creek or the sea.",
+        "question": "Which basket will catch a fish?",
+        "prompt": "The child has a rope for each basket. “The tide is going out. Which basket should I drop? Creek or sea?”",
         "answers": [
           "creek",
           "upstream",
           "face creek",
           "turn to creek",
-          "creek mouth"
+          "creek mouth",
+          "creek basket",
+          "lower creek basket",
+          "drop creek basket"
         ],
         "misses": [
           "sea",
           "downstream",
-          "sea mouth"
+          "sea mouth",
+          "sea basket",
+          "lower sea basket",
+          "drop sea basket"
         ],
-        "miss_text": "The float taps the back of the basket and slips past.",
+        "miss_text": "The float bumps the sea basket’s shut end. It slips past. The child hauls the basket back up.",
         "details": {
-          "float": "Fish travel with the float. The basket has one open end.",
-          "basket": "Fish travel with the float. The basket has one open end."
+          "float": "The red float pulls from the creek toward the sea.",
+          "basket": "Each basket has an open mouth at one end. Reeds close the other end.",
+          "creek basket": "This mouth faces the creek.",
+          "sea basket": "This mouth faces the sea."
         },
-        "hint": "Which way is the water coming from?",
-        "success": "The float bumps into the basket. Small fry crowd in behind it."
+        "hint": "Which mouth will the red float reach head on?",
+        "success": "The float slips into the open mouth. The basket shakes. A big fish thrashes. Small fish crowd in at its tail."
       },
       {
         "room": "reed_teeth_hub",
-        "question": "What can get the fry out?",
-        "prompt": "A wide comb and a fine comb lean on the bank. Both fit the basket floor.",
+        "question": "How can the small fish slip out?",
+        "prompt": "The child holds up two combs made of reed. Each can slide into the basket floor. “I can keep one big fish. The small ones need to get out.”",
         "answers": [
           "wide",
           "wide comb",
-          "wide gaps"
+          "wide gaps",
+          "use wide comb",
+          "fit wide comb"
         ],
         "misses": [
           "fine",
-          "fine comb"
+          "fine comb",
+          "use fine comb",
+          "fit fine comb"
         ],
-        "miss_text": "A tiny fin sticks fast. The child sets it free.",
+        "miss_text": "The fine teeth hold all the fish in. A small one flaps at the floor. The child pulls the comb out.",
         "details": {
-          "comb": "A big fish is as wide as your fist. A fry fits between two fingers.",
-          "fry": "A big fish is as wide as your fist. A fry fits between two fingers."
+          "comb": "The wide comb leaves a gap two fingers wide. The fine comb leaves a gap as thin as a reed.",
+          "fry": "A small fish can slip between two fingers. The big fish is as wide as your fist.",
+          "wide comb": "Two fingers fit between its teeth.",
+          "fine comb": "Only a reed can fit between its teeth."
         },
-        "hint": "Leave a gap a small fish can swim through.",
-        "success": "The fry dart out. One fat fish stays. The child lets out a whoop."
+        "hint": "Which gap is wide enough for a small fish and too thin for a big one?",
+        "success": "Small fish slip through and flash in the sun. One big fish stays. The child lifts it out, then lays the plank down."
       }
     ],
-    "after": "A line of fry slips past the stakes. There will be fish here next year."
+    "after": "The child takes one fish home. Young fish swim past the stakes. The plank lies flat across the creek."
   },
   "artifact": {
     "id": "reed_teeth_find",
