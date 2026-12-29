@@ -3,7 +3,7 @@
   "name": "Echo Ring",
   "biome": "dry hills",
   "trail": "Old roads",
-  "landing_clue": "Echo Ring — A stone ring spins in the dark.",
+  "landing_clue": "Echo Ring — A slice of a city spins past. Its stone seats still roar.",
   "aspect": {
     "text": "Echo Ring",
     "affinity": [
@@ -43,7 +43,7 @@
     {
       "id": "echo_ring_start",
       "name": "Gate of Cheers",
-      "description": "A stone ring spins in the dark. The game is over. The cheers will not stop.",
+      "description": "The ring tore free of a city. A street hangs from it by one arch. The games are over. Feet still pound the steps.",
       "exits": {
         "south": "echo_ring_hub",
         "north": "skerry_landing"
@@ -52,7 +52,7 @@
     {
       "id": "echo_ring_side",
       "name": "Back Row",
-      "description": "Three arches bear a claw, a cup and a horn. Light shines through two. Dust spills from the horn.",
+      "description": "From here you can see the street. Two bars of sun fall on it. One is full of feet. A stray dog naps in the other.",
       "exits": {
         "west": "echo_ring_hub"
       },
@@ -63,7 +63,7 @@
     {
       "id": "echo_ring_hub",
       "name": "The Split Stand",
-      "description": "A crowd of feet with no legs drums on the steps. Two lines jam at the claw.",
+      "description": "Stone steps fork at three signs. A claw. A cup. A horn. The slap of bare feet fills the air. You see no legs.",
       "exits": {
         "north": "echo_ring_start",
         "east": "echo_ring_side"
@@ -79,7 +79,7 @@
     {
       "id": "echo_ring_end",
       "name": "The Street",
-      "description": "A small boy made of dust still waves his flag.",
+      "description": "A small boy made of dust waves a flag. A dog licks his toes. For a blink, the boy has feet.",
       "exits": {
         "north": "echo_ring_hub"
       }
@@ -91,27 +91,45 @@
       {
         "room": "echo_ring_hub",
         "question": "Where can the second line go?",
-        "prompt": "A guard lifts two flags. One bears a cup. One bears a horn.",
+        "prompt": "Two lines jam at the claw. A guard holds out two flags. One shows a cup. One shows a horn. Which flag will you wave?",
         "answers": [
           "cup",
           "cup flag",
           "wave cup",
-          "raise cup"
+          "raise cup",
+          "wave cup flag",
+          "raise cup flag",
+          "lift cup flag",
+          "send second line to cup",
+          "cup arch"
         ],
         "misses": [
           "horn",
-          "horn flag"
+          "horn flag",
+          "wave horn",
+          "raise horn",
+          "wave horn flag",
+          "raise horn flag",
+          "lift horn flag",
+          "send second line to horn",
+          "horn arch"
         ],
-        "miss_text": "Stone falls from the horn. The front row backs up.",
+        "miss_text": "The horn flag stirs. A stone drops where the next foot would land. The guard pulls the flag back. Both lines wait.",
         "details": {
-          "flags": "His first flag still points at the claw.",
-          "guard": "His first flag still points at the claw."
+          "flags": "A claw flag stands in a slot. The first line follows it.",
+          "guard": "He cups a hand to his ear. The roar drowns him out. He points at the flags.",
+          "claw": "Heels flash in a strip of sun. Both lines push for the same gap.",
+          "cup": "A tail sticks out from under the cup. It thumps on the warm stone.",
+          "horn": "Dust sifts through a crack. A stone shifts. No light gets through.",
+          "feet": "One small pair hops up and down. A boy calls from the street.",
+          "dog": "A dog lies flat in the sun. One ear flicks at each footfall.",
+          "steps": "The back row to the east looks out over the street."
         },
         "hint": "Find the free arch with light behind it.",
-        "success": "The cup flag snaps. Half the feet swing round. The steps clear."
+        "success": "The cup flag snaps. One line turns. A dog leaps up with a yelp. The smallest feet fly down the steps."
       }
     ],
-    "after": "One pair of feet runs back for a flag."
+    "after": "Two thin trails of dust lead out. The guard sits down and rubs his feet."
   },
   "artifact": {
     "id": "echo_ring_find",
@@ -124,7 +142,7 @@
     },
     "hint_sensory": "bronze ticket",
     "notice_dc": -10,
-    "discovery_text": "You find the bronze ticket. Two feet race around its rim.",
+    "discovery_text": "A bronze ticket rolls to your boot. Two small feet race round its rim.",
     "mote_value": 7,
     "feed_effect": "A roar rolls through the roots. +7 motes.",
     "keep_items": [
