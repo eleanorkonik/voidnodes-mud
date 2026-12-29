@@ -3,7 +3,7 @@
   "name": "Long Bone Yard",
   "biome": "lake bed",
   "trail": "Shore trade",
-  "landing_clue": "Long Bone Yard — Half a lake bed drifts past.",
+  "landing_clue": "Long Bone Yard — A work yard clings to a cracked lake bed.",
   "aspect": {
     "text": "Long Bone Yard",
     "affinity": [
@@ -43,7 +43,7 @@
     {
       "id": "long_bone_yard_start",
       "name": "The Dry Lake",
-      "description": "Half a lake bed drifts past. Huge white ribs of an elephant rise from the mud. A straight tusk runs the length of a hut.",
+      "description": "The lake bed ends at a sharp drop. White ribs rise from the mud like hoops. A row of sled tracks stops at the edge. The rest of the shore is gone.",
       "exits": {
         "east": "long_bone_yard_hub",
         "west": "skerry_landing"
@@ -52,7 +52,7 @@
     {
       "id": "long_bone_yard_side",
       "name": "The Split Block",
-      "description": "A long leg bone rests in a groove. Dark marks run down its length. The ivory tusk beside it has no marks at all.",
+      "description": "A leg bone lies split on a low block. It is as long as your arm. Dark saw marks run from end to end. A tusk on the next block is smooth.",
       "exits": {
         "south": "long_bone_yard_hub"
       },
@@ -63,7 +63,7 @@
     {
       "id": "long_bone_yard_hub",
       "name": "The Blank Yard",
-      "description": "Flat strips lie in rows. Each has one rough end. No two broken chips in the waste pile look alike.",
+      "description": "A worker sorts pale strips on a bench. Each strip is the same width. A pile of chips lies by her feet. “We still have work to do,” she says.",
       "exits": {
         "west": "long_bone_yard_start",
         "north": "long_bone_yard_side"
@@ -72,26 +72,26 @@
         "east": {
           "condition": "solved:long_bone_yard",
           "target": "long_bone_yard_end",
-          "locked_desc": "What did the workers cut up?"
+          "locked_desc": "A cart of hides blocks the way. The worker rests a hand on it. “I need one more tool for these.”"
         }
       }
     },
     {
       "id": "long_bone_yard_end",
       "name": "The Smooth Hide",
-      "description": "A half-dressed hide hangs on a frame. On one side it feels like bark. On the other it folds like cloth.",
+      "description": "A soft hide sags on its frame. The worker rolls it like a rug. On a low shelf two notches in a bone rule catch the light.",
       "exits": {
         "west": "long_bone_yard_hub"
       }
     }
   ],
   "mystery": {
-    "title": "What did the workers cut up?",
+    "title": "Where did the strips come from?",
     "steps": [
       {
         "room": "long_bone_yard_hub",
-        "question": "What did the workers cut up?",
-        "prompt": "The work block has a hollow curve. Was the stock a leg bone or a tusk?",
+        "question": "Where did the strips come from?",
+        "prompt": "The worker sets down a curved strip. One face is rough and full of small holes. “Did this come from the leg bone or the tusk?”",
         "answers": [
           "leg",
           "bone",
@@ -104,18 +104,21 @@
           "tusk",
           "ivory"
         ],
-        "miss_text": "The tusk rocks in the groove. The dark marks stop short.",
+        "miss_text": "The worker holds the strip to the tusk. The curves leave a gap. She lays the strip back on the bench.",
         "details": {
-          "groove": "The bottom bears a print of the hollow shaft that held marrow.",
-          "block": "The bottom bears a print of the hollow shaft that held marrow."
+          "groove": "A thin strip sits in each long groove on the leg bone. You can see just where it split from the rest.",
+          "block": "The block holds the split leg bone. A strip would fit along each saw mark.",
+          "strip": "The rough face has the same small holes as the inside of the split bone.",
+          "leg bone": "Saw marks run along its length. The split shows small holes inside.",
+          "tusk": "The tusk has no saw marks. Its smooth face has no small holes."
         },
-        "hint": "Which piece has a hollow core?",
-        "success": "The bone sits still. Each dark mark lines up with the edge of a strip."
+        "hint": "Look for a place where a strip has already come away.",
+        "success": "The strip fits right up to a saw mark. The worker nods. “We split the leg bone into strips. Now we can make a tool.”"
       },
       {
         "room": "long_bone_yard_hub",
-        "question": "What belongs in the next row?",
-        "prompt": "A gauge hangs from a cord. A neat strip fits it. A sharp chip cuts well but sits loose. Which one goes to the next worker?",
+        "question": "Which piece will stay in the grip?",
+        "prompt": "The worker lays a flat strip and a sharp chip by a wood grip. “I need a piece that stays put while I scrape this hide.”",
         "answers": [
           "strip",
           "blank",
@@ -126,16 +129,18 @@
           "chip",
           "sharp chip"
         ],
-        "miss_text": "The chip cuts the cord. It will not fit the grip.",
+        "miss_text": "The chip turns in the grip and digs into a scrap of hide. The worker takes it out. “Try a piece that sits still.”",
         "details": {
-          "gauge": "Each grip has the same slot. The strips have no edge yet.",
-          "grip": "Each grip has the same slot. The strips have no edge yet."
+          "gauge": "The strip fills the slot from side to side. The chip leaves a gap.",
+          "grip": "The slot has two flat sides. Both sides have to hold the bone steady.",
+          "strip": "The strip has two flat sides and a rough tip. The tip still needs work.",
+          "chip": "The chip has a sharp point. It is too thin to fill the slot."
         },
-        "hint": "The next worker will shape the tip.",
-        "success": "A strip slips into the grip. A woman rubs its end round. She draws it down a stiff hide. The hide bends."
+        "hint": "Which piece fills the slot so it cannot turn?",
+        "success": "The strip sits tight. The worker rubs its tip round on a stone. She works it back and forth. The stiff hide bends. She wheels the cart through."
       }
     ],
-    "after": "A row of blanks waits for the next pair of hands."
+    "after": "The worker hangs the new tool by its grip. The next row of strips lies ready. “We call those blanks. Each can still be made into a tool.”"
   },
   "artifact": {
     "id": "long_bone_yard_find",
