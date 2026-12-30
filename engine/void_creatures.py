@@ -118,10 +118,10 @@ def creature_for(state, zone):
     if visitor_key not in BANK:
         legacy = zone.get("visitor")
         legacy_deck = state.get("void_deck", [])
-        if legacy in BANK and not assignments:
-            visitor_key = legacy
-        elif legacy_deck and not assignments:
+        if legacy_deck:
             visitor_key = next((item for item in reversed(legacy_deck) if item in BANK), "eels")
+        elif legacy in BANK and not assignments:
+            visitor_key = legacy
         else:
             deck = state.setdefault("void_node_deck", [])
             deck[:] = [item for item in deck if item in BANK]
