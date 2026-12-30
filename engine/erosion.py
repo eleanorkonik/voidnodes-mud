@@ -51,7 +51,9 @@ def _edge(game, zone):
     return None
 
 
-def warning(zone):
+def warning(zone, state=None):
+    if state is not None:
+        void_creatures.creature_for(state, zone)
     noise = zone.get("eel_noise", 0)
     if not noise:
         return "Work here draws things from the void. They eat the land."
@@ -68,26 +70,25 @@ def work(game, room):
             or key in state.get("grafted_zones", {}) or not game._is_zone_depleted(key)):
         return
     zone = state["zones"][key]
+    node = void_creatures.node_key(state, key)
+    beast = void_creatures.creature_for(state, zone)
     game._stop_for_eels = True
-    if not zone.get("eel_noise"):
-        void_creatures.draw(state, zone)
     if zone.get("eel_noise", 0) < 2:
         zone["eel_noise"] = zone.get("eel_noise", 0) + 1
-        display.narrate(warning(zone))
+        display.narrate(warning(zone, state))
         return
-
-    beast = void_creatures.visitor(zone)
     zone["eel_noise"] = 0
-    if "visitor" not in zone:
-        state["last_visitor"] = zone["last_visitor"] = "eels"
-    mark = zone.pop("visitor", "eels")
+    mark = zone.get("visitor", "eels")
     pair = _edge(game, zone)
     if not pair:
         display.narrate(beast.miss)
+        state.setdefault("void_node_visitors", {}).pop(node, None)
+        zone.pop("visitor", None)
         return
     lost, shore = pair
+    state.setdefault("void_node_visitors", {}).pop(node, None)
+    zone.pop("visitor", None)
     zone.setdefault("eaten", []).append(lost.id)
-    # Keep the original room ID reserved in the save. Never respawn its loot.
     for row in zone["rooms"]:
         other = game.rooms[row["id"]]
         for direction, target in list(other.exits.items()):

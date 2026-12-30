@@ -83,3 +83,58 @@ def draw(state, zone):
 def visitor(zone):
     # A save made during the original warnings already has eels.
     return BANK.get(zone.get("visitor"), BANK["eels"])
+
+
+def node_key(state, zone_id):
+    """Return the stable four-zone node that owns a zone."""
+    mapping = state.setdefault("void_node_for_zone", {})
+    if zone_id in mapping:
+        return mapping[zone_id]
+    sky = state.get("sky", {})
+    groups = sky.get("node_groups", [])
+    for index, group in enumerate(groups, 1):
+        if zone_id in group:
+            key = f"node-{index}"
+            mapping.update({zone: key for zone in group})
+            return key
+    ordered = list(dict.fromkeys(
+        sky.get("passed", []) + sky.get("near", []) + sky.get("deck", [])
+    ))
+    if zone_id not in ordered:
+        ordered.append(zone_id)
+    index = ordered.index(zone_id) // 4 + 1
+    key = f"node-{index}"
+    mapping.update({
+        zone: key for zone in ordered[(index - 1) * 4:index * 4]
+    })
+    return key
+
+
+def creature_for(state, zone):
+    """Assign one visitor to a node and share it across that node's zones."""
+    if zone.get("eel_noise") and zone.get("visitor") == "eels":
+        return BANK["eels"]
+    key = node_key(state, zone["id"])
+    assignments = state.setdefault("void_node_visitors", {})
+    visitor_key = assignments.get(key)
+    if visitor_key not in BANK:
+        legacy = zone.get("visitor")
+        legacy_deck = state.get("void_deck", [])
+        if zone.get("eel_noise") and not zone.get("visitor") and key not in assignments:
+            visitor_key = "eels"
+        elif legacy_deck and key not in assignments:
+            visitor_key = next((item for item in reversed(legacy_deck) if item in BANK), "eels")
+            if visitor_key in legacy_deck:
+                legacy_deck.remove(visitor_key)
+        elif legacy in BANK and key not in assignments:
+            visitor_key = legacy
+        else:
+            deck = state.setdefault("void_node_deck", [])
+            deck[:] = [item for item in deck if item in BANK]
+            if not deck:
+                deck.extend(BANK)
+                random.Random().shuffle(deck)
+            visitor_key = deck.pop()
+        assignments[key] = visitor_key
+    zone["visitor"] = visitor_key
+    return BANK[visitor_key]

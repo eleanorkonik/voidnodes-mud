@@ -120,3 +120,28 @@ class EelTests(unittest.TestCase):
         self.assertIn("bite off", self.cmd("scavenge"))
         self.assertIn("teeth marks", self.cmd("look"))
         self.assertIn("Dust motes", self.cmd("scavenge"))
+
+
+class NodeCreatureTests(unittest.TestCase):
+    def test_four_zones_share_one_creature(self):
+        from engine import void_creatures
+        state = {"sky": {"node_groups": [["a", "b", "c", "d"]]}}
+        zones = [{"id": key} for key in ("a", "b", "c", "d")]
+        seen = {void_creatures.creature_for(state, zone).sign for zone in zones}
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(len(state["void_node_visitors"]), 1)
+
+    def test_different_nodes_can_draw_different_creatures(self):
+        from engine import void_creatures
+        state = {"sky": {"node_groups": [["a", "b", "c", "d"], ["e", "f", "g", "h"]]},
+                 "void_node_deck": ["dust", "snail"]}
+        one = void_creatures.creature_for(state, {"id": "a"})
+        two = void_creatures.creature_for(state, {"id": "e"})
+        self.assertNotEqual(one, two)
+
+    def test_legacy_eel_warning_survives(self):
+        from engine import void_creatures
+        state = {"sky": {"node_groups": [["a", "b", "c", "d"]]}}
+        visitor = void_creatures.creature_for(state, {"id": "a", "visitor": "eels"})
+        self.assertEqual(visitor, void_creatures.BANK["eels"])
+        self.assertEqual(void_creatures.creature_for(state, {"id": "d"}), visitor)

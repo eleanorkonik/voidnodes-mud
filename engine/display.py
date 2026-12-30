@@ -168,7 +168,7 @@ def display_room(room, game_state):
         narrate(f"The way {direction} ends in {scar}.")
     if room.zone in game_state.get("beacons", {}) and room.zone not in game_state.get("grafted_zones", {}):
         from engine import erosion
-        narrate(erosion.warning(game_state["zones"][room.zone]))
+        narrate(erosion.warning(game_state["zones"][room.zone], game_state))
     if room.resources.get("fish_water") == "pond":
         from engine.fisheries import population
         count = population(room.resources, game_state.get("day", 1))
