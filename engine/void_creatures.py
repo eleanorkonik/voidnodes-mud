@@ -112,6 +112,8 @@ def node_key(state, zone_id):
 
 def creature_for(state, zone):
     """Assign one visitor to a node and share it across that node's zones."""
+    if zone.get("eel_noise") and zone.get("visitor") == "eels":
+        return BANK["eels"]
     key = node_key(state, zone["id"])
     assignments = state.setdefault("void_node_visitors", {})
     visitor_key = assignments.get(key)
