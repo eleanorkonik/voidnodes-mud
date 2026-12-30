@@ -1,7 +1,7 @@
 """Noise at a beacon draws void creatures. Only the live, open graph can shrink."""
 from collections import deque
 
-from engine import display, horizon, masterwork, void_creatures
+from engine import display, masterwork, void_creatures
 
 
 def _paths(edges, start, skip=None):
