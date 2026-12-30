@@ -70,6 +70,7 @@ def work(game, room):
             or key in state.get("grafted_zones", {}) or not game._is_zone_depleted(key)):
         return
     zone = state["zones"][key]
+    node = void_creatures.node_key(state, key)
     beast = void_creatures.creature_for(state, zone)
     game._stop_for_eels = True
     if zone.get("eel_noise", 0) < 2:
@@ -81,8 +82,12 @@ def work(game, room):
     pair = _edge(game, zone)
     if not pair:
         display.narrate(beast.miss)
+        state.setdefault("void_node_visitors", {}).pop(node, None)
+        zone.pop("visitor", None)
         return
     lost, shore = pair
+    state.setdefault("void_node_visitors", {}).pop(node, None)
+    zone.pop("visitor", None)
     zone.setdefault("eaten", []).append(lost.id)
     for row in zone["rooms"]:
         other = game.rooms[row["id"]]

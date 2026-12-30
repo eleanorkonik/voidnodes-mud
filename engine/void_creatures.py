@@ -121,7 +121,7 @@ def creature_for(state, zone):
         if legacy in BANK and not assignments:
             visitor_key = legacy
         elif legacy_deck and not assignments:
-            visitor_key = next((item for item in legacy_deck if item in BANK), "eels")
+            visitor_key = next((item for item in reversed(legacy_deck) if item in BANK), "eels")
         else:
             deck = state.setdefault("void_node_deck", [])
             deck[:] = [item for item in deck if item in BANK]
