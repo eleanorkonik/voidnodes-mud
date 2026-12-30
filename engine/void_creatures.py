@@ -117,14 +117,17 @@ def creature_for(state, zone):
     visitor_key = assignments.get(key)
     if visitor_key not in BANK:
         legacy = zone.get("visitor")
+        legacy_deck = state.get("void_deck", [])
         if legacy in BANK and not assignments:
             visitor_key = legacy
+        elif legacy_deck and not assignments:
+            visitor_key = next((item for item in legacy_deck if item in BANK), "eels")
         else:
             deck = state.setdefault("void_node_deck", [])
             deck[:] = [item for item in deck if item in BANK]
             if not deck:
                 deck.extend(BANK)
-                random.shuffle(deck)
+                random.Random().shuffle(deck)
             visitor_key = deck.pop()
         assignments[key] = visitor_key
     zone["visitor"] = visitor_key
