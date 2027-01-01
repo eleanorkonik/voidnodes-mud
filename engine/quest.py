@@ -51,8 +51,17 @@ CONDITION_MAP = {
 }
 
 
-def check_lock_condition(condition, game_state):
+def check_lock_condition(condition, game_state, rooms=None):
     """Resolve a locked_exit condition string against game state."""
+    event, _, source = condition.partition(":")
+    if event == "solved":
+        return game_state.get("quests", {}).get("zone:" + source, {}).get("status") == "complete"
+    if event == "carry":
+        from engine.masterwork import base_id
+        return any(base_id(item) == source for item in game_state.get("pack", ()))
+    if event in ("visited", "cleared"):
+        room = (rooms or {}).get(source)
+        return bool(room and room.discovered and (event == "visited" or not room.enemies))
     resolver = CONDITION_MAP.get(condition)
     return resolver(game_state) if resolver else False
 
@@ -198,7 +207,7 @@ def get_quest_talk(npc_id, npc, game_state):
         game_state["pending_npc_question"] = {
             "npc_id": "lira",
             "key": "tools_question",
-            "room_id": "vw_greenhouse",
+            "room_id": npc["location"],  # she may be on the road with you
         }
         return {"lines": lines, "say_hint": True}
 

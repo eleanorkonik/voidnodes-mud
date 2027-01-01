@@ -1,0 +1,115 @@
+{
+  "id": "storm_crag",
+  "name": "Storm Crag",
+  "biome": "alpine",
+  "graft": {"cost": 40, "habitat": "alpine"},
+  "aspect": {
+    "text": "Storm Crag",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "landing_clue": "A storm crag forks the clouds. Each flash makes a huge hand wave.",
+  "difficulty": "easy",
+  "entry_room": "storm_crag_foot",
+  "scavenge_pool": [
+    "wire",
+    "metal_scraps",
+    "frozen_water"
+  ],
+  "grid": [
+    [
+      2,
+      0,
+      "storm_crag_foot"
+    ],
+    [
+      2,
+      1,
+      "storm_crag_shed"
+    ],
+    [
+      1,
+      0,
+      "storm_crag_lift"
+    ],
+    [
+      0,
+      0,
+      "storm_crag_roof"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "storm_crag_foot",
+      "name": "The Cut Peak",
+      "description": "The peak hangs by its tip. Snow falls up. A rail runs north to a lift. A coil of wire hums in a shed to the east.",
+      "exits": {
+        "south": "skerry_landing",
+        "north": "storm_crag_lift",
+        "east": "storm_crag_shed"
+      },
+      "items": []
+    },
+    {
+      "id": "storm_crag_shed",
+      "name": "The Wire Shed",
+      "description": "A brass plate reads, “Granddad built a man. I just need a hand.” A glove the size of a bed hangs by the west door.",
+      "exits": {
+        "west": "storm_crag_foot"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "storm_crag_lift",
+      "name": "The Palm",
+      "description": "Five iron fingers reach up the cliff. A thin gap splits the rail. A spark leaps out but falls short. The path winds south.",
+      "exits": {
+        "south": "storm_crag_foot"
+      },
+      "items": [],
+      "locked_exits": {
+        "north": {
+          "target": "storm_crag_roof",
+          "condition": "carry:wire",
+          "locked_desc": "The rail ends a finger short. A thin line of rust runs across the gap.",
+          "open_text": "The wire hums in your pack. A spark jumps the gap. Five fingers curl and lift you up."
+        }
+      }
+    },
+    {
+      "id": "storm_crag_roof",
+      "name": "The High Roof",
+      "description": "The hand sets you down by a low bed. A ring of dust marks the spot where a jar once stood. Beside it lies a note. “Too small. Too loud.” The lift runs south.",
+      "exits": {
+        "south": "storm_crag_lift"
+      },
+      "items": [
+        "metal_scraps"
+      ]
+    }
+  ],
+  "artifact": {
+    "id": "storm_crag_clock",
+    "name": "Knock Clock",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "storm_crag_roof"
+    },
+    "notice_dc": -10,
+    "description": "A tiny fist taps the hours on a glass lid. Keep it for tools and wire. Or feed it for 20 motes.",
+    "discovery_text": "You spot the knock clock. A tiny fist taps the hours on a glass lid.",
+    "hint_sensory": "knock clock",
+    "mote_value": 20,
+    "feed_effect": "A root taps your wrist. It keeps time with your pulse. +20 motes.",
+    "keep_effect": "The fist taps a loose board on the pad. You find basic tools and wire beneath it.",
+    "keep_items": [
+      "basic_tools",
+      "wire"
+    ]
+  }
+}

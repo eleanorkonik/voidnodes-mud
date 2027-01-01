@@ -15,6 +15,8 @@ from live import LiveGame, Session
 
 class LiveTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
+        from test_first_rooms import fixed_sky
+        fixed_sky(self)
         self.addCleanup(random.setstate, random.getstate())
         random.seed(0)
         tmp = tempfile.TemporaryDirectory()
@@ -63,6 +65,27 @@ class LiveTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await asyncio.wait_for(reader.read(), 5), b"")
         writer.close()
         await writer.wait_closed()
+
+    def test_commands_lists_live_controls(self):
+        session = self.world()
+        text = session.turn("1", "commands", session.view("1"))
+        self.assertIn("LEAVE", text)
+        self.assertNotIn("PASS", text)
+        self.assertNotIn("PLAYERS", text)
+
+    def test_only_the_warned_seat_can_move_the_sky(self):
+        session = self.world()
+        for line in ("east", "south", "seek farther"):
+            session.turn("1", line, session.view("1"))
+        before = session.game.state["sky"]
+        session.turn("2", "seek farther yes", session.view("2"))
+        self.assertEqual(session.game.state["sky"], before)
+        with patch.object(save, "save_game", side_effect=OSError("full")):
+            with self.assertRaises(OSError):
+                session.turn("2", "seek farther yes", session.view("2"))
+        self.assertEqual(session.game.state["sky"], before)
+        session.turn("2", "seek farther yes", session.view("2"))
+        self.assertEqual(self.world(resume=True).game.state["sky"]["passed"], before["near"])
 
     async def test_same_role_look_and_smaller_restart(self):
         for size in (2, 3, 4):
@@ -184,6 +207,90 @@ class LiveTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(s.game.state["day"], 1)
         self.assertEqual(self.world(True).game.state["day"], 1)
         await self.leave(1)
+
+    async def test_failed_talk_move_can_be_retried_after_the_seat_drops(self):
+        for size in (2, 3, 4):
+            with self.subTest(size=size):
+                server = await self.start(self.world())
+                for seat in range(1, size + 1):
+                    await self.connect(seat)
+                for move in ("east", "south", "seek dead ship"):
+                    await self.send(size, move)
+                npc = self.session.game.current_room().npcs[0]
+                await self.send(size, "recruit " + npc)
+                board = self.session.game.recruit_state
+                pos, visited = board["pos"], set(board["visited"])
+                step = recruit.get_available_directions(board)[0]
+                with patch("os.replace", side_effect=OSError("full")):
+                    self.assertIn("did not count", await self.send(size, step))
+                    self.assertIn(f"Player {size}", await self.send(1, "rest"))
+                    await self.leave(size)
+                self.assertIn(f"Seat {size} is free", await self.send(1, "rest"))
+                for state in (self.session.game, self.world(resume=True).game):
+                    self.assertEqual(state.recruit_state["pos"], pos)
+                    self.assertEqual(state.recruit_state["visited"], visited)
+                self.assertIn("Recruiting", await self.connect(size))
+                await self.send(size, step)
+                self.assertNotEqual(self.session.game.recruit_state["pos"], pos)
+                self.assertEqual(self.world(resume=True).game.recruit_state["pos"],
+                                 self.session.game.recruit_state["pos"])
+                for seat in range(1, size + 1):
+                    await self.leave(seat)
+                server.close()
+                await server.wait_closed()
+
+    def test_host_says_the_next_move_retries_a_failed_first_save(self):
+        folder = save.SAVE_DIR
+        test = self
+
+        class Host:
+            async def serve(self, game):
+                del game.host
+                test.session = Session(game)
+
+        game = LiveGame()
+        game.host = Host()
+        with (redirect_stdout(io.StringIO()) as log,
+              patch("builtins.input", side_effect=["skip"]),
+              patch("os.replace", side_effect=OSError("full"))):
+            game.new_game()
+            game.run()
+        text = log.getvalue()
+        self.assertEqual(text.count("Save failed"), 1)
+        self.assertIn("The next move will try to save again", text.split("Save failed")[1])
+        self.assertNotIn("SAVE", text.split("Save failed")[1])
+        self.assertEqual(list(folder.iterdir()), [])
+
+        # The hint is true: a move that can't save is dropped, the next one saves.
+        session = self.session
+        start = session.game.state["explorer_location"]
+        with patch("os.replace", side_effect=OSError("full")):
+            with self.assertRaises(OSError):
+                session.turn("1", "east", session.view("1"))
+        self.assertEqual(session.game.state["explorer_location"], start)
+        session.turn("1", "east", session.view("1"))
+        self.slot = save._slot_name_for(session.game.state["world_seed_name"])
+        self.assertEqual(self.world(resume=True).game.state["explorer_location"],
+                         session.game.state["explorer_location"])
+        self.assertNotEqual(session.game.state["explorer_location"], start)
+
+    async def test_failed_take_leaves_the_item_for_one_friend(self):
+        session = self.world()
+        session.game.state["explorer_location"] = "ws_shore"
+        await self.start(session)
+        for seat in (1, 2, 3):
+            await self.connect(seat)
+        await self.send(1, "north")
+        for seat in (2, 3):
+            await self.send(seat, "look")
+        with patch("os.replace", side_effect=OSError("full")):
+            self.assertIn("did not count", await self.send(1, "take feather"))
+        self.assertNotIn("wax_feather", self.session.game.explorer.inventory)
+        await asyncio.gather(*(self.send(seat, "take feather") for seat in (2, 3)))
+        for game in (self.session.game, self.world(resume=True).game):
+            self.assertEqual(game.explorer.inventory.count("wax_feather"), 1)
+        for seat in (1, 2, 3):
+            await self.leave(seat)
 
     async def test_waiting_player_can_look_and_rejoin_an_open_seat(self):
         await self.start(self.world())

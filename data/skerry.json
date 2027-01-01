@@ -4,7 +4,7 @@
         {
             "id": "skerry_central",
             "name": "Central Clearing",
-            "description": "Four paths meet here. You feel the ground hum under your feet. A shelter stands to the north. The path south leads to the edge of the island.",
+            "description": "Four paths meet here. You feel the ground hum under your feet. A shelter stands to the north. The south path ends at the rim. Half a stone arch hangs in the dark beyond it.",
             "zone": "skerry",
             "exits": {"north": "skerry_shelter", "east": "skerry_hollow", "south": "skerry_landing", "west": "skerry_junkyard"},
             "aspects": ["The Ground Hums With Something Alive"],
@@ -158,6 +158,39 @@
             "resources": {},
             "role": "gather",
             "max_workers": 2
+        },
+        {
+            "id": "skerry_pond",
+            "name": "Fish Pond",
+            "description": "A low bank holds clear water. A rod and a small net hang by the bank.",
+            "zone": "skerry",
+            "exits": {
+                "south": "skerry_water"
+            },
+            "connect_to": {
+                "skerry_water": "north"
+            },
+            "aspects": [
+                "A Little Place for Life"
+            ],
+            "requires": {
+                "materials": {
+                    "basic_tools": 1,
+                    "frozen_water": 1
+                },
+                "seed_stage": 1,
+                "structure": "water_collection"
+            },
+            "structures": [
+                "fish_pond"
+            ],
+            "assigned_npcs": [],
+            "resources": {
+                "fish_water": "pond",
+                "fish_stock": 0
+            },
+            "role": null,
+            "max_workers": 0
         },
         {
             "id": "skerry_apothecary",

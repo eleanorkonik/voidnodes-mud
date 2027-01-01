@@ -1,0 +1,115 @@
+{
+  "id": "glass_dunes",
+  "name": "Glass Dunes",
+  "biome": "desert",
+  "graft": {"cost": 40, "habitat": "desert"},
+  "aspect": {
+    "text": "Glass Dunes",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "landing_clue": "Glass dunes spill from a torn sky. A snake flies out of the sand.",
+  "difficulty": "easy",
+  "entry_room": "glass_dunes_lip",
+  "scavenge_pool": [
+    "torn_fabric",
+    "crystal_shards",
+    "resin"
+  ],
+  "grid": [
+    [
+      1,
+      0,
+      "glass_dunes_lip"
+    ],
+    [
+      0,
+      0,
+      "glass_dunes_tent"
+    ],
+    [
+      1,
+      1,
+      "glass_dunes_pan"
+    ],
+    [
+      1,
+      2,
+      "glass_dunes_nest"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "glass_dunes_lip",
+      "name": "The Sand Lip",
+      "description": "Sand pours off the rim. A long shadow glides upwind. A torn tent snaps to the north. East, the sand turns to glass.",
+      "exits": {
+        "west": "skerry_landing",
+        "north": "glass_dunes_tent",
+        "east": "glass_dunes_pan"
+      },
+      "items": []
+    },
+    {
+      "id": "glass_dunes_tent",
+      "name": "The Shade Tent",
+      "description": "Two wing prints span the tent roof. A long track runs down the pole. A strip of cloth stays cool in the shade. South lies the rim.",
+      "exits": {
+        "south": "glass_dunes_lip"
+      },
+      "items": [
+        "torn_fabric"
+      ]
+    },
+    {
+      "id": "glass_dunes_pan",
+      "name": "The Sun Pan",
+      "description": "A snake with wide wings curls round a clutch of eggs. The last scrap of shade slides off them. The nest lies east. The rim lies west.",
+      "exits": {
+        "west": "glass_dunes_lip"
+      },
+      "items": [],
+      "locked_exits": {
+        "east": {
+          "target": "glass_dunes_nest",
+          "condition": "carry:torn_fabric",
+          "locked_desc": "The snake fans her eggs. Heat rises in waves. She bars the way.",
+          "open_text": "You hold the cloth high. In its shade the shells split. Small wings beat past you."
+        }
+      }
+    },
+    {
+      "id": "glass_dunes_nest",
+      "name": "The Shed Skin",
+      "description": "Thin scales hang on a thorn. A slit runs from nose to tail. The wind fills both wings. For a breath the skin flies again. The pan lies west.",
+      "exits": {
+        "west": "glass_dunes_pan"
+      },
+      "items": [
+        "hide"
+      ]
+    }
+  ],
+  "artifact": {
+    "id": "glass_dunes_scale",
+    "name": "Sun Scale",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "glass_dunes_nest"
+    },
+    "notice_dc": -10,
+    "description": "The scale bends light into a cool dark patch. Keep it to help with upgrades. Or feed it for 21 motes.",
+    "discovery_text": "You spot the sun scale. The scale bends light into a cool dark patch.",
+    "hint_sensory": "sun scale",
+    "mote_value": 21,
+    "feed_effect": "A leaf spreads wide. Its shadow stays when it folds. +21 motes.",
+    "keep_effect": "The scale shades your work. Your first home upgrade roll gets +1 each day.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The shade keeps the glue cool."
+    }
+  }
+}

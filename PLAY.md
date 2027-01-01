@@ -2,14 +2,15 @@
 
 Unzip the game. Open a terminal in the folder with `main.py`. Run `python3 main.py` on Mac or Linux. On Windows, try `py main.py`. Use Python 3.10 or newer.
 
-Type one line at a time. Press Enter after each line. Try `HELP` for tips. Use `LOOK` to see the way out.
+Type one line at a time. Press Enter after each line. Type `COMMANDS` for a short list, `HELP` for details or `HINT` for a clue. Use `LOOK` to see the way out.
 
 ## Meet your seed
 
-Type `BOND`. Pick a new name for your seed. Try Fern. Now try these steps.
+Type `BOND`. Pick a name for your seed. Type `OPEN EYES`. When the seed sees you, say `YES` or `NO`. You can also walk on.
+
+Use `STEWARD Fern` or `EXPLORER Kit` to pick a name. Type `DESCRIBE SELF` and your own words to change how you look. For example, `DESCRIBE SELF I have a long red braid.` Each role has its own look. You can change it later.
 
 ```text
-LOOK
 INVOKE TRASH
 SCAVENGE
 SCAVENGE
@@ -21,7 +22,11 @@ SOUTH
 SOUTH
 ```
 
-You are back at the edge of your home. Look for a light with the words “White Steps.”
+At the pad, type `SEEK`. Each world starts with four paths drawn by chance. Pick a name you see. Type `SEEK` and that name. To go home, go back to the spot where you came in and type `SEEK HOME`.
+
+`SEEK FARTHER` shows which paths you will lose. If you move on, places you did not visit are gone for good. The whole group moves with you. You can still seek a place you saw. A cleared place may need a beacon.
+
+The trips below are examples. Use them if those lights are near.
 
 ## Find a gift in the sun
 

@@ -2,11 +2,11 @@
 
 Want to help? Start with the [issue queue](https://github.com/eleanorkonik/voidnodes-mud/issues/1), [contributor guide](AGENTS.md), and [design principles](DESIGN.md).
 
-A text-based adventure game you play by typing commands in your terminal. No graphics, no mouse — just you, a blinking cursor, and a world of floating islands in an endless void.
+A text-based adventure game you play by typing commands in your terminal. No graphics, no mouse — just you, a blinking cursor, and the scraps of other worlds drifting through the void. Scavenge what you can. Bring it home to grow your skerry.
 
 **Today**, one player can switch between two characters. **The alpha goal** is for 1–4 people to share a world. Take turns at one terminal or play live from separate terminals. Each person can play either role and switch off. Both roles should be fun on their own. A couple or family can share one skerry, stop for the night and come back to it. Persistent hosting and trade between friends’ separate worlds are later goals.
 
-**Sevarik** explores dangerous zones full of enemies, survivors, and magical artifacts. **Miria** stays home on a floating island called the skerry, where she builds, crafts, and manages the people Sevarik brings back. You can switch between them when it is safe.
+**Sevarik** explores dangerous zones full of enemies, survivors, and magical artifacts. **Miria** stays home on the skerry, where she builds, crafts, and manages the people Sevarik brings back. You can switch between them when it is safe.
 
 The game uses dice rolls behind the scenes (like a tabletop RPG), so the same fight or conversation can play out differently each time. There's no single right path — explore zones in any order, recruit who you want, and decide whether to keep powerful artifacts or sacrifice them to grow your living World Seed.
 
@@ -60,9 +60,11 @@ Other:
 
 ## What's the World Seed?
 
-The World Seed is a living magical entity that anchors your home island. You grow it by feeding it materials (called motes). As it grows through 5 stages, it unlocks new abilities and communicates more. Taking care of the seed is the closest thing the game has to a main quest.
+The World Seed is a living magical entity that anchors your skerry. You grow it by feeding it materials (called motes). As it grows through 5 stages, it unlocks new abilities and communicates more. Taking care of the seed is the closest thing the game has to a main quest.
 
 ## The Zones
+
+Each world draws four places at a time. At the pad, use `SEEK` to see them. `SEEK FARTHER` lists the places you will lose if you move on. Only a visit saves a path. Here are some places you may see.
 
 1. **Debris Field** (easy) — A wrecked ship floating in the void. Watch out for rats and automatons.
 2. **Coral Thicket** (medium) — A bioluminescent ecosystem. Stranger creatures here.
@@ -78,13 +80,13 @@ This game is played entirely in the terminal. Kids will practice:
 - **Reading comprehension** — the game communicates entirely through text descriptions
 - **Decision-making** — keep a powerful artifact vs. sacrifice it for the greater good, fight vs. sneak, who to recruit
 
-There's no inappropriate content. Combat is abstract (stress boxes and consequences, not gore). The tone is adventure/fantasy — floating islands, magical seeds, void exploration.
+There's no inappropriate content. Combat is abstract (stress boxes and consequences, not gore). The tone is adventure/fantasy — skerries and old wrecks, magical seeds, void exploration.
 
 The game saves automatically. Kids can quit anytime with `QUIT` and pick up where they left off.
 
 ## How Combat Works
 
-The game uses FATE dice — four dice that each show -1, 0, or +1. Your roll plus your skill bonus vs. the difficulty determines success. Characters have aspects (like personality traits) that can be invoked for a +2 bonus by spending Fate Points. Damage fills stress boxes, then escalates to consequences. It's the same system used in tabletop RPGs like Fate Core, simplified for solo play.
+The game uses FATE dice — four dice that each show -1, 0, or +1. Your roll plus your skill bonus vs. the difficulty determines success. Characters have aspects (like personality traits) that can boost a roll for 1 fate point. A listed skill gets +2, others get +1. With no list, all skills get +2. Damage fills stress boxes, then escalates to consequences. It's the same system used in tabletop RPGs like Fate Core, simplified for solo play.
 
 ## Project Structure
 

@@ -73,6 +73,19 @@
         "description": "Craft a powerful beacon from ancient metals and bioluminescent moss.",
         "requires_room": "skerry_workshop"
     },
+    "fish_meal": {
+        "id": "fish_meal",
+        "name": "Fish Meal",
+        "materials": {
+            "fresh_fish": 1
+        },
+        "result": "fish_meal",
+        "difficulty": 0,
+        "skill": "Crafts",
+        "recipe_type": "food",
+        "description": "Cook a fresh fish over the fire.",
+        "from_stores": true
+    },
     "hearty_stew": {
         "id": "hearty_stew",
         "name": "Hearty Stew",

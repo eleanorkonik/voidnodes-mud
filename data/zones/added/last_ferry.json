@@ -1,0 +1,52 @@
+{
+    "id": "last_ferry",
+    "name": "The Last Ferry",
+    "aspect": {"text": "A Ferry Bell", "affinity": ["Notice"]},
+    "landing_clue": "A ferry bell rings. A strip of river drifts past, still in its banks.",
+    "difficulty": "easy",
+    "entry_room": "ferry_dock",
+    "scavenge_pool": ["wire", "torn_fabric"],
+    "grid": [[0, 0, "ferry_booth"], [1, 0, "ferry_dock"], [1, 1, "ferry_boat"], [2, 1, "ferry_hold"]],
+    "rooms": [
+        {
+            "id": "ferry_dock",
+            "name": "The Split Dock",
+            "description": "The river ends in a sheet of drops. Each drop hangs still. A rope runs east to a boat. Steps lead north to a booth.",
+            "exits": {"west": "skerry_landing", "east": "ferry_boat", "north": "ferry_booth"}
+        },
+        {
+            "id": "ferry_booth",
+            "name": "The Toll Booth",
+            "description": "A chalk sign says, 'One coin each. Lost things ride free.' A wet sock hangs by the stove. Steps lead south.",
+            "items": ["torn_fabric"],
+            "exits": {"south": "ferry_dock"}
+        },
+        {
+            "id": "ferry_boat",
+            "name": "The Empty Boat",
+            "description": "A blue lace lies on the seat. It has half a knot. The bell rope dips below the deck. The dock lies west.",
+            "exits": {"west": "ferry_dock", "down": "ferry_hold"}
+        },
+        {
+            "id": "ferry_hold",
+            "name": "Under the Deck",
+            "description": "A deep groove cuts across the deck. It points to a shore long gone. A hatch leads up.",
+            "exits": {"up": "ferry_boat"}
+        }
+    ],
+    "artifact": {
+        "id": "ferry_reel",
+        "name": "Brass Reel",
+        "type": "artifact",
+        "size": "small",
+        "description": "The reel spins at a touch. Keep it for two ropes at home. Or feed it to the seed for 16 motes.",
+        "location": {"type": "room", "id": "ferry_hold"},
+        "hint_sensory": "a brass reel in a groove",
+        "notice_dc": -10,
+        "discovery_text": "A brass reel clicks in the groove.",
+        "mote_value": 16,
+        "feed_effect": "Roots thread the reel. For a blink, a river runs through them. +16 motes.",
+        "keep_effect": "You bolt the reel to the pad. Two coils of rope slide onto the pad.",
+        "keep_items": ["rope", "rope"]
+    }
+}

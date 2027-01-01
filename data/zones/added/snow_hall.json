@@ -1,0 +1,711 @@
+{
+  "id": "snow_hall",
+  "name": "Snow Hall",
+  "trail": "Left behind",
+  "biome": "snowbound coat room",
+  "landing_clue": "A light burns in Snow Hall. Half the roof still has snow on it. The other half is gone.",
+  "aspect": {"text": "Snow Hall", "affinity": ["Notice"]},
+  "entry_room": "snow_hall_step",
+  "difficulty": "easy",
+  "scavenge_pool": ["torn_fabric", "wire", "frozen_water"],
+  "grid": [
+    [0, 1, "snow_hall_kitchen"],
+    [1, 0, "snow_hall_mile"],
+    [1, 1, "snow_hall_road"],
+    [1, 2, "snow_hall_rack"],
+    [2, 0, "snow_hall_hatch"],
+    [2, 1, "snow_hall_bench"],
+    [3, 1, "snow_hall_step"]
+  ],
+  "rooms": [
+    {
+      "id": "snow_hall_step",
+      "name": "The Top Step",
+      "description": "The stairs have been cut clean off below the top step. You count sixty rings in the wood. A child's shoe print in the paint, small enough to fit inside the first six. Snow Hall stands north. The landing is south.",
+      "exits": {"south": "skerry_landing", "north": "snow_hall_bench"},
+      "features": [
+        {
+          "id": "snow_hall_step_shoe_print",
+          "name": "Shoe Print",
+          "keywords": [
+            "print", "shoe", "footprint", "child's shoe", "toe", "heel", "paint", "childs shoe",
+            "shoeprint", "child's shoe print", "childs shoe print", "in paint", "in the paint",
+            "small print", "foot print", "foot", "shoe mark"
+          ],
+          "description": "The toe points into the hall. She got clear of the step before her heel came down."
+        },
+        {
+          "id": "snow_hall_step_wheel_track",
+          "name": "Wheel Track",
+          "keywords": [
+            "scrap", "paper", "scrap of paper", "under toe", "under the toe", "in print",
+            "in the print", "wheel", "track", "road", "paper road", "on toe", "on the toe",
+            "heel print"
+          ],
+          "description": "A bit of a road in black ink has come off on the toe of the print. One wheel track goes up over a hill as high as your nail."
+        },
+        {
+          "id": "snow_hall_step_tree_rings",
+          "name": "Tree Rings",
+          "keywords": [
+            "ring", "rings", "tree ring", "sixty rings", "wood", "rings in wood", "in wood",
+            "in the wood", "step", "stairs", "first six", "last ring", "age", "grain", "top step"
+          ],
+          "description": "Every tenth ring has a spot of blue paint. At sixty she ran out of fingers and started on yours. A brass screw holds down the first ring."
+        },
+        {
+          "id": "snow_hall_step_lower_edge",
+          "name": "Lower Edge",
+          "keywords": [
+            "under step", "under the step", "below step", "below the step", "under top step",
+            "under the top step", "under stairs", "under the stairs", "under print",
+            "under the print", "under shoe print", "under the shoe print", "bottom of step",
+            "lip of step", "under lip", "under the lip", "dents", "under wood", "under the wood",
+            "underside", "underneath step", "underneath stairs", "under steps", "under the steps",
+            "beneath step", "beneath the step", "beneath stairs", "beneath the stairs",
+            "under heel", "under the heel", "below stairs", "below the stairs"
+          ],
+          "description": "Under the lip of the step are two rows of little dents in the wood. Five nails in one heel, six in the other. She sat here a good long while and swung her feet."
+        },
+        {
+          "id": "snow_hall_step_shell_head",
+          "name": "Shell Head",
+          "keywords": [
+            "screw", "head", "head of screw", "screw head", "brass", "brass screw",
+            "mother of pearl", "shell", "pearl", "head of brass screw", "first ring",
+            "in first ring", "in the first ring", "inside first ring", "inside the first ring",
+            "under screw", "under the screw", "inside screw", "inside the screw", "slot", "shine",
+            "one note", "note", "music", "lost steps", "below", "dark", "dark below",
+            "missing stairs", "rest of stairs", "other steps", "other stairs"
+          ],
+          "description": "The head shines pink and blue like the inside of a shell. You lift your heel. The step gives one clear note. Out of the dark, one at a time, the rest of the stairs come in."
+        }
+      ]
+    },
+    {
+      "id": "snow_hall_bench",
+      "name": "The Boot Bench",
+      "description": "Boots line the hall. Two round iron plates sit in the floor by a bench. A hatch opens west. A strip of brown felt runs north. The top step is south.",
+      "exits": {
+        "south": "snow_hall_step",
+        "west": "snow_hall_hatch",
+        "north": "snow_hall_road"
+      },
+      "features": [
+        {
+          "id": "snow_hall_bench_heel_mark",
+          "name": "Heel Mark",
+          "keywords": [
+            "mark", "heel", "shoe", "shoe print", "leather", "seat", "under seat",
+            "under the seat", "shoe leather", "back of bench"
+          ],
+          "description": "High on the back of the bench is the white half moon of a very small heel. She sat down hard enough to kick herself in the back of the head."
+        },
+        {
+          "id": "snow_hall_bench_knot_in_the_wood",
+          "name": "Knot in the Wood",
+          "keywords": ["knot", "wood", "knot in wood", "knock", "post", "bench"],
+          "description": "You tap the knot with one bent finger. Two taps come back, the second a good deal nearer."
+        },
+        {
+          "id": "snow_hall_bench_boot_sole",
+          "name": "Boot Sole",
+          "keywords": [
+            "boots", "boot", "in boots", "in the boots", "inside boots", "inside the boots",
+            "in boot", "in the boot", "in last pair", "in the last pair", "last pair", "sole",
+            "soles", "empty boots", "under boots", "under the boots", "in empty boots",
+            "in the empty boots", "heel of boot", "tongues", "tongue", "wet heel", "feather",
+            "black feather"
+          ],
+          "description": "In the toe of each boot, a sock. Both rolled up tight. Each has a black feather for a tail."
+        },
+        {
+          "id": "snow_hall_bench_cold_pocket",
+          "name": "Cold Pocket",
+          "keywords": [
+            "pocket", "pockets", "coat pocket", "my pocket", "in pocket", "in the pocket",
+            "in my pocket", "my pockets", "in pockets", "in the pockets", "in my pockets",
+            "my coat pocket", "in coat pocket", "in the coat pocket", "lining", "in coat",
+            "in the coat", "in my coat", "pocket lining"
+          ],
+          "description": "A long bit of white fluff in the fold of your pocket. A crow the size of a bean has got one end loose."
+        },
+        {
+          "id": "snow_hall_bench_pocket_crow",
+          "name": "Pocket Crow",
+          "keywords": [
+            "crow", "bird", "blackbird", "bird on line", "crow in pocket", "backward crow",
+            "little crow", "small crow", "crow on line", "crow on it", "wings", "bird in pocket",
+            "crow on floor", "pocket bird", "same crow", "tail feathers", "feathers",
+            "black bird", "bird on felt", "black wings", "little bird"
+          ],
+          "description": "Under one wing the crow has a pocket. Out of the pocket sticks the toe of a very small boot. Snow still fills it."
+        },
+        {
+          "id": "snow_hall_bench_crack_under_the_seat",
+          "name": "Crack Under the Seat",
+          "keywords": [
+            "hill", "white hill", "long white hill", "fence", "both sides", "hatch",
+            "under bench", "under the bench", "crack", "in crack", "in the crack",
+            "through crack", "through the crack", "small hill", "snowy hill", "through fence",
+            "through the fence", "back of fence", "fence post", "posts", "crack under seat",
+            "hedge"
+          ],
+          "description": "Through a crack under the seat you can see clear to the hatch. From this end the hill is so thin you can see both sides of the fence at once."
+        },
+        {
+          "id": "snow_hall_bench_two_cuffs",
+          "name": "Two Cuffs",
+          "keywords": [
+            "in sock", "in the sock", "in socks", "in the socks", "socks", "stockings",
+            "stocking", "sock", "under socks", "under the socks", "inside socks",
+            "inside the socks", "inside sock", "inside the sock", "rolled socks",
+            "rolled up socks", "in stocking", "in the stocking", "inside stocking",
+            "inside the stocking", "in stockings", "in the stockings", "inside stockings",
+            "inside the stockings", "tail", "tails", "toe of sock", "black tail",
+            "black feathers", "socks in boots", "sock in boot", "stripes", "cuffs", "under sock",
+            "under the sock", "pair of socks"
+          ],
+          "description": "You put one sock to your ear. All the sounds are coming from the other sock."
+        },
+        {
+          "id": "snow_hall_bench_other_wing",
+          "name": "Other Wing",
+          "keywords": [
+            "wing", "under other wing", "under the other wing", "in other wing",
+            "in the other wing", "under its wing", "under one wing", "under the one wing",
+            "under wing", "under the wing", "other pocket", "in other pocket",
+            "in the other pocket", "in his other pocket", "in its other pocket", "crows pocket",
+            "crow's pocket", "in crows pocket", "in the crows pocket", "in crow's pocket",
+            "in the crow's pocket", "in its pocket", "his pocket", "in his pocket",
+            "pocket of crow", "in pocket of crow", "in the pocket of crow", "under crows wing",
+            "under the crows wing", "under crow's wing", "under the crow's wing", "in tiny boot",
+            "in the tiny boot", "in little boot", "in the little boot", "inside little boot",
+            "inside the little boot", "little boot", "in small boot", "in the small boot",
+            "small boot", "tiny boot", "very small boot", "in very small boot",
+            "in the very small boot", "snow in boot", "under wings", "under the wings",
+            "under its other wing", "in birds pocket", "in the birds pocket", "birds pocket",
+            "in boot in pocket", "in the boot in pocket", "inside pocket", "inside the pocket",
+            "in second pocket", "in the second pocket", "inside other pocket",
+            "inside the other pocket", "pocket under wing", "under tail", "under the tail",
+            "white fluff", "fluff", "inside tiny boot", "inside the tiny boot"
+          ],
+          "description": "There's a black dot in the snow at the bottom of the boot. You touch it. High on the top of your head, a tap."
+        },
+        {
+          "id": "snow_hall_bench_iron_plates",
+          "name": "Iron Plates",
+          "keywords": [
+            "plate", "plates", "iron", "iron plate", "two plates", "round plates",
+            "round the plates", "two iron plates", "two round iron plates", "round iron plates",
+            "round the iron plates", "under plates", "under the plates", "under plate",
+            "under the plate", "floor", "in floor", "in the floor", "iron circles", "pins", "pin",
+            "half moon", "bright half moon"
+          ],
+          "description": "Each plate has a bright half moon worn in it. Put the two together and you could eat your supper by it."
+        }
+      ]
+    },
+    {
+      "id": "snow_hall_hatch",
+      "name": "The Coat Check",
+      "description": "A sign over the hatch says WE TAKE THE WEATHER TOO. Two deep grooves run under the hatch from the boot bench east. The last mile hangs north.",
+      "exits": {"east": "snow_hall_bench", "north": "snow_hall_mile"},
+      "features": [
+        {
+          "id": "snow_hall_hatch_chalk_mark",
+          "name": "Chalk Mark",
+          "keywords": ["chalk", "mark", "grooves", "groove", "under hatch", "under the hatch"],
+          "description": "Low on the wall a chalk line runs from one groove to the other. Someone has stood a hill on it and drawn round it."
+        },
+        {
+          "id": "snow_hall_hatch_bell_dent",
+          "name": "Bell Dent",
+          "keywords": ["bell", "brass bell", "rim", "crow", "dent", "brass"],
+          "description": "On the rim is a dent the size of a crow's head. A single white hair is trapped in the brass."
+        },
+        {
+          "id": "snow_hall_hatch_drift_of_snow",
+          "name": "Drift of Snow",
+          "keywords": [
+            "hill", "white hill", "long white hill", "hill on hook", "hook", "low hook",
+            "stout hook", "handles", "handle", "hill tag", "two handles", "in hook",
+            "in the hook", "under hook", "under the hook", "bend", "drift", "snow", "tracks",
+            "top", "in snow", "in the snow", "little drift", "post", "footprints"
+          ],
+          "description": "A drift of snow lies in the bend of the hook. In it are two sets of tracks. One going each way."
+        },
+        {
+          "id": "snow_hall_hatch_weather_hooks",
+          "name": "Weather Hooks",
+          "keywords": [
+            "weather", "hooks", "little hooks", "row of hooks", "behind sign", "behind the sign",
+            "blue", "sign", "square", "square of blue", "wet", "fine"
+          ],
+          "description": "Behind the sign a row of little hooks runs from wet to fine. On the last hook hangs a square of blue so bright you have to blink."
+        }
+      ]
+    },
+    {
+      "id": "snow_hall_mile",
+      "name": "The Last Mile",
+      "description": "A mile of road hangs in three long loops from a peg. In each loop you pass the same lit kitchen window. First a man bends over his laces. Then he has one knot out. The third time he has his glasses on. A paper tag on the peg says PAID IN FULL. The hatch is south. The felt road lies east.",
+      "items": ["rope"],
+      "exits": {"south": "snow_hall_hatch", "east": "snow_hall_road"},
+      "features": [
+        {
+          "id": "snow_hall_mile_kitchen_window",
+          "name": "Kitchen Window",
+          "keywords": [
+            "window", "man", "glasses", "laces", "knot", "in window", "in the window"
+          ],
+          "description": "In the first loop the end of a lace sticks out of his mouth. In the next two he has to keep his tongue there in its place."
+        },
+        {
+          "id": "snow_hall_mile_mile_tag",
+          "name": "Mile Tag",
+          "keywords": [
+            "tag", "paper", "paper tag", "peg", "back of tag", "page", "last page", "behind tag",
+            "behind the tag", "on back", "on the back", "house", "picture", "drawing"
+          ],
+          "description": "The tag is a little book of miles with all but the last page torn out. On the back of that one, in pencil, a boy has drawn the back of the house."
+        }
+      ]
+    },
+    {
+      "id": "snow_hall_road",
+      "name": "The Felt Road",
+      "description": "A brown felt road runs from the bench south to a kitchen door north. One end is nailed to the sill. One is sewn to the bench. A deep slot cuts the floor in two. The last mile hangs west. A rack stands east.",
+      "exits": {
+        "south": "snow_hall_bench",
+        "west": "snow_hall_mile",
+        "east": "snow_hall_rack"
+      },
+      "locked_exits": {
+        "north": {
+          "target": "snow_hall_kitchen",
+          "condition": "solved:snow_hall",
+          "locked_desc": "Under your fingers the felt is tight as a drum. Each step draws more road up through the slot. By the time you stop, the light in the keyhole is a star.",
+          "open_text": "One step. Your knee bumps the kitchen table."
+        }
+      },
+      "features": [
+        {
+          "id": "snow_hall_road_stitch_in_the_mat",
+          "name": "Stitch in the Mat",
+          "keywords": [
+            "mat", "doormat", "under mat", "under the mat", "under doormat", "under the doormat",
+            "brown mat", "felt", "stitch", "stitches", "slot", "across slot", "across the slot",
+            "bare footprint", "footprint", "print", "stitch in mat"
+          ],
+          "description": "One fat stitch has been missed. Through the gap you can see the road no thicker than a thread. It runs twice round a tiny heel."
+        }
+      ]
+    },
+    {
+      "id": "snow_hall_rack",
+      "name": "Odds and Ends",
+      "description": "A head wind flaps on a hook. A steep grade hangs by its peak. Below it a scrap of felt bears two small houses, one at each end. Someone has pinched the hill between them into a fold and clipped it shut with a clothespin. The two front doors kiss. The felt road lies west.",
+      "items": ["torn_fabric"],
+      "exits": {"west": "snow_hall_road"},
+      "features": [
+        {
+          "id": "snow_hall_rack_head_wind",
+          "name": "Head Wind",
+          "keywords": ["wind", "hook", "pocket", "in pocket", "in the pocket"],
+          "description": "You put a hand in your pocket to keep it warm. The wind puts its hand in too."
+        },
+        {
+          "id": "snow_hall_rack_steep_grade",
+          "name": "Steep Grade",
+          "keywords": ["grade", "hem", "stones", "loose stones", "peak", "slope", "steep hill"],
+          "description": "A few loose stones have rolled down the steep grade and come to rest in the hem."
+        },
+        {
+          "id": "snow_hall_rack_keyhole",
+          "name": "Keyhole",
+          "keywords": [
+            "houses", "house", "two houses", "both houses", "little houses", "small houses",
+            "felt", "scrap", "scrap of felt", "doors", "two front doors", "front doors", "door",
+            "front door", "in houses", "in the houses", "in house", "in the house",
+            "inside houses", "inside the houses", "in door", "in the door", "little house",
+            "between houses", "between the houses", "keyholes", "in keyhole", "in the keyhole",
+            "through keyhole", "through the keyhole", "through door", "through the door",
+            "through doors", "through the doors", "kiss", "girl", "man", "old man",
+            "other keyhole", "other door"
+          ],
+          "description": "A little girl has her eye to the keyhole of one door. Every time the old man at the other keyhole blinks, she laughs and rubs her eye."
+        }
+      ]
+    },
+    {
+      "id": "snow_hall_kitchen",
+      "name": "One Step Home",
+      "description": "The far wall is cut through the middle of a sink. Half a cup hangs by its ear above half a drain. The hall is one step south. On a chair by the stove lie two short bits of lace and a pair of shears.",
+      "exits": {"south": "snow_hall_road"},
+      "features": [
+        {
+          "id": "snow_hall_kitchen_lace_knot",
+          "name": "Lace Knot",
+          "keywords": [
+            "lace", "laces", "bits", "bits of lace", "cut lace", "shears", "seat", "chair",
+            "knot", "bow", "in bow", "in the bow", "stove"
+          ],
+          "description": "He cut on either side of the knot. The bow is still tied."
+        },
+        {
+          "id": "snow_hall_kitchen_blue_streak",
+          "name": "Blue Streak",
+          "keywords": [
+            "blue", "blue paint", "streak", "knob", "door", "kitchen door", "brass knob", "paint",
+            "under door", "under the door", "on door", "on the door"
+          ],
+          "description": "Low on the kitchen side is a small brass knob. A streak of blue paint goes halfway round it and breaks off where she let go."
+        },
+        {
+          "id": "snow_hall_kitchen_tea_ring",
+          "name": "Tea Ring",
+          "keywords": [
+            "cup", "half cup", "ear", "handle", "cup handle", "ear of cup", "in cup",
+            "in the cup", "inside cup", "inside the cup", "inside half cup",
+            "inside the half cup", "under cup", "under the cup", "in half cup", "in the half cup",
+            "tea", "tea cup", "teacup", "ring", "ring of tea", "brown ring", "on cup",
+            "on the cup", "lip", "lip of cup", "tears", "half a cup", "cup of tea", "cup by sink",
+            "edge of cup", "other half of cup", "missing half", "cut", "in air", "in the air",
+            "other half", "outside cup", "outside the cup", "wall", "rim"
+          ],
+          "description": "A brown ring of tea runs right up to the cut. Where the cup is gone the ring goes on through the air. You put a finger to it. Still warm."
+        },
+        {
+          "id": "snow_hall_kitchen_long_wait",
+          "name": "Long Wait",
+          "keywords": [
+            "sink", "in sink", "in the sink", "drain", "in drain", "in the drain", "under sink",
+            "under the sink", "down drain", "down the drain", "inside drain", "inside the drain",
+            "ice", "water", "drop", "drops", "in ice", "in the ice", "frozen water", "drip",
+            "through ice", "through the ice", "through hole", "through the hole", "down sink",
+            "down the sink", "under ice", "under the ice", "bottom of sink", "inside sink",
+            "inside the sink", "under drain", "under the drain", "hole", "in hole", "in the hole",
+            "kettle", "half sink", "half drain", "in half sink", "in the half sink",
+            "in half drain", "in the half drain", "drop of water", "ice in sink", "small hole",
+            "clear round hole", "round hole", "round the hole", "hole in ice", "under floor",
+            "under the floor"
+          ],
+          "description": "A drop falls through ice. While you wait for it to hit, somebody at the other end puts the kettle on."
+        },
+        {
+          "id": "snow_hall_kitchen_last_steps",
+          "name": "Last Steps",
+          "keywords": [
+            "socks", "sock", "stockings", "stocking", "under chair", "under the chair",
+            "under seat", "under the seat", "by stove", "by the stove", "under stove",
+            "under the stove", "floor", "prints", "tracks", "feet", "feet of chair",
+            "little feet", "shoes", "boots", "toes", "heels", "under table", "under the table",
+            "footsteps", "footprints", "steps", "his feet", "his socks", "child", "girl",
+            "stocking feet", "legs", "legs of chair", "floorboards", "kitchen floor", "marks",
+            "wet prints", "bare feet", "two feet", "wet tracks", "chair legs", "under his chair",
+            "foot marks", "foot marks on floor", "under shears", "under the shears"
+          ],
+          "description": "Under the chair, the marks of two big feet in wet socks. Two small bare feet have stood on the toes."
+        },
+        {
+          "id": "snow_hall_kitchen_kitchen_glass",
+          "name": "Kitchen Glass",
+          "keywords": [
+            "window", "out window", "glass", "kitchen window", "in window", "in the window",
+            "through window", "through the window", "lit window", "other side of window",
+            "outside", "road", "last mile", "mile", "loops", "three loops", "through glass",
+            "through the glass", "out of window", "in glass", "in the glass", "outside window",
+            "outside the window", "people outside", "man", "his glasses", "glasses"
+          ],
+          "description": "You wipe a round spot in the steam. Three of you go by in a great hurry. The last one sees you and stops."
+        },
+        {
+          "id": "snow_hall_kitchen_first_dance",
+          "name": "First Dance",
+          "keywords": [
+            "my feet", "my foot", "your feet", "my socks", "my boots", "my heels", "my toes",
+            "my shoes", "left foot", "right foot", "my right foot", "my left foot",
+            "my right shoe", "my left shoe", "dance", "steps of dance", "partners", "on my toes",
+            "under my feet", "boards", "floor boards", "two places", "under my toes"
+          ],
+          "description": "The boards have worn thin in two places. You put your feet there. Somebody half your height takes the lead."
+        }
+      ]
+    }
+  ],
+  "mystery": {
+    "title": "The Short Way Home",
+    "steps": [
+      {
+        "room": "snow_hall_bench",
+        "question": "How did the last guest get home? Which way can his boots still move?",
+        "prompt": "All the toes point out. Snow still fills the last pair. Each of those boots stands on an iron plate. At the back of the bench two low doors are cut to the shape of toes.",
+        "details": {
+          "in boots": "In the left, a long white hill. In the right, the same hill seen from the back. A tiny black fence runs up one side and down the other.",
+          "inside boots": "In the left, a long white hill. In the right, the same hill seen from the back. A tiny black fence runs up one side and down the other.",
+          "boots": "The last pair have brass heels. Each heel sits on a pin in the middle of a round plate. The toes swing a little when you brush them.",
+          "boot": "The heel is pinned to a round plate. The toe swings free.",
+          "last pair": "Snow lies smooth to the rims. A small black speck sticks up in each boot.",
+          "pair": "Both heels are pinned. Both toes swing free.",
+          "in last pair": "One long white hill seen from both sides. On the crest a crow sits on a fence post.",
+          "in boot": "A hill of snow slopes up to a black fence. A crow has put one foot away for the night.",
+          "in left boot": "A white hill rises to a fence. Near the top a crow faces you.",
+          "in right boot": "The far slope of a white hill. You can see the tail of a crow through the fence.",
+          "left boot": "A white hill rises to a fence. Near the top a crow faces you.",
+          "right boot": "The far slope of a white hill. You can see the tail of a crow through the fence.",
+          "snow": "A little crow hops from the snow in one boot to the snow in the other without once crossing the gap.",
+          "hill": "At the foot of the hill a road as thin as thread runs out through each toe.",
+          "fence": "A crow sits on a post. Down by the gate, a red flower sticks out of the snow.",
+          "crow": "It wipes its bill on the post. A tiny knock sounds under the bench.",
+          "plates": "Each plate has a half circle worn bright by a toe. The bright tracks end at the little doors.",
+          "iron plates": "Each plate has a half circle worn bright by a toe. The bright tracks end at the little doors.",
+          "plate": "A heel pin in the center. A bright half circle leads back under the bench.",
+          "heels": "Brass pins hold the heels fast. There is room for the toes to swing.",
+          "toes": "Two little roads of brown felt stick out of the toes like tongues.",
+          "doors": "Each door has a brown felt tongue on its lip. The boots have tongues to match.",
+          "bench": "Under the seat, two low doors lead into grooves that run west to the hatch.",
+          "under bench": "Two doors, just far enough apart for a pair of boots. The wood is black with toe marks.",
+          "in last boots": "In the left, a long white hill. In the right, the same hill seen from the back. A tiny black fence runs up one side and down the other.",
+          "inside last pair": "In the left, a long white hill. In the right, the same hill seen from the back. A tiny black fence runs up one side and down the other.",
+          "in both boots": "One hill, two sides. A crow tucks its head under its wing. The sun sets in the left boot.",
+          "inside pair": "A hill in two boots. One crow. Two views.",
+          "in pair": "A hill in two boots. One crow. Two views.",
+          "pin": "A heel pin in the center. A bright half circle leads back under the bench.",
+          "pins": "Brass pins hold the heels fast. There is room for the toes to swing.",
+          "toe": "Two little roads of brown felt stick out of the toes like tongues.",
+          "door": "Each door has a brown felt tongue on its lip. The boots have tongues to match.",
+          "grooves": "Two doors, just far enough apart for a pair of boots. The wood is black with toe marks.",
+          "flower": "A red carnation. It nods each time the crow stamps a foot.",
+          "carnation": "A red carnation. It nods each time the crow stamps a foot.",
+          "gate": "A bit of shoe leather holds it shut. A silver buckle clicks in the wind.",
+          "buckle": "It clicks twice. From the far side of the hill, two clicks come back.",
+          "red flower": "A red carnation. It nods each time the crow stamps a foot.",
+          "red carnation": "A red carnation. It nods each time the crow stamps a foot.",
+          "boot tongues": "Each door has a brown felt tongue on its lip. The boots have tongues to match.",
+          "tongues": "Each door has a brown felt tongue on its lip. The boots have tongues to match.",
+          "tongue": "Each door has a brown felt tongue on its lip. The boots have tongues to match.",
+          "silver buckle": "It clicks twice. From the far side of the hill, two clicks come back.",
+          "wind": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "gust": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "air": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "cold": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "cold wind": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "breeze": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "draft": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "draught": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "in wind": "The wind fills the heels of both socks. For a moment you can see where two small feet would go.",
+          "tracks": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "footprints": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "tracks in snow": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "prints": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "boot prints": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "foot prints": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "steps": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "trail": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "footsteps": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "in snow": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "tracks on hill": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "on hill": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "on snow": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "in hill": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up.",
+          "bottom of hill": "Two rows of tracks meet at the top of the hill. One goes up. The other goes up."
+        },
+        "answers": [
+          "turn boots round", "turn boots around", "turn boots", "turn boot", "turn boot round",
+          "turn boot around", "turn pair", "turn pair round", "turn pair around",
+          "turn last pair", "turn last pair round", "turn last pair around",
+          "turn last boots around", "turn both boots", "turn both boots around", "turn boots in",
+          "turn boots inward", "turn boots inwards", "turn boots toward doors",
+          "turn boots towards doors", "turn boots to doors", "turn toes", "turn toes in",
+          "turn toes inward", "turn toes around", "turn toes round", "point toes in",
+          "point toes inward", "point boots in", "point boots inward", "point toes at doors",
+          "point boots at doors", "swing toes", "swing toes in", "swing boots",
+          "swing boots around", "rotate boots", "rotate plates", "turn plates",
+          "turn iron plates", "spin boots", "spin plates", "reverse boots",
+          "turn last boots round", "turn last boots", "swing boots round",
+          "turn both boots round", "turn boots to face doors", "swing toes back",
+          "swing toes round", "swing toes around", "swing toes to doors", "turn plates around",
+          "swing boots back", "turn toes back", "turn boots back", "point boots at bench",
+          "turn them round", "turn them around", "turn them in", "turn them inward",
+          "turn them inwards", "turn them to face in", "turn them to face doors",
+          "turn them back", "turn around", "turn round", "turn both", "turn both round",
+          "spin them", "spin them around", "spin them round", "twist them", "twist both",
+          "twist them round", "rotate them", "rotate both", "swivel them", "swing them",
+          "swing them round", "swing them back", "swing them in", "turn feet", "turn feet around",
+          "turn last ones", "turn both plates", "turn plates round", "turn toes to doors",
+          "turn toes toward doors", "reverse them", "face them in", "point them in",
+          "point toes toward doors", "toes in", "toes to doors", "both ways", "round", "inward",
+          "inwards", "half turn", "turn 180 degrees", "turn 180", "half circle", "halfway round",
+          "halfway around", "backward", "backwards", "turn toes inwards", "turn boots to face in",
+          "turn toward doors", "face toes in", "face in", "toes inward", "aim toes at doors",
+          "turn boots half turn", "turn boots halfway around", "boots face in", "swivel toes",
+          "turn plates in", "turn heels out", "spin iron plates", "turn wet boots",
+          "rotate them around", "turn each boot", "turn both boots back", "turn shoes",
+          "turn shoes round", "turn shoes around", "reverse shoes", "swing both",
+          "swing each boot", "rotate pair", "in", "face inwards", "back toward doors",
+          "toward doors", "towards doors", "swing in", "point in", "toes face in",
+          "toes point in", "toes turn in", "turn around to doors", "turn them to doors",
+          "turn them towards doors", "point them towards doors", "heels out", "boots point in",
+          "doors", "turn in", "towards bench", "toes in heels out", "toes toward doors",
+          "toes to bench", "point toes into bench", "in to doors", "in toward doors",
+          "in towards doors", "toes back", "point inward", "turn both of them"
+        ],
+        "misses": [
+          "empty boots", "empty boot", "tip boots", "tip boots out", "shake boots", "dump snow",
+          "pour out snow", "scoop snow", "melt snow", "snow", "hill", "lift boots", "move boots",
+          "push boots", "push boots under bench", "open doors", "knock", "knock on doors",
+          "empty snow", "shake out boots", "empty snow from boots", "turn boots out",
+          "turn toes out", "put feet in snow", "put my feet in snow", "push toes", "lift heel",
+          "pull boots", "pull pins", "shake boot", "shake boot over head",
+          "shake boot over my head", "shake boots over head", "shake boots over my head",
+          "shake out boot", "turn boots sideways", "empty them", "shake them", "tip them out",
+          "shake them out", "pull them off", "pull them", "dump them", "pull them on",
+          "turn them out", "kick them", "tip them", "lift them", "stand in them", "step in them",
+          "step into them", "step inside", "tip out snow", "bang them together", "tie them",
+          "heel first", "walk in them", "walk away", "point out", "out", "toes out",
+          "further out", "straight", "turn them away", "heels in", "toes point out",
+          "toes outward"
+        ],
+        "miss_text": "A crow digs its claws into the snow. A whole row of fence posts leans. The heels hold fast, but one toe swings halfway back to its door.",
+        "hint": "The toes have worn half circles in the iron. Where did they point at the other end of the swing?",
+        "success": "The toes swing round and nose the doors open. A long white hill pours out under the bench, fence first. A crow rides it backward. A bell gives one small, hurt cry at the hatch west."
+      },
+      {
+        "room": "snow_hall_hatch",
+        "question": "What part of the walk home can you leave at the coat check?",
+        "prompt": "A white hill stands on the sill. A brown road runs over it. A brass bell rocks on its rim between two tags, HILL and ROAD. A spring clip waits for a tag under the sign.",
+        "details": {
+          "sign": "WE TAKE THE WEATHER TOO. Below it, in small print, \"One tag per guest. What you leave here stays here.\"",
+          "hatch": "Beyond the hatch a long row of hooks sinks out of sight. The nearest hook is bent under the weight of a Sunday afternoon.",
+          "hill": "The hill lifts right out of the road on two little handles. Its feet are white with old chalk.",
+          "white hill": "Two little handles stick out of the snow. The road runs loose over the crest.",
+          "road": "Brown felt, just like the strip that runs from the bench to the kitchen. There is a good deal more of it than you can see from the top.",
+          "tags": "HILL and ROAD. Both tags have tooth marks from the clip.",
+          "tag": "A brass tag fits between the jaws of the clip. The name on it will face the hooks.",
+          "hill tag": "HILL. On the back someone has scratched a little house with smoke coming out.",
+          "road tag": "ROAD. On the back someone has scratched two feet side by side.",
+          "clip": "The jaws are just wide enough for one brass tag. A wire runs from the clip to the hooks.",
+          "spring clip": "One tag will fit. A wire runs from the clip to the hooks.",
+          "bell": "A dent in the brass is just the size of a crow's head.",
+          "crow": "It stands on the bell with one eye shut. The open eye is on the hill.",
+          "hooks": "A hook for rain. A hook for sleet. A low stout hook with chalk on it.",
+          "sill": "A little line in the dust shows where the road will lie flat if the hill comes out.",
+          "handles": "They are polished bright. Someone has been here often.",
+          "hook": "Chalk on the bend. Two small dents just the width of the handles on the hill.",
+          "low hook": "Chalk on the bend. Two small dents just the width of the handles on the hill.",
+          "stout hook": "Chalk on the bend. Two small dents just the width of the handles on the hill.",
+          "low stout hook": "Chalk on the bend. Two small dents just the width of the handles on the hill.",
+          "brass bell": "A dent in the brass is just the size of a crow's head.",
+          "brass tags": "HILL and ROAD. Both tags have tooth marks from the clip."
+        },
+        "answers": [
+          "hill", "white hill", "hill tag", "tag hill", "choose hill", "choose hill tag",
+          "leave hill", "leave hill behind", "leave white hill", "hang hill", "hang up hill",
+          "hang hill up", "hang hill on hook", "clip hill", "clip hill tag", "clip tag to hill",
+          "clip hill tag in clip", "put hill tag in clip", "put hill in clip", "insert hill tag",
+          "insert hill", "press hill", "lift hill", "lift out hill", "lift hill out",
+          "coat check hill", "hill in clip", "hill tag in clip", "clip hill tag to clip",
+          "put hill tag into clip", "pin hill", "hang up hill tag", "clip hill tag on",
+          "put hill on hook", "leave hill at coat check", "hand in hill", "hand over hill tag",
+          "claim hill"
+        ],
+        "misses": [
+          "road", "brown road", "road tag", "tag road", "choose road", "choose road tag",
+          "leave road", "leave road behind", "hang road", "hang up road", "clip road",
+          "clip road tag", "put road tag in clip", "insert road tag", "insert road", "press road",
+          "both", "both tags", "bell", "ring bell", "ring", "ring brass bell", "road tag in clip",
+          "clip road tag to clip", "put road tag into clip", "pin road", "put road on hook",
+          "hand in road", "hand over road tag", "claim road"
+        ],
+        "miss_text": "The bell rings. The crow ducks. A hook rolls the road up like a shade. For one bad breath you see how far it is from one foot to the next with no ground in between. The clip spits the tag back.",
+        "hint": "You still need something to walk on. What made the walk so hard?",
+        "success": "A stout hook lifts the hill by its handles. The road falls flat. All that felt that used to go up and over comes spilling out across your feet. Back east at the bench, the road north buckles like a knee."
+      },
+      {
+        "room": "snow_hall_road",
+        "question": "The hill is gone. How can you make the long road fit the short way home?",
+        "prompt": "A great slack hump of felt rises over the slot. A red stripe runs across each foot of the hump. A wooden clothespin big as your arm lies open on the floor.",
+        "details": {
+          "road": "The ends are fixed. Between the red stripes lies all the road it took to go over the hill.",
+          "felt": "Soft enough to pinch between finger and thumb. The two red stripes are worn pale in the middle.",
+          "hump": "You can pinch the two sides together. When the stripes touch, the kitchen door is just a step away. Let go and it slides back.",
+          "slot": "There is room in the slot for a double thickness of felt. A spring far below tugs at the slack.",
+          "stripes": "The same red thread runs through both stripes. The stitches match hole for hole.",
+          "red stripes": "When you pinch the stripes together the kitchen door comes close enough to smell the toast.",
+          "stripe": "A line of red stitches. Its twin lies on the other side of the hump.",
+          "clothespin": "Two flat jaws with red thread caught in the teeth. The spring is strong enough to hold a thick fold of felt.",
+          "wooden clothespin": "The jaws span both stripes if you pinch the road into a fold.",
+          "pin": "A clothespin with red thread in its teeth. It could hold the two sides of the hump together.",
+          "floor": "Two heel marks stop at the near stripe. One bare footprint starts just past the far one.",
+          "door": "Through the keyhole you see a man try to thread a lace through the eye of a pair of shears.",
+          "kitchen door": "The keyhole smells of toast. A bit of cut lace pokes out under the sill.",
+          "keyhole": "A man has put his glasses on. He is studying a knot at very close range.",
+          "bench": "The road is sewn fast to the bench. All the spare cloth is here in the middle.",
+          "fold": "The two red stripes meet neatly. They spring apart as soon as you let go.",
+          "spring": "The spring in the clothespin could hold the fold all night.",
+          "felt road": "The ends are fixed. Between the red stripes lies all the road it took to go over the hill.",
+          "red stripe": "A line of red stitches. Its twin lies on the other side of the hump."
+        },
+        "answers": [
+          "clothespin", "wooden clothespin", "pin", "clip", "fold", "fold road", "fold felt",
+          "fold hump", "fold road in half", "fold road at stripes", "fold road together",
+          "pin road", "pin felt", "pin hump", "pin fold", "pin road together",
+          "pin felt together", "pin stripes", "pin stripes together", "pin red stripes together",
+          "clip road", "clip felt", "clip hump", "clip fold", "clip road together",
+          "clip felt together", "clip stripes", "clip stripes together",
+          "clip red stripes together", "clip fold shut", "pinch road", "pinch felt", "pinch hump",
+          "pinch road together", "pinch stripes together", "pinch red stripes together",
+          "join stripes", "join red stripes", "match stripes", "match red stripes",
+          "bring stripes together", "clothespin on road", "clothespin on felt",
+          "clothespin on hump", "clothespin on fold", "clothespin on stripes",
+          "fold and pin road", "fold and clip road", "clip road with clothespin",
+          "pin road with clothespin", "tuck fold into slot", "tuck road into slot",
+          "pinch stripes", "pinch red stripes", "pinch sides", "pinch sides together",
+          "pinch fold", "pinch", "fold stripes together", "clip red stripes", "fold felt road",
+          "pinch felt road", "pin felt road", "clip felt road", "fold stripes",
+          "clothespin on red stripes", "pin stripes with clothespin",
+          "clip stripes with clothespin", "clothespin on felt road", "snap clothespin shut",
+          "close clothespin", "clip clothespin", "press stripes together", "pinch hill",
+          "clip hill", "pin hill", "fold hill", "pinch hill shut", "pinch it shut",
+          "pinch hill together", "fold it", "fold it in half", "pin it", "pin it down",
+          "pin it together", "clip it", "clip it shut", "clip it together", "pinch it",
+          "pinch it together", "pinch it with clothespin", "clip it with clothespin",
+          "fold it up", "fold it over", "pin up slack", "clip slack", "fold slack", "pinch slack",
+          "make pleat", "make fold", "fold and pin it", "fold and clip it", "fold it at stripes",
+          "clip both sides", "clip two stripes together", "clip both stripes", "pin up road",
+          "pleat it", "gather it", "make it shorter", "pin it up", "fold it at red lines",
+          "fold and pin", "pin road to itself", "match red lines", "match red stripes together",
+          "pin one stripe to other"
+        ],
+        "misses": [
+          "walk", "walk home", "walk road", "walk on road", "walk to door", "jump",
+          "jump over hump", "climb hump", "climb hill", "pull road", "pull felt", "push hump",
+          "flatten hump", "cut road", "cut felt", "cut", "open door", "knock on door", "cut it",
+          "cut it off", "tear it", "cut it in half", "stretch it", "jump it", "leap over it",
+          "hop over it", "climb over it", "walk it", "iron it", "snip it", "cut it shorter",
+          "chop it", "pull it through", "walk over it", "step over it"
+        ],
+        "miss_text": "A yard of road slips down the slot. A yard comes up. Through the keyhole you see the man grow a little older. The red stripes almost touch, then part.",
+        "hint": "On the rack east, two houses share a doorstep. What holds them so close?",
+        "success": "You pinch the stripes together. The clothespin snaps shut. A great fold of road sinks through the floor. Your nose bumps the kitchen door to the north."
+      }
+    ],
+    "after": "A brown doormat lies flat under your feet. At the far end of the bench two boots stand with their noses under the seat. A small black feather sticks to one wet heel. Under the mat lies the whole long walk home."
+  },
+  "artifact": {
+    "id": "snow_hall_thaw_nail",
+    "name": "Thaw Nail",
+    "type": "artifact",
+    "size": "small",
+    "location": {"type": "room", "id": "snow_hall_kitchen"},
+    "description": "The bronze tip won't dry. Keep it for frozen water and two crystal shards to catch mist at home. Or feed it to the seed for 8 motes.",
+    "hint_sensory": "a wet bronze point ticking against china",
+    "notice_dc": -10,
+    "discovery_text": "A drop falls from a tiny bronze nail. It bores a clear round hole through the ice in the sink. A new drop swells. The Thaw Nail rests on the lip of the cup, its head out far enough to grasp.",
+    "keep_items": ["frozen_water", "crystal_shards", "crystal_shards"],
+    "keep_effect": "You set the nail on the pad. A drop swells. It sets into a block of frozen water. Two long shards of crystal come loose.",
+    "mote_value": 8,
+    "feed_effect": "The seed closes round the wet point. A drop runs up the stem and hangs under the first leaf. +8 motes."
+  }
+}

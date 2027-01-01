@@ -43,6 +43,34 @@ class ArtifactsMixin:
             return
         self.cmd_give(args + ["to", self.seed_name.lower()])
 
+    def _choose_artifact(self, target, char):
+        """An exact name wins; otherwise search the pack, not distant finds."""
+        target = target.removeprefix("the ").strip()
+        names = {key: art.get("name", "").lower() for key, art in self.artifacts_db.items()}
+        exact = [key for key, name in names.items() if target in (name, key)]
+        held = set(char.inventory)
+        if not target:
+            return None, None, False
+        matches = ([key for key in exact if key in held] if exact else
+                   [key for key, name in names.items() if key in held and (target in name or target == key)])
+        if len(matches) > 1:
+            options = ", ".join(self.artifacts_db[key]["name"] for key in matches)
+            display.info(f"Which find? Use its full name: {options}.")
+            return None, None, True
+        if matches:
+            key = matches[0]
+            return key, self.artifacts_db[key], False
+        if len(exact) == 1:
+            key = exact[0]
+            return key, self.artifacts_db[key], False
+        # Preserve the already-kept message when no matching find is held.
+        kept = [key for key, name in names.items()
+                if target in name and self.state.get("artifacts_status", {}).get(key) == "kept"]
+        if len(kept) == 1:
+            key = kept[0]
+            return key, self.artifacts_db[key], False
+        return None, None, False
+
     def cmd_keep(self, args):
         if not args:
             display.error("Keep which artifact?")
@@ -56,9 +84,11 @@ class ArtifactsMixin:
             display.error("You need to be back at the skerry to decide what to do with artifacts.")
             return
 
-        art_id, art = self._find_in_db(target, self.artifacts_db)
+        char = self.current_character()
+        art_id, art, ambiguous = self._choose_artifact(target, char)
+        if ambiguous:
+            return
         if art:
-            char = self.current_character()
             if self.state.get("artifacts_status", {}).get(art_id) == "kept":
                 display.info("You already chose to keep it.")
                 return
@@ -66,7 +96,9 @@ class ArtifactsMixin:
                 self.state.setdefault("artifacts_status", {})[art_id] = "kept"
                 self._on_artifact_resolved(art_id)
 
-                if art_id in ("wax_feather", "eliok_house"):
+                if art_id in ("wax_feather", "eliok_house") or art.get("keep_items") or art.get("daily_bonus"):
+                    for item in art.get("keep_items", []):
+                        self.rooms["skerry_landing"].add_item(item)
                     # These finds stay at home for both roles.
                     char.remove_from_inventory(art_id)
                     self._move_artifact(art_id, None, None)

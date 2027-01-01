@@ -58,6 +58,8 @@ def recruit_here(g):
 
 class GroupPlayBase(unittest.TestCase):
     def setUp(self):
+        from test_first_rooms import fixed_sky
+        fixed_sky(self)
         # Keep the global RNG from leaking between tests and other test files.
         self.addCleanup(random.setstate, random.getstate())
         tmp = tempfile.TemporaryDirectory()

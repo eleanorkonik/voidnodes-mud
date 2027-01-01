@@ -280,13 +280,23 @@ def _render_grid(grid, zone_name, zone_id, rooms, current_room_id):
     return lines
 
 
-def render_zone_map(zone_id, rooms, current_room_id):
+def zone_layouts(zones):
+    layouts = {**ZONE_LAYOUTS, **{key: z for key, z in zones.items() if z.get("grid")}}
+    for key, zone in zones.items():
+        if zone.get("eaten") and key in layouts:
+            layout = layouts[key]
+            grid = [cell for cell in layout["grid"] if cell[2] not in zone["eaten"]]
+            layouts[key] = dict(layout, grid=grid)
+    return layouts
+
+
+def render_zone_map(zone_id, rooms, current_room_id, zones=None):
     """Render a fog-of-war ASCII map for a single zone."""
     if zone_id == "skerry":
         grid = _build_skerry_grid(rooms)
         return _render_grid(grid, "The Skerry", "skerry", rooms, current_room_id)
 
-    layout = ZONE_LAYOUTS.get(zone_id)
+    layout = zone_layouts(zones or {}).get(zone_id)
     if not layout:
         return [f"  Unknown zone: {zone_id}"]
 
@@ -299,7 +309,7 @@ def render_all_zones_overview(zones_data, rooms, current_room_id):
     lines.append(f"  {display.BOLD}Zone Overview{display.RESET}")
     lines.append("")
 
-    current_zone = get_zone_for_room(current_room_id)
+    current_zone = rooms[current_room_id].zone if current_room_id in rooms else None
 
     # Skerry (dynamic)
     skerry_grid = _build_skerry_grid(rooms)
@@ -310,8 +320,8 @@ def render_all_zones_overview(zones_data, rooms, current_room_id):
     bar = "\u2588" * skerry_discovered + "\u2591" * (skerry_total - skerry_discovered)
     lines.append(f"  {display.GREEN}The Skerry{display.RESET} [{bar}] {skerry_discovered}/{skerry_total}{marker}")
 
-    # Other zones (hardcoded)
-    for zone_id, layout in ZONE_LAYOUTS.items():
+    hidden = 0
+    for zone_id, layout in zone_layouts(zones_data).items():
         grid = layout["grid"]
         total = len(grid)
         discovered = sum(1 for _, _, rid in grid
@@ -320,7 +330,7 @@ def render_all_zones_overview(zones_data, rooms, current_room_id):
         zone_marker = " *" if zone_id == current_zone else ""
 
         if discovered == 0:
-            lines.append(f"  {display.DIM}??? (undiscovered zone){display.RESET}")
+            hidden += 1
         else:
             if zone_id == current_zone:
                 color = display.BRIGHT_YELLOW
@@ -330,6 +340,8 @@ def render_all_zones_overview(zones_data, rooms, current_room_id):
             lines.append(f"  {color}{layout['name']}{display.RESET} [{bar}] {discovered}/{total}{zone_marker}")
 
     lines.append("")
+    if hidden:
+        lines.append(f"  {display.DIM}??? (undiscovered zone) × {hidden}{display.RESET}")
     lines.append(f"  Type {display.BOLD}MAP <zone>{display.RESET} for a detailed view.")
     lines.append(f"  Zones: skerry, debris, coral, wreck, verdant, steps")
 

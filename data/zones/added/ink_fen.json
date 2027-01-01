@@ -1,0 +1,129 @@
+{
+  "id": "ink_fen",
+  "name": "Ink Fen",
+  "biome": "wetland",
+  "graft": {"cost": 40, "habitat": "wetland"},
+  "aspect": {
+    "text": "Ink Fen",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "landing_clue": "A pen draws an ink fen. Reeds sprout from the wet lines.",
+  "difficulty": "easy",
+  "entry_room": "ink_fen_bank",
+  "scavenge_pool": [
+    "resin",
+    "wire",
+    "seeds"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "ink_fen_bank"
+    ],
+    [
+      2,
+      0,
+      "ink_fen_map"
+    ],
+    [
+      1,
+      1,
+      "ink_fen_well"
+    ],
+    [
+      1,
+      2,
+      "ink_fen_reed"
+    ],
+    [
+      0,
+      1,
+      "ink_fen_path"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "ink_fen_bank",
+      "name": "The Paper Bank",
+      "description": "A strip of bog curls up at the edge like a page. North, a well smells sweet. West, a map flaps on a post.",
+      "exits": {
+        "south": "skerry_landing",
+        "north": "ink_fen_well",
+        "west": "ink_fen_map"
+      },
+      "items": []
+    },
+    {
+      "id": "ink_fen_map",
+      "name": "The Map",
+      "description": "Three girls signed the map. One wrote, “I can draw more than water. I can draw a way out.” Her line runs east.",
+      "exits": {
+        "east": "ink_fen_bank"
+      },
+      "items": []
+    },
+    {
+      "id": "ink_fen_well",
+      "name": "The Sweet Well",
+      "description": "Thick syrup coats the stones. From below, a girl calls, “I drew a mouse, a moon and a map. What did you draw?” A blank page bars the north path.",
+      "exits": {
+        "south": "ink_fen_bank",
+        "east": "ink_fen_reed"
+      },
+      "items": [],
+      "locked_exits": {
+        "north": {
+          "target": "ink_fen_path",
+          "condition": "visited:ink_fen_map",
+          "locked_desc": "The girl asks, “Where does my line go?”",
+          "open_text": "You trace the line from the map. A path soaks through the page."
+        }
+      }
+    },
+    {
+      "id": "ink_fen_reed",
+      "name": "The Wrong End",
+      "description": "A reed pen grows point first. Its tip draws the roots that feed it. West lies the well.",
+      "exits": {
+        "west": "ink_fen_well"
+      },
+      "items": [
+        "seeds"
+      ]
+    },
+    {
+      "id": "ink_fen_path",
+      "name": "The Margin",
+      "description": "The path is one pen stroke wide. Three sets of bare feet leave sticky marks. They go right off the page. The well lies south.",
+      "exits": {
+        "south": "ink_fen_well"
+      },
+      "items": []
+    }
+  ],
+  "artifact": {
+    "id": "ink_fen_nib",
+    "name": "Marsh Nib",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "ink_fen_path"
+    },
+    "notice_dc": -10,
+    "description": "The tip drips sweet black ink. Keep it for seeds and moss. Or feed it for 17 motes.",
+    "discovery_text": "You spot the marsh nib. The tip drips sweet black ink.",
+    "hint_sensory": "marsh nib",
+    "mote_value": 17,
+    "feed_effect": "Three small sets of footprints cross a new leaf. +17 motes.",
+    "keep_effect": "You draw a bed on the pad. Two packs of seeds and a tuft of moss spring up.",
+    "keep_items": [
+      "seeds",
+      "seeds",
+      "luminous_moss"
+    ]
+  }
+}

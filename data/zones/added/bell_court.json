@@ -1,0 +1,193 @@
+{
+  "id": "bell_court",
+  "name": "Bell Court",
+  "trail": "Lost tales",
+  "biome": "hill town",
+  "landing_clue": "A council bell hangs over a torn court.",
+  "aspect": {
+    "text": "Bell Court",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "bell_court_steps",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "metal_scraps",
+    "plant_fiber",
+    "wire"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "bell_court_steps"
+    ],
+    [
+      1,
+      1,
+      "bell_court_square"
+    ],
+    [
+      1,
+      0,
+      "bell_court_forge"
+    ],
+    [
+      1,
+      2,
+      "bell_court_homes"
+    ],
+    [
+      0,
+      1,
+      "bell_court_hall"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "bell_court_steps",
+      "name": "The Cut Steps",
+      "description": "Half a town hangs in the dark. A stone stair ends in the void. A bell rings up north.",
+      "exits": {
+        "south": "skerry_landing",
+        "north": "bell_court_square"
+      }
+    },
+    {
+      "id": "bell_court_square",
+      "name": "The Bell Court",
+      "description": "Three folk stand by a dry well. A lord in red sits high. A clerk holds a slate. A forge lies west. Three homes stand east.",
+      "exits": {
+        "south": "bell_court_steps",
+        "west": "bell_court_forge",
+        "east": "bell_court_homes"
+      },
+      "locked_exits": {
+        "north": {
+          "target": "bell_court_hall",
+          "condition": "solved:bell_court",
+          "locked_desc": "The clerk bars the hall. The count is in doubt."
+        }
+      }
+    },
+    {
+      "id": "bell_court_forge",
+      "name": "The Cold Forge",
+      "description": "A thin brass pipe runs from the bell to a box. One blow in the pipe makes three notes. The court lies east.",
+      "exits": {
+        "east": "bell_court_square"
+      },
+      "items": [
+        "metal_scraps"
+      ]
+    },
+    {
+      "id": "bell_court_homes",
+      "name": "The Three Doors",
+      "description": "A cup hangs on each of three doors. Each cup holds one white stone. The court lies west.",
+      "exits": {
+        "west": "bell_court_square"
+      },
+      "items": [
+        "plant_fiber"
+      ]
+    },
+    {
+      "id": "bell_court_hall",
+      "name": "The Open Hall",
+      "description": "A low table takes the place of the high seat. Each home sends one voice. Sun falls on an old scale. The court lies south.",
+      "exits": {
+        "south": "bell_court_square"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "One Voice Each",
+    "steps": [
+      {
+        "room": "bell_court_square",
+        "question": "Why does one blow make three sounds?",
+        "prompt": "The lord strikes the bell once. Three rings fill the court. 'Three votes!' he says. The clerk frowns. What made the extra sound?",
+        "details": {
+          "bell": "One hammer mark shines on the bell.",
+          "pipe": "A thin brass pipe runs to the forge.",
+          "slate": "The clerk marked three rings, but saw one blow."
+        },
+        "answers": [
+          "pipe",
+          "brass pipe",
+          "point pipe",
+          "point at pipe",
+          "show pipe"
+        ],
+        "misses": [
+          "bell",
+          "hammer",
+          "lord",
+          "magic",
+          "three votes"
+        ],
+        "miss_text": "The clerk taps the bell once. One mark. Three rings. 'There is more to this.'",
+        "hint": "Look in the forge. Where do the three notes come from?",
+        "success": "The clerk pulls the pipe free. One blow makes one note. The folk cheer."
+      },
+      {
+        "room": "bell_court_square",
+        "question": "How should the clerk count the votes?",
+        "prompt": "The clerk lays a bowl on the table. The lord tips six stones into it. The homes have one white stone each. The clerk asks how to make a fair count.",
+        "details": {
+          "bowl": "Six red stones came from one hand.",
+          "homes": "Three doors, three cups. One stone for each home.",
+          "stones": "The white stones match the cups at the doors."
+        },
+        "answers": [
+          "one stone per home",
+          "one per home",
+          "one vote per home",
+          "white stones",
+          "white stone",
+          "count white stones",
+          "one each",
+          "each home",
+          "one vote each",
+          "one stone for each home",
+          "one vote for each home",
+          "count one per home"
+        ],
+        "misses": [
+          "six",
+          "red stones",
+          "lord",
+          "count red stones",
+          "six votes"
+        ],
+        "miss_text": "The lord smiles. The other homes have not had a turn. The clerk stops the count.",
+        "hint": "Give each home one voice, no matter how rich it is.",
+        "success": "The clerk gives the lord one stone, too. Each home puts in its own stone. The hall doors swing wide."
+      }
+    ],
+    "after": "Each home can speak and check the count. The clerk leaves the hall open."
+  },
+  "artifact": {
+    "id": "bell_court_fair_weight",
+    "name": "Fair Weight",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "bell_court_hall"
+    },
+    "description": "This weight pulls true. Keep it for +1 on your first upgrade roll at home each day. Or feed it for 18 motes.",
+    "hint_sensory": "A small brass weight sits on the scale",
+    "notice_dc": -10,
+    "discovery_text": "A small brass weight sits on the scale.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The fair weight holds the beam level."
+    },
+    "keep_effect": "The weight rests by the pad. It helps the first upgrade roll at home each day.",
+    "mote_value": 18,
+    "feed_effect": "Roots wrap the weight. A ring of equal stones shines. +18 motes."
+  }
+}

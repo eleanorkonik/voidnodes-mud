@@ -1,0 +1,36 @@
+{
+  "id": "apple_slope",
+  "name": "Apple Slope",
+  "trail": "Wild paths",
+  "biome": "montane fruit forest",
+  "graft": {"cost": 40, "habitat": "montane fruit forest"},
+  "landing_clue": "A whole apple slope hangs by one root.",
+  "aspect": {"text": "Apple Slope", "affinity": ["Notice"]},
+  "entry_room": "apple_ledge",
+  "difficulty": "easy",
+  "scavenge_pool": ["seeds", "plant_fiber", "resin"],
+  "grid": [[2,1,"apple_ledge"],[1,1,"apple_fork"],[1,0,"apple_spring"],[1,2,"apple_rock"],[0,1,"apple_nest"]],
+  "rooms": [
+    {"id":"apple_ledge","name":"The Cut Slope","description":"A hill hangs by one root. Snow melts at the top. At the torn edge, a pear tree still bears fruit. A path winds north.","exits":{"south":"skerry_landing","north":"apple_fork"}},
+    {"id":"apple_fork","name":"The Split Trunk","description":"A nest as big as a house rests in the fork. A wing blots out the sun. A spring runs west. A rock face rises east. The path south leads home.","exits":{"south":"apple_ledge","west":"apple_spring","east":"apple_rock"},
+      "locked_exits":{"north":{"target":"apple_nest","condition":"solved:apple_slope","locked_desc":"A great beak snaps. The bird guards her young."}}},
+    {"id":"apple_spring","name":"The Cold Spring","description":"A bear has split a red apple. Its flesh is white and sweet. A long track ends at the water. Two round ears poke up past the reeds. The fork lies east.","items":["seeds"],"exits":{"east":"apple_fork"}},
+    {"id":"apple_rock","name":"The Warm Wall","description":"A tiny gold apple falls. Its skin splits. Red juice stings a cut on your thumb. A long strip of shed skin leads to a crack. The fork lies west.","items":["resin"],"exits":{"west":"apple_fork"}},
+    {"id":"apple_nest","name":"The Nest","description":"You ride a broad wing up. Each chick sits on a heap of fruit pits. Down in the dark, three new hills start to sprout. A branch slopes south.","exits":{"south":"apple_fork"}}
+  ],
+  "mystery": {
+    "title":"The Red Trail",
+    "steps":[
+      {"room":"apple_fork","question":"Where did the red trail start?","prompt":"Red drops stain a white shell. No chick has a cut. The bird holds out two apples, one red and one gold. She waits for you to point.","details":{"shell":"The drops smell sharp. A bit of skin sticks to one.","apples":"The red fruit is big. The gold one fits in a spoon."},"answers":["gold","gold apple","golden apple","point gold","point at gold","point at gold apple","point to gold apple","yellow apple"],"misses":["red","red apple","point red","point at red","point at red apple","point to red apple"],"miss_text":"The bird splits the red apple. The juice runs clear. She waits.","hint":"Look past the peel. Which fruit stains your hand?","success":"The bird cracks the gold fruit. Red drops fall in the same tracks. A hiss comes from below."},
+      {"room":"apple_fork","question":"Which trail does the nest thief use?","prompt":"The bird spreads her wings. One points to the spring. One points to the crack in the rock. Where should she watch?","details":{"tracks":"The tracks run up the trunk in wide S shapes.","crack":"A sliver of dry skin flaps in the wind."},"answers":["rock","rocks","crack","wall","warm wall","point at rock","point at crack","watch rock","watch crack","rock face","east side","watch east"],"misses":["spring","water","bear","watch spring","point at spring"],"miss_text":"The bear lifts both paws. The hiss goes on behind you.","hint":"What can slip out of its skin?","success":"A long jaw slides out of the crack. The bird stamps. The jaw snaps shut on a gold apple. The chicks peep. A wing dips to the north."}
+    ],
+    "after":"Three chicks peer down. Their mother holds a wing low for you."
+  },
+  "artifact":{
+    "id":"apple_pip","name":"Hill Pip","type":"artifact","size":"small","location":{"type":"room","id":"apple_nest"},
+    "description":"A hill sleeps in this seed. Keep it for seeds and resin. Or feed it for 19 motes.",
+    "hint_sensory":"a pip with a snowy tip","notice_dc":-10,"discovery_text":"A chick rolls a hill pip to your feet. A fleck of snow melts on its tip.",
+    "keep_items":["seeds","seeds","resin"],"keep_effect":"The pip splits on the pad. Two packs of seeds spill out. Resin sticks to the husk.",
+    "mote_value":19,"feed_effect":"The roots climb an unseen slope. One branch bears sweet fruit. The next makes your lips pucker. +19 motes."
+  }
+}

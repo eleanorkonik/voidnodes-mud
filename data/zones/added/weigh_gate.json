@@ -1,0 +1,187 @@
+{
+  "id": "weigh_gate",
+  "name": "Weigh Gate",
+  "trail": "Lost tales",
+  "biome": "stone park",
+  "landing_clue": "A garden gate weighs even a fallen leaf.",
+  "aspect": {
+    "text": "Weigh Gate",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "weigh_gate_path",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "metal_scraps",
+    "torn_fabric",
+    "wire"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "weigh_gate_path"
+    ],
+    [
+      1,
+      1,
+      "weigh_gate_scale"
+    ],
+    [
+      1,
+      0,
+      "weigh_gate_shed"
+    ],
+    [
+      1,
+      2,
+      "weigh_gate_seat"
+    ],
+    [
+      0,
+      1,
+      "weigh_gate_garden"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "weigh_gate_path",
+      "name": "The Cut Park",
+      "description": "A fine path leads north. Beyond the rail, the whole hill has been cut away. A sign says, 'Take what you brought. Leave the rest.'",
+      "exits": {
+        "south": "skerry_landing",
+        "north": "weigh_gate_scale"
+      }
+    },
+    {
+      "id": "weigh_gate_scale",
+      "name": "The Weigh Gate",
+      "description": "A clerk sits by a scale. A guest stands in a blue coat. The gate will not let her leave. A shed lies west. A seat lies east.",
+      "exits": {
+        "south": "weigh_gate_path",
+        "west": "weigh_gate_shed",
+        "east": "weigh_gate_seat"
+      },
+      "locked_exits": {
+        "north": {
+          "target": "weigh_gate_garden",
+          "condition": "solved:weigh_gate",
+          "locked_desc": "The gate reads the wrong weight. The clerk shakes his head."
+        }
+      }
+    },
+    {
+      "id": "weigh_gate_shed",
+      "name": "The Scale Shed",
+      "description": "A small iron bar leans on the scale arm. A tag says 'Two.' A set of weights hangs on the wall. The gate lies east.",
+      "exits": {
+        "east": "weigh_gate_scale"
+      },
+      "items": [
+        "metal_scraps"
+      ]
+    },
+    {
+      "id": "weigh_gate_seat",
+      "name": "The Rest Seat",
+      "description": "A small bag hangs from a hook. The guest's old ticket shows a blue bag with a red tear. It says 'Three at the door.' The gate lies west.",
+      "exits": {
+        "west": "weigh_gate_scale"
+      },
+      "items": [
+        "torn_fabric"
+      ]
+    },
+    {
+      "id": "weigh_gate_garden",
+      "name": "The Quiet Park",
+      "description": "The gate stands open. A sign reads, 'Check the scale before you count.' A small set of bright weights rests on a bench. Go south.",
+      "exits": {
+        "south": "weigh_gate_scale"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "A Weight Too Much",
+    "steps": [
+      {
+        "room": "weigh_gate_scale",
+        "question": "Why does the empty scale read two?",
+        "prompt": "The clerk reads 'Two' on an empty pan. He says the air must be heavy. A bar sticks out of the shed. What should he check?",
+        "details": {
+          "scale": "No one is on the pan. It still reads two.",
+          "pan": "The pan is clear of leaves.",
+          "bar": "A bar rests against the arm behind the wall."
+        },
+        "answers": [
+          "bar",
+          "iron bar",
+          "move bar",
+          "lift bar"
+        ],
+        "misses": [
+          "air",
+          "leaves",
+          "guest",
+          "pan",
+          "wind"
+        ],
+        "miss_text": "The clerk fans the air. The scale stays at two.",
+        "hint": "Go west. What rests on the moving arm?",
+        "success": "The clerk lifts the bar. The empty pan reads zero."
+      },
+      {
+        "room": "weigh_gate_scale",
+        "question": "How can the guest show the bag is hers?",
+        "prompt": "The guest has a blue bag with a red tear. It weighs three. The clerk says she took it from the park. What can prove she brought it in?",
+        "details": {
+          "bag": "The blue bag has a red tear at the side.",
+          "sign": "Goods brought in at the gate are listed on a ticket.",
+          "clerk": "He has no record of this bag on his desk."
+        },
+        "answers": [
+          "ticket",
+          "old ticket",
+          "entry ticket",
+          "receipt",
+          "show ticket",
+          "show receipt",
+          "bag ticket",
+          "red tear"
+        ],
+        "misses": [
+          "pay",
+          "leave bag",
+          "three",
+          "coat"
+        ],
+        "miss_text": "The guest hugs her own bag. The clerk asks for proof.",
+        "hint": "Look by the rest seat east. What did the guest leave there?",
+        "success": "The clerk reads the old ticket. The tear and weight match. He stamps it and opens the gate."
+      }
+    ],
+    "after": "The guest leaves with her bag and a fair count. The park keeps its stones."
+  },
+  "artifact": {
+    "id": "weigh_gate_even_scale",
+    "name": "Even Scale",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "weigh_gate_garden"
+    },
+    "description": "A scale that reads zero when empty. Keep it for +1 on your first craft roll at home each day. Or feed it for 17 motes.",
+    "hint_sensory": "A set of bright weights rests on a bench",
+    "notice_dc": -10,
+    "discovery_text": "A set of bright weights rests on a bench.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "The even scale weighs the mix just right."
+    },
+    "keep_effect": "The scale sits by the pad. It helps the first craft roll at home each day.",
+    "mote_value": 17,
+    "feed_effect": "The seed takes the scale. For a blink, two leaves balance. +17 motes."
+  }
+}

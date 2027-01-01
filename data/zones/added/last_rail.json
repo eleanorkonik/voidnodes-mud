@@ -1,0 +1,193 @@
+{
+  "id": "last_rail",
+  "name": "Last Rail",
+  "trail": "Lost tales",
+  "biome": "dry rail town",
+  "landing_clue": "The last rail ends at the edge of a red hill.",
+  "aspect": {
+    "text": "Last Rail",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "last_rail_platform",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "metal_scraps",
+    "torn_fabric",
+    "wire"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "last_rail_platform"
+    ],
+    [
+      1,
+      1,
+      "last_rail_freight"
+    ],
+    [
+      1,
+      0,
+      "last_rail_bags"
+    ],
+    [
+      1,
+      2,
+      "last_rail_passengers"
+    ],
+    [
+      0,
+      1,
+      "last_rail_clinic"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "last_rail_platform",
+      "name": "The Cut Platform",
+      "description": "A steel rail ends in the dark. A long train sits still on a red hill. Warm dust blows past the wheels. A car door stands north.",
+      "exits": {
+        "south": "skerry_landing",
+        "north": "last_rail_freight"
+      }
+    },
+    {
+      "id": "last_rail_freight",
+      "name": "The Freight Car",
+      "description": "A clerk holds a lamp by two big crates. A red square marks one. A blue ring marks the other. A bag room lies west. A seat car lies east.",
+      "exits": {
+        "south": "last_rail_platform",
+        "west": "last_rail_bags",
+        "east": "last_rail_passengers"
+      },
+      "locked_exits": {
+        "north": {
+          "target": "last_rail_clinic",
+          "condition": "solved:last_rail",
+          "locked_desc": "The clinic door is shut. The clerk has not found its box."
+        }
+      }
+    },
+    {
+      "id": "last_rail_bags",
+      "name": "The Bag Room",
+      "description": "Old sacks hang by a list. The last line says 'Red square: clinic.' A blue ring marks a list of spare gear. The freight car lies east.",
+      "exits": {
+        "east": "last_rail_freight"
+      },
+      "items": [
+        "torn_fabric"
+      ]
+    },
+    {
+      "id": "last_rail_passengers",
+      "name": "The Seat Car",
+      "description": "Two tired folk lie on long seats. A nurse sits by each. A red square marks a small card on the wall. The freight car lies west.",
+      "exits": {
+        "west": "last_rail_freight"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "last_rail_clinic",
+      "name": "The Little Clinic",
+      "description": "The nurse sets two boxes by the beds. The folk rest at last. A spare medicine box sits on a shelf. The nurse nods at you. Go south.",
+      "exits": {
+        "south": "last_rail_freight"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "For the Sick",
+    "steps": [
+      {
+        "room": "last_rail_freight",
+        "question": "Which crate goes to the clinic?",
+        "prompt": "The clerk says, 'No town is left at the end of this track. But folk here need help.' He has lost the list for the crates. Which one holds the clinic's goods?",
+        "details": {
+          "crates": "One bears a red square. One bears a blue ring.",
+          "red": "A red square is stamped on the lid.",
+          "blue": "A blue ring is stamped on the lid."
+        },
+        "answers": [
+          "red",
+          "red square",
+          "red crate",
+          "red box",
+          "point red",
+          "point at red crate",
+          "point at red square",
+          "show red square"
+        ],
+        "misses": [
+          "blue",
+          "blue ring",
+          "blue crate",
+          "point at blue crate"
+        ],
+        "miss_text": "The clerk cracks the blue lid. Spare gear sits inside. He shuts it again.",
+        "hint": "Look at the list in the bag room west and the card on the east wall.",
+        "success": "The clerk lifts the red lid. Three small medicine boxes are packed in straw. A nurse comes to the door."
+      },
+      {
+        "room": "last_rail_freight",
+        "question": "How many boxes should stay with the sick?",
+        "prompt": "The nurse says, 'Each sick guest needs a box. The rest is free to share.' Three boxes lie in the crate. How many should stay here?",
+        "details": {
+          "boxes": "Three small boxes sit in the straw.",
+          "guests": "Two folk lie on the seats in the next car.",
+          "nurse": "She has two care cards, one for each sick guest."
+        },
+        "answers": [
+          "two",
+          "2",
+          "two boxes",
+          "two for sick",
+          "two for guests",
+          "leave two",
+          "two stay",
+          "two for clinic"
+        ],
+        "misses": [
+          "one",
+          "1",
+          "three",
+          "3",
+          "none",
+          "one box",
+          "leave one"
+        ],
+        "miss_text": "The nurse shows you the two cards. Both folk need their own box. She waits.",
+        "hint": "Count the folk in the seat car. Do not take a box they need.",
+        "success": "The nurse sets two boxes on a tray. 'That is what we need. The spare is yours.' She opens the clinic."
+      }
+    ],
+    "after": "The nurse has what she needs. The spare box can come home."
+  },
+  "artifact": {
+    "id": "last_rail_medicine_box",
+    "name": "Medicine Box",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "last_rail_clinic"
+    },
+    "description": "This spare box stays clean and full of strange light. Keep it for +1 on your first healing roll at home each day. You still need a cure. Or feed it for 20 motes.",
+    "hint_sensory": "a spare medicine box on the shelf",
+    "notice_dc": -10,
+    "discovery_text": "The nurse holds out the spare medicine box.",
+    "daily_bonus": {
+      "action": "heal",
+      "text": "The medicine box lends a soft light."
+    },
+    "keep_effect": "The box sits by the pad. It helps the first healing roll at home each day.",
+    "mote_value": 20,
+    "feed_effect": "Roots wind round the box. A warm light fills the seed. +20 motes."
+  }
+}

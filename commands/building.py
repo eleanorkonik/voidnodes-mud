@@ -112,6 +112,8 @@ class BuildingMixin:
                         mat_parts.append(f"{display.BRIGHT_WHITE}{label}{display.RESET}")
                     else:
                         mat_parts.append(label)
+                if reqs.get("structure"):
+                    mat_parts.append(reqs["structure"].replace("_", " "))
                 mats = ", ".join(mat_parts)
                 can, _ = self.skerry.can_build(tmpl, inv_counts, npc_count, self.seed.growth_stage)
                 if can:
@@ -126,6 +128,18 @@ class BuildingMixin:
 
         if not has_output:
             print("  No structures available to build or upgrade right now.")
+
+    def _home_bonus(self, action):
+        """Use at most one kept find per roll, after supplies have been checked."""
+        room = self.current_room()
+        if not room or room.zone != "skerry":
+            return 0
+        from engine.zones import use_bonus
+        text = use_bonus(self.state, action)
+        if not text:
+            return 0
+        display.success(text + " +1 to your roll.")
+        return 1
 
     def _craft_supplies(self, recipe):
         """Use the same sources for the recipe list and the actual roll."""
@@ -188,12 +202,7 @@ class BuildingMixin:
         dc = recipe["difficulty"]
         invoke_bonus = self._consume_invoke_bonus(skill=skill_name)
         skill_val = char.get_skill(skill_name) + invoke_bonus + self._cake_bonus(skill_name)
-        if (room and room.zone == "skerry"
-                and self.state["artifacts_status"].get("wax_feather") == "kept"
-                and self.state.get("feather_used_day") != self.state["day"]):
-            self.state["feather_used_day"] = self.state["day"]
-            skill_val += 1
-            display.success("A drop of wax falls. The heat is just right! +1 to your roll.")
+        skill_val += self._home_bonus("craft")
         # Workshop bonus when crafting in the workshop
         workshop_bonus = 0
         craft_room = self.current_room()
@@ -845,6 +854,7 @@ class BuildingMixin:
         dc = tier["dc"]
         invoke_bonus = self._consume_invoke_bonus(skill=skill_name)
         skill_val = char.get_skill(skill_name) + invoke_bonus + self._cake_bonus(skill_name)
+        skill_val += self._home_bonus("upgrade")
         label = f"{skill_name}+{invoke_bonus}" if invoke_bonus else skill_name
         total, shifts, dice_result = dice.skill_check(skill_val, dc)
         print(f"  {label}: {dice.roll_description(dice_result, skill_val, label)}")
@@ -1000,6 +1010,7 @@ class BuildingMixin:
         dc = tier["dc"]
         invoke_bonus = self._consume_invoke_bonus(skill=skill_name)
         skill_val = char.get_skill(skill_name) + invoke_bonus + self._cake_bonus(skill_name)
+        skill_val += self._home_bonus("upgrade")
         label = f"{skill_name}+{invoke_bonus}" if invoke_bonus else skill_name
         total, shifts, dice_result = dice.skill_check(skill_val, dc)
         print(f"  {label}: {dice.roll_description(dice_result, skill_val, label)}")

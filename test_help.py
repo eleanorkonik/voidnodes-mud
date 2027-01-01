@@ -106,6 +106,14 @@ class HelpTests(unittest.TestCase):
                 self.assertIn(verb.lower(), parser.COMMANDS,
                               f"HELP advertises {verb} but the parser does not know it")
 
+    def test_commands_is_a_short_index_for_both_roles(self):
+        for role in (self.as_explorer, self.as_steward):
+            role()
+            text = self.play("commands")
+            for phrase in ("DESCRIBE SELF", "STEWARD", "EXPLORER", "SEEK", "BUILD", "HINT"):
+                self.assertIn(phrase, text)
+            self.assertLess(len(text.splitlines()), 21)
+
     def test_typo_points_back_to_help(self):
         self.as_explorer()
         out = self.play("frobnicate")

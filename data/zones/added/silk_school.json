@@ -1,0 +1,876 @@
+{
+  "id": "silk_school",
+  "name": "Silk School",
+  "trail": "Small lives",
+  "biome": "mulberry town",
+  "landing_clue": "Twelve old men at Silk School are trying to laugh with their mouths shut.",
+  "aspect": {"text": "Silk School", "affinity": ["Notice"]},
+  "entry_room": "silk_school_hem",
+  "difficulty": "medium",
+  "scavenge_pool": ["torn_fabric", "bone_needles", "plant_fiber"],
+  "grid": [
+    [3, 0, "silk_school_hem"],
+    [3, 1, "silk_school_class"],
+    [4, 1, "silk_school_bell"],
+    [2, 1, "silk_school_sink"],
+    [2, 2, "silk_school_kitchen"],
+    [1, 2, "silk_school_sill"],
+    [1, 3, "silk_school_mirror"],
+    [0, 2, "silk_school_market"]
+  ],
+  "rooms": [
+    {
+      "id": "silk_school_hem",
+      "name": "The Hem of Town",
+      "description": "The cut took the whole mulberry grove. A drop of white milk swells on a cut root. In it the whole school hangs upside down. There's nothing under it for miles. East, over a low door, a sign says SCHOOL FOR BAD SONS. The landing is south.",
+      "exits": {"south": "skerry_landing", "east": "silk_school_class"},
+      "features": [
+        {
+          "id": "silk_school_hem_cut_root",
+          "name": "Cut Root",
+          "keywords": ["root", "roots", "cut roots", "mulberry root", "mulberry roots"],
+          "description": "The wet wood is white as a peeled pear. One fine root hair still has a whole brown hill of dirt on its toe."
+        },
+        {
+          "id": "silk_school_hem_drop_of_milk",
+          "name": "Drop of Milk",
+          "keywords": [
+            "drop", "milk", "white milk", "in drop", "in the drop", "in milk", "in the milk",
+            "school", "sap", "white drop", "drop of white milk", "drop of sap", "white milk drop",
+            "drop on root", "milky drop", "upside down school", "in white milk",
+            "in the white milk", "in drop of milk", "in the drop of milk", "in school",
+            "in the school", "in white drop", "in the white drop", "through drop",
+            "through the drop", "upside down door", "eye", "big eye", "my eye"
+          ],
+          "description": "There's the little upside down door. Bend to put your eye to it and a great big eye comes up the road."
+        },
+        {
+          "id": "silk_school_hem_school_sign",
+          "name": "School Sign",
+          "keywords": [
+            "sign", "door", "low door", "over door", "over the door", "under sign",
+            "under the sign", "bad sons", "school for bad sons", "writing", "on sign",
+            "on the sign", "above door", "above the door", "under writing", "under the writing"
+          ],
+          "description": "A little girl has written CAN I COME TOO under the sign. In twelve different hands it says YES."
+        },
+        {
+          "id": "silk_school_hem_chalk_tail",
+          "name": "Chalk Tail",
+          "keywords": [
+            "slate", "on slate", "on the slate", "mark", "marks", "stroke", "strokes", "chalk",
+            "writing on slate", "his slate", "my mark", "in slate", "in the slate", "sleeve",
+            "his sleeve", "roll", "roll call", "name", "my name", "pink mark", "long stroke",
+            "tail"
+          ],
+          "description": "You bend to see where the pink line ends. He tips the slate away. You lean left. He leans right. This could go on for hours."
+        }
+      ]
+    },
+    {
+      "id": "silk_school_class",
+      "name": "The School for Bad Sons",
+      "description": "Twelve little desks. One sum left on the board. Twelve pale circles on the wall where straw hats hang. One has two little ears of its own. A gutter runs north to the sink. The bell porch is south. Wet pink dots lead west to the cut root. That's where the little man takes the roll.",
+      "exits": {
+        "west": "silk_school_hem",
+        "south": "silk_school_bell",
+        "north": "silk_school_sink"
+      },
+      "features": [
+        {
+          "id": "silk_school_class_seat_chart",
+          "name": "Seat Chart",
+          "keywords": [
+            "chart", "seats", "desks", "desk", "numbers", "seventh desk", "last desk",
+            "seating chart", "on wall", "on the wall", "twelve desks", "desk seven",
+            "desk twelve", "words"
+          ],
+          "description": "Twelve desks in a row, one word to a desk. A little bridge in pink chalk joins seven to twelve."
+        },
+        {
+          "id": "silk_school_class_chalk_bridge",
+          "name": "Chalk Bridge",
+          "keywords": [
+            "bridge", "pink bridge", "seven", "twelve", "seven and twelve", "under bridge",
+            "under the bridge", "pink chalk bridge", "little bridge", "bridge in pink chalk",
+            "two men", "men", "men on bridge", "all"
+          ],
+          "description": "Two little men meet in the middle to trade hats. Both hats say ALL."
+        },
+        {
+          "id": "silk_school_class_two_hooks",
+          "name": "Two Hooks",
+          "keywords": [
+            "hat", "ear", "ears", "hats", "straw hat", "hooks", "hooks in wall", "straw hats",
+            "little ears", "circles", "circle", "two ears", "pale circles", "blue thread",
+            "right ear", "left ear", "peg", "on peg", "on the peg", "pegs", "two pegs",
+            "two brass hooks", "hat with ears", "hat with two ears", "hat with little ears",
+            "hooks with ears", "brass ears", "brass hooks", "hook", "peg with two ears",
+            "hat peg", "on hook", "on the hook", "on hooks", "on the hooks", "roll", "names",
+            "roll call", "names on roll", "pink dots", "wet pink dots", "dots", "dots on floor",
+            "thread", "loop", "thread behind ear", "loop of thread", "blue loop",
+            "loop of blue thread"
+          ],
+          "description": "Two little brass hooks in the shape of ears. A stitch of blue thread holds one on. Both turn west to catch the names the man in the tall hat calls."
+        },
+        {
+          "id": "silk_school_class_folded_note",
+          "name": "Folded Note",
+          "keywords": [
+            "note", "dad", "his note", "under desk", "under the desk", "fold", "pink chalk",
+            "pink", "chalk dust", "father", "his cuff", "cuff", "in cuff", "in the cuff",
+            "letter", "dad's note", "fathers note", "his letter", "all again", "little note",
+            "crumb", "chalk crumb", "under smallest desk", "under the smallest desk", "sums",
+            "under desks", "under the desks", "folded paper", "chalk under desk", "smallest desk",
+            "little desk", "under little desk", "under the little desk", "pink sums"
+          ],
+          "description": "In a small square hand, 'Dad, if you get ALL again, I'll swap.' Two small marks of pink on the back. A 7 and a 12."
+        },
+        {
+          "id": "silk_school_class_chalk_sum",
+          "name": "Chalk Sum",
+          "keywords": [
+            "sum", "board", "blackboard", "chalkboard", "on board", "on the board",
+            "on blackboard", "on the blackboard", "sum on board", "on chalkboard",
+            "on the chalkboard", "sum in chalk", "last sum", "one sum", "problem", "first sum",
+            "age", "written sum", "in chalk", "in the chalk", "note on board", "teacher",
+            "teacher's desk", "math", "black board", "board at front", "writing on board"
+          ],
+          "description": "How old were you when your father was twice your age? Underneath, in pink chalk, somebody has written 19."
+        },
+        {
+          "id": "silk_school_class_chalk_shelf",
+          "name": "Chalk Shelf",
+          "keywords": [
+            "under board", "under the board", "under blackboard", "under the blackboard",
+            "under chalkboard", "under the chalkboard", "shelf", "under sum", "under the sum",
+            "shelf under board", "chalk under board", "nineteen", "19", "below board",
+            "below the board", "underneath board", "behind board", "behind the board",
+            "bottom of board", "answer", "double", "38", "76", "dust", "in dust", "in the dust",
+            "under 19", "under the 19", "small shelf", "little shelf", "underneath",
+            "sums in dust"
+          ],
+          "description": "On the little shelf where the chalk goes, two sums worked out in the dust. 19 + 19 = 38. 38 + 38 = 76. Beside the second one, in a very shaky hand, Try again, Dad."
+        }
+      ]
+    },
+    {
+      "id": "silk_school_bell",
+      "name": "The Bell Porch",
+      "description": "A brass bell big enough to bathe a boy in. Inside, in a child's hand, it says AT THE BELL WE ALL SPEAK AT ONCE. A goose feather hangs here for boys too shy to laugh on their own. Class is north.",
+      "items": ["rope"],
+      "exits": {"north": "silk_school_class"},
+      "features": [
+        {
+          "id": "silk_school_bell_bell",
+          "name": "Bell",
+          "keywords": [
+            "brass bell", "under bell", "under the bell", "writing", "under rule",
+            "under the rule", "rule", "big rule", "question", "small question", "below rule",
+            "below the rule", "words", "on bell", "on the bell", "under writing",
+            "under the writing", "boy", "son", "how old", "brass", "bells"
+          ],
+          "description": "Below the big rule a boy has scratched a small question. How old do you have to be to stop being a son?"
+        },
+        {
+          "id": "silk_school_bell_inside_the_bell",
+          "name": "Inside the Bell",
+          "keywords": [
+            "in bell", "in the bell", "inside bell", "inside brass bell", "inside the brass bell",
+            "in brass bell", "in the brass bell", "mouth", "mouth of bell", "inside", "in mouth",
+            "in the mouth", "in mouth of bell", "in the mouth of bell", "up bell", "up the bell",
+            "inside of bell", "inside the of bell", "sound", "voices", "in it", "under lip",
+            "under the lip", "echo", "inside brass", "inside the brass", "in bowl", "in the bowl",
+            "words in bell"
+          ],
+          "description": "You stand up a little too soon. BONG. Out of the brass come twelve old voices saying twelve words at once. Long after the rest die away you can hear two boys trying to see who can hold ALL the longest."
+        },
+        {
+          "id": "silk_school_bell_tongue_of_iron",
+          "name": "Tongue of Iron",
+          "keywords": [
+            "tongue", "clapper", "iron", "bald spot", "all", "boys", "two boys", "last word",
+            "word all", "bell clapper", "tongue of bell", "bell cord", "head", "bald head",
+            "inside of brass bell", "inside the of brass bell", "lip of bell"
+          ],
+          "description": "A bald spot on the iron, just the size of the bald spot on the head of the man who takes the roll."
+        }
+      ]
+    },
+    {
+      "id": "silk_school_sink",
+      "name": "The Long Sink",
+      "description": "Twelve white bowls in a row on a slight slant. Water runs from the first mouth to the last. Class is south. A warm smell of burnt sugar comes from the kitchen east.",
+      "exits": {"south": "silk_school_class", "east": "silk_school_kitchen"},
+      "features": [
+        {
+          "id": "silk_school_sink_last_bowl",
+          "name": "Last Bowl",
+          "keywords": [
+            "twelfth bowl", "bowl twelve", "in last bowl", "in the last bowl", "under last bowl",
+            "under the last bowl", "last mouth"
+          ],
+          "description": "A little china nose sticks out over the lip. The water comes out of both holes."
+        },
+        {
+          "id": "silk_school_sink_twelve_bowls",
+          "name": "Twelve Bowls",
+          "keywords": [
+            "bowls", "white bowls", "row", "row of bowls", "twelve white bowls", "names",
+            "pink names", "in bowls", "in the bowls", "in white bowls", "in the white bowls",
+            "inside bowls", "inside the bowls", "under bowls", "under the bowls", "third bowl",
+            "fourth bowl", "first bowl", "two bowls", "mouths", "water", "slant", "sink",
+            "long sink", "gutter"
+          ],
+          "description": "A name in pink on each rim. A little hand on the high one points south to class."
+        }
+      ]
+    },
+    {
+      "id": "silk_school_kitchen",
+      "name": "The Word Kitchen",
+      "description": "Here boys learn a hard word by sucking a sweet with the word pressed into it. Two old molds lie open. STILL gets a pinch of salt to stop the pot boiling over. WANT gets burnt sugar. It makes you want another. The sink is west. A sunny sill lies north.",
+      "items": ["griddle_cakes_meal"],
+      "exits": {"west": "silk_school_sink", "north": "silk_school_sill"},
+      "features": [
+        {
+          "id": "silk_school_kitchen_sweet_mold",
+          "name": "Sweet Mold",
+          "keywords": [
+            "mold", "molds", "sweet molds", "old molds", "in molds", "in the molds", "words",
+            "square", "square of tin", "tin", "iron", "in tin", "in the tin", "in iron",
+            "in the iron", "backwards words"
+          ],
+          "description": "The words go backward in the iron. A small square of tin is nailed to the wall just where the cook can read them."
+        },
+        {
+          "id": "silk_school_kitchen_sugar_pot",
+          "name": "Sugar Pot",
+          "keywords": [
+            "pot", "on pot", "on the pot", "boiling pot", "water", "burnt sugar", "sugar", "salt",
+            "bowl", "salt pot", "lid", "under lid", "under the lid", "cook", "boil", "sweets",
+            "pot lid", "bottom of pot", "bottom", "smell", "taste", "stove", "pinch of salt"
+          ],
+          "description": "The pot has two lids. One says STILL and fits. The one that says WANT lets out a thin brown curl of steam. You want to put your thumb in it."
+        },
+        {
+          "id": "silk_school_kitchen_curl_of_steam",
+          "name": "Curl of Steam",
+          "keywords": [
+            "steam", "in steam", "in the steam", "in pot", "in the pot", "in sugar pot",
+            "in the sugar pot", "inside pot", "inside the pot", "inside sugar pot",
+            "inside the sugar pot", "into pot", "into the pot", "into sugar pot",
+            "into the sugar pot", "in boiling pot", "in the boiling pot", "through steam",
+            "through the steam", "under lid of pot", "under the lid of pot", "in sugar",
+            "in the sugar", "under pot lid", "under the pot lid", "brown curl", "curl",
+            "brown curl of steam", "in curl", "in the curl", "thumb", "my thumb", "on my thumb",
+            "in pot of sugar", "in the pot of sugar", "under lids", "under the lids",
+            "inside lid", "inside the lid", "under both lids", "under the both lids"
+          ],
+          "description": "You put your thumb in the steam. When you lick it you can taste the birthday of a boy you don't know."
+        }
+      ]
+    },
+    {
+      "id": "silk_school_sill",
+      "name": "The Chalk Box",
+      "description": "A long chalk box on a low sill makes a fine bed for a silk worm. Above it a little round hole looks into the mirror shop east. The kitchen is south. A silk screen shuts off the smell of the fish market north. A boy sewn on the silk is late for school.",
+      "exits": {"south": "silk_school_kitchen", "east": "silk_school_mirror"},
+      "locked_exits": {
+        "north": {
+          "target": "silk_school_market",
+          "condition": "solved:silk_school",
+          "locked_desc": "The foot of the screen is sewn to the chalk box. A single live thread runs through all the stitches.",
+          "open_text": "One small tug and the whole seam comes out. A rush of cold salt air lifts the hair on your arms."
+        }
+      },
+      "features": [
+        {
+          "id": "silk_school_sill_finger_hole",
+          "name": "Finger Hole",
+          "keywords": [
+            "hole", "round hole", "round the hole", "through hole", "through the hole", "in hole",
+            "in the hole", "on sill", "on the sill", "sill", "shop", "mirror", "mirror shop",
+            "through round hole", "through the round hole"
+          ],
+          "description": "Two sets of finger marks on the rim. A pair of warm ones low down. And one cool thumb that comes all the way round from the far side."
+        },
+        {
+          "id": "silk_school_sill_green_ink",
+          "name": "Green Ink",
+          "keywords": [
+            "letter", "leaf", "word", "words", "in leaf", "in the leaf", "love letter",
+            "leaf rib", "rib", "bare leaf rib", "bare rib", "petal", "ink", "writing", "on leaf",
+            "on the leaf", "back of leaf", "under leaf", "under the leaf", "back of letter",
+            "worm", "silk worm", "in box", "in the box", "box", "chalk box", "in chalk box",
+            "in the chalk box", "all", "answer", "reply", "if", "stalk", "stem", "chewed leaf",
+            "eaten leaf", "worm tracks", "his tracks", "under box", "under the box"
+          ],
+          "description": "A line of green dots runs down the back of the leaf rib. The last two are close together. The worm has signed for it."
+        },
+        {
+          "id": "silk_school_sill_late_boy",
+          "name": "Late Boy",
+          "keywords": [
+            "screen", "silk", "silk screen", "on screen", "on the screen", "on silk",
+            "on the silk", "on silk screen", "on the silk screen", "boy", "boy on screen",
+            "boy on silk", "late boy on screen", "little boy", "fold", "folds", "hem", "seam",
+            "needle", "stitches", "stitch", "thread", "gold thread", "under screen",
+            "under the screen", "foot of screen", "screen hem", "market", "north",
+            "boy on silk screen"
+          ],
+          "description": "In each fold of the screen he goes a bit farther. Past the sink. Past the desks. Back to the cut root. A man in a tall hat holds up a slate."
+        }
+      ]
+    },
+    {
+      "id": "silk_school_mirror",
+      "name": "The Mouth in the Wall",
+      "description": "A woman at a wheel puts the last shine on a tin mirror. Through a hole in the west wall she can see the chalk box. She wrote the leaf. For you she makes the first word again in the glass, slow and silent. At the end her top teeth catch her lower lip. Just behind her your own lips start to move. She lays a finger across them in the glass. 'He can hear you from the sill.' She points west.",
+      "items": ["metal_scraps"],
+      "exits": {"west": "silk_school_sill"},
+      "features": [
+        {
+          "id": "silk_school_mirror_tin_mirror",
+          "name": "Tin Mirror",
+          "keywords": [
+            "mirror", "glass", "in mirror", "in the mirror", "in glass", "in the glass",
+            "in tin mirror", "in the tin mirror", "reflection", "my reflection", "lips",
+            "my lips"
+          ],
+          "description": "There's a place near the rim where the tin dips in. You go to kiss the glass and kiss your own cheek."
+        },
+        {
+          "id": "silk_school_mirror_keyhole",
+          "name": "Keyhole",
+          "keywords": [
+            "hole", "in hole", "in the hole", "through hole", "through the hole", "through wall",
+            "through the wall", "west wall", "green door", "door", "through keyhole",
+            "through the keyhole", "little green door", "on wall", "on the wall", "hole in wall",
+            "in wall", "in the wall", "in keyhole", "in the keyhole", "through green door",
+            "through the green door", "through little green door",
+            "through the little green door", "in green door", "in the green door", "into keyhole",
+            "into the keyhole", "through little door", "through the little door", "behind door",
+            "behind the door", "behind green door", "behind the green door", "other side", "man",
+            "little man", "hat", "tall hat", "teacher", "slate", "mark", "chalk", "stroke",
+            "pink stroke", "sleeve"
+          ],
+          "description": "There's a little green door painted round this end of the hole. Through the keyhole you see a tiny man turn his slate sideways. One pink stroke runs right off it and up his sleeve."
+        },
+        {
+          "id": "silk_school_mirror_bite_mark",
+          "name": "Bite Mark",
+          "keywords": [
+            "mouth", "her mouth", "her lips", "woman", "mirror maker", "her teeth", "teeth",
+            "teeth on lip", "upper teeth", "top teeth", "lip", "lower lip", "her lower lip",
+            "mouth in wall", "her lip", "bite", "own lips"
+          ],
+          "description": "Her teeth leave two white marks on her lip. Yours do too."
+        }
+      ]
+    },
+    {
+      "id": "silk_school_market",
+      "name": "The Fish Market",
+      "description": "A man in a straw hat weighs a silver fish for a little girl. A second fish swims out of his right ear in blue thread. She asks how much of it she gets for her penny. He leans right down to her ear. 'All of me, bones and all.' The girl puts her penny on the scale. Off she goes to school with a fish as long as her arm. A low shelf runs along the foot of the scales. The school is south.",
+      "exits": {"south": "silk_school_sill"},
+      "features": [
+        {
+          "id": "silk_school_market_straw_hat",
+          "name": "Straw Hat",
+          "keywords": [
+            "hat", "brim", "under brim", "under the brim", "fish", "ear", "right ear", "left ear"
+          ],
+          "description": "The fish going in at his left ear is quite small. By the time it comes out the other side it's big enough to feed six."
+        },
+        {
+          "id": "silk_school_market_fish_scales",
+          "name": "Fish Scales",
+          "keywords": [
+            "girl", "little girl", "penny", "on scale", "on the scale", "scales", "scale",
+            "in scales", "in the scales", "thread", "blue thread", "second fish", "bell", "bells",
+            "his ear", "ears", "all", "bones", "silver fish", "fish as long as her arm"
+          ],
+          "description": "A blue fish comes off the scales on a length of thread. Enough to tie a little bell on. He has his mouth open to make room for the sound."
+        }
+      ]
+    }
+  ],
+  "mystery": {
+    "title": "By Heart",
+    "steps": [
+      {
+        "room": "silk_school_hem",
+        "question": "At the cut root, how do you get on the roll of the little school in the milk?",
+        "prompt": "Inside the drop a very small man in a very tall hat stands at the door with a slate. He puts out his tongue at you. A little girl comes up the road. She puts hers out at him. He makes a mark. In she goes. The door stays open. He turns to you. 'No class till I get you on my slate.'",
+        "details": {
+          "teacher": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "schoolmaster": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "master": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "school master": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "man": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "little man": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "small man": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "very small man": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "hat": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "tall hat": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "very tall hat": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "his hat": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "man's hat": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "teacher's hat": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "chin": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "his chin": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "string": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "brim": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "under hat": "His hat has a string under his chin. Else he'd lose it each time he looked up at you.",
+          "slate": "Twelve short strokes in white. One very short stroke in pink.",
+          "mark": "Twelve short strokes in white. One very short stroke in pink.",
+          "marks": "Twelve short strokes in white. One very short stroke in pink.",
+          "stroke": "Twelve short strokes in white. One very short stroke in pink.",
+          "strokes": "Twelve short strokes in white. One very short stroke in pink.",
+          "roll": "Twelve short strokes in white. One very short stroke in pink.",
+          "register": "Twelve short strokes in white. One very short stroke in pink.",
+          "sums": "Twelve short strokes in white. One very short stroke in pink.",
+          "neck": "Twelve short strokes in white. One very short stroke in pink.",
+          "name": "Twelve short strokes in white. One very short stroke in pink.",
+          "my name": "Twelve short strokes in white. One very short stroke in pink.",
+          "names": "Twelve short strokes in white. One very short stroke in pink.",
+          "chalk": "Twelve short strokes in white. One very short stroke in pink.",
+          "on slate": "Twelve short strokes in white. One very short stroke in pink.",
+          "writing on slate": "Twelve short strokes in white. One very short stroke in pink.",
+          "his slate": "Twelve short strokes in white. One very short stroke in pink.",
+          "pink": "Twelve short strokes in white. One very short stroke in pink.",
+          "girl": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "little girl": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "her": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "child": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "foot": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "her feet": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "feet": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "footprints": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "prints": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "wet footprints": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "road": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "step": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "steps": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "dice": "Her two wet footprints on the step are smaller than the dots on a pair of dice.",
+          "tongue": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "mouth": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "my tongue": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "my mouth": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "tongues": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "pink tongue": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "own tongue": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "my own tongue": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "shadow": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "me": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "teeth": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "lips": "A great pink shadow comes over the road. The little man takes off his hat.",
+          "his tongue": "The same pink as the stroke on the slate.",
+          "her tongue": "The same pink as the stroke on the slate.",
+          "teacher's tongue": "The same pink as the stroke on the slate.",
+          "girl's tongue": "The same pink as the stroke on the slate.",
+          "man's tongue": "The same pink as the stroke on the slate.",
+          "his mouth": "The same pink as the stroke on the slate.",
+          "her mouth": "The same pink as the stroke on the slate.",
+          "his lips": "The same pink as the stroke on the slate.",
+          "her lips": "The same pink as the stroke on the slate.",
+          "door": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "school": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "little school": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "low door": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "window": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "round window": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "small door": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "school door": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "little door": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "upside down door": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "in school": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "through door": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "through window": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "through round window": "The door swings both ways. There's a little round window at the height of a child's mouth.",
+          "eye": "The man looks straight up into it. He has his chalk ready.",
+          "in eye": "The man looks straight up into it. He has his chalk ready.",
+          "my eye": "The man looks straight up into it. He has his chalk ready.",
+          "big eye": "The man looks straight up into it. He has his chalk ready.",
+          "through eye": "The man looks straight up into it. He has his chalk ready.",
+          "my mark": "Twelve short strokes in white. One very short stroke in pink.",
+          "in slate": "Twelve short strokes in white. One very short stroke in pink.",
+          "sleeve": "Twelve short strokes in white. One very short stroke in pink.",
+          "his sleeve": "Twelve short strokes in white. One very short stroke in pink.",
+          "roll call": "Twelve short strokes in white. One very short stroke in pink.",
+          "pink mark": "Twelve short strokes in white. One very short stroke in pink.",
+          "long stroke": "Twelve short strokes in white. One very short stroke in pink.",
+          "chalk tail": "Twelve short strokes in white. One very short stroke in pink.",
+          "tail": "Twelve short strokes in white. One very short stroke in pink."
+        },
+        "answers": [
+          "stick out tongue", "stick tongue out", "stick out my tongue", "stick my tongue out",
+          "put out tongue", "put tongue out", "put out my tongue", "put my tongue out",
+          "show tongue", "show my tongue", "tongue", "make face", "copy girl", "copy teacher",
+          "stick tongue out at him", "stick out tongue at teacher", "tongue out", "my tongue",
+          "out goes my tongue", "poke out tongue", "poke tongue out", "poke out my tongue",
+          "poke my tongue out", "stretch out tongue", "extend tongue", "extend my tongue",
+          "open mouth and stick out tongue", "show him my tongue", "show him tongue",
+          "show teacher tongue", "show teacher my tongue", "show man tongue",
+          "show man my tongue", "copy little girl", "copy man", "copy little man",
+          "do as she does", "do what she did", "do what girl does", "do same", "do it too",
+          "do it back", "mimic girl", "mimic man", "mimic teacher", "mimic him", "mimic her",
+          "imitate girl", "imitate man", "imitate teacher", "imitate her", "copy her", "copy him",
+          "return gesture", "put mine out", "put it out", "stick it out", "put out mine",
+          "stick mine out", "put tongue out too", "stick out tongue too", "wag tongue",
+          "wiggle tongue", "my turn", "show pink tongue", "pink tongue", "show tongue to teacher",
+          "show my tongue to teacher", "show my tongue to him", "show tongue to man",
+          "show my tongue to man", "stick out tongue at him", "stick out tongue at man",
+          "stick out tongue at little man", "stick out tongue at schoolmaster",
+          "stick out tongue at school", "stick out tongue at girl", "stick out tongue at drop",
+          "stick out tongue at milk", "stick out my tongue at him", "stick out my tongue at man",
+          "stick out my tongue at little man", "stick out my tongue at teacher",
+          "stick out my tongue at schoolmaster", "stick out my tongue at school",
+          "stick out my tongue at girl", "stick out my tongue at drop",
+          "stick out my tongue at milk", "stick my tongue out at him",
+          "stick my tongue out at man", "stick my tongue out at little man",
+          "stick my tongue out at teacher", "stick my tongue out at schoolmaster",
+          "stick my tongue out at school", "stick my tongue out at girl",
+          "stick my tongue out at drop", "stick my tongue out at milk", "stick tongue out at man",
+          "stick tongue out at little man", "stick tongue out at teacher",
+          "stick tongue out at schoolmaster", "stick tongue out at school",
+          "stick tongue out at girl", "stick tongue out at drop", "stick tongue out at milk",
+          "put out tongue at him", "put out tongue at man", "put out tongue at little man",
+          "put out tongue at teacher", "put out tongue at schoolmaster",
+          "put out tongue at school", "put out tongue at girl", "put out tongue at drop",
+          "put out tongue at milk", "put out my tongue at him", "put out my tongue at man",
+          "put out my tongue at little man", "put out my tongue at teacher",
+          "put out my tongue at schoolmaster", "put out my tongue at school",
+          "put out my tongue at girl", "put out my tongue at drop", "put out my tongue at milk",
+          "put tongue out at him", "put tongue out at man", "put tongue out at little man",
+          "put tongue out at teacher", "put tongue out at schoolmaster",
+          "put tongue out at school", "put tongue out at girl", "put tongue out at drop",
+          "put tongue out at milk", "put my tongue out at him", "put my tongue out at man",
+          "put my tongue out at little man", "put my tongue out at teacher",
+          "put my tongue out at schoolmaster", "put my tongue out at school",
+          "put my tongue out at girl", "put my tongue out at drop", "put my tongue out at milk",
+          "stick tongue", "stick my tongue", "stick tongue at him", "stick my tongue at him",
+          "stick tongue at teacher", "stick my tongue at teacher"
+        ],
+        "misses": [
+          "taste milk", "lick milk", "catch drop", "drink milk", "taste drop", "lick drop",
+          "catch milk", "touch drop", "kiss drop", "swallow milk", "sip milk", "sip drop",
+          "drink drop", "drink", "taste", "lick", "catch", "taste white milk",
+          "catch drop of milk", "catch it", "lick it", "catch drop on tongue",
+          "taste drop of milk", "lick drop of milk", "drink drop of milk", "catch milk on tongue",
+          "taste root", "lick root", "suck root", "lick cut root", "touch milk", "touch root",
+          "catch drop with tongue", "lick white milk", "drink white milk", "drink from root",
+          "taste sap", "lick sap", "swallow drop", "let drop fall", "wave", "wave to teacher",
+          "my name", "write name", "write my name", "sign name", "name", "hello", "good morning",
+          "knock", "knock on door", "knock on school door", "kiss milk", "ring bell",
+          "raise hand", "open mouth", "open my mouth", "stick tongue in milk",
+          "put tongue in milk", "dip tongue in milk", "dip my tongue in milk", "blow",
+          "blow on drop", "blow on milk", "bow", "bow back", "bow low", "bow to him",
+          "bow to man", "bow to little man", "nod", "nod to him", "smile", "smile back",
+          "make bow", "curtsy", "bend down", "pay respects", "tip hat", "tip my hat",
+          "tip hat to him", "doff hat", "hat off", "hello there", "call out", "mark slate",
+          "write name on slate", "present myself", "raise my hand", "wave at man", "wave back",
+          "wink", "point at girl", "clear throat", "grin", "laugh", "laugh with mouth shut",
+          "shut mouth", "cover mouth", "open wide", "open lips", "stick finger in milk",
+          "lift drop", "step through door", "step in", "walk in", "jump in", "press nose to milk",
+          "knock on slate", "sign in", "sign up", "join", "join school", "join class", "enroll",
+          "write my name down", "tell him my name", "call my name", "write on slate", "make mark",
+          "sign roll", "sign slate", "count me in"
+        ],
+        "miss_text": "Your breath stirs the drop. The little man gets his hat over the slate just in time. A whole day's sums go running down his neck.",
+        "hint": "The little girl knew how to say good morning without a word.",
+        "success": "A very big pink tongue comes up the road. The little man turns his slate sideways to get you all in. From the school east of you comes the scrape of twelve chairs."
+      },
+      {
+        "room": "silk_school_class",
+        "question": "How can you get a laugh out of the bad sons?",
+        "prompt": "Twelve old men stand with their mouths full of water. Each learned one word of a love letter so a hungry worm could have the leaf. Now they're scared to say it. One has his arms clamped tight over his ribs. A goose feather sticks out of his cuff.",
+        "details": {
+          "men": "The oldest is trying to look stern. Tears of mirth stand in his eyes.",
+          "old men": "The oldest is trying to look stern. Tears of mirth stand in his eyes.",
+          "sons": "Most of them have sons here too. Nobody wants to say his word in front of his dad.",
+          "bad sons": "Most of them have sons here too. Nobody wants to say his word in front of his dad.",
+          "man": "His ribs jump even before the soft end of the feather gets there.",
+          "ribs": "A bare strip of pink shows between his shirt and his pants.",
+          "arms": "He's left a little gap under one arm.",
+          "cuff": "A white feather and a folded note.",
+          "in cuff": "A white feather and a folded note.",
+          "note": "In a small square hand, 'Dad, if you get ALL again, I'll swap.' A crumb of pink chalk is caught in the fold.",
+          "folded note": "In a small square hand, 'Dad, if you get ALL again, I'll swap.' A crumb of pink chalk is caught in the fold.",
+          "chalk": "The same pink as the sums under the smallest desk.",
+          "pink chalk": "The same pink as the sums under the smallest desk.",
+          "under desk": "Dad is 81. I am 62. For 19 years he had to go to school alone.",
+          "under smallest desk": "Dad is 81. I am 62. For 19 years he had to go to school alone.",
+          "desk": "A little pink dust on the underside.",
+          "desks": "The smallest has two seats nailed together. A seat chart hangs above them.",
+          "feather": "The tip curls round like a little finger.",
+          "goose feather": "The tip curls round like a little finger.",
+          "water": "Twelve tight lids on twelve very full pots.",
+          "mouths": "Twelve tight lids on twelve very full pots.",
+          "letter": "One word apiece, in order of age. The baby of the class is sixty.",
+          "leaf": "The last mulberry leaf in town is up at the chalk box.",
+          "worm": "It can eat no other kind of leaf.",
+          "hats": "Two holes worn through the brim. Someone has darned each one in the shape of a fish.",
+          "wall": "Two holes worn through the brim. Someone has darned each one in the shape of a fish.",
+          "bell": "One rope rings it for the whole class.",
+          "hat": "Two holes worn through the brim. Someone has darned each one in the shape of a fish.",
+          "ears": "Two holes worn through the brim. Someone has darned each one in the shape of a fish.",
+          "straw hat": "Two holes worn through the brim. Someone has darned each one in the shape of a fish.",
+          "straw hats": "Two holes worn through the brim. Someone has darned each one in the shape of a fish.",
+          "circles": "Two holes worn through the brim. Someone has darned each one in the shape of a fish.",
+          "brim": "Two holes worn through the brim. Someone has darned each one in the shape of a fish.",
+          "fish": "One swims in at the left ear. One swims out at the right.",
+          "darn": "One swims in at the left ear. One swims out at the right.",
+          "stitches": "One swims in at the left ear. One swims out at the right.",
+          "holes": "One swims in at the left ear. One swims out at the right.",
+          "two holes": "One swims in at the left ear. One swims out at the right.",
+          "mouth": "Twelve tight lids on twelve very full pots.",
+          "his mouth": "Twelve tight lids on twelve very full pots.",
+          "lip": "Twelve tight lids on twelve very full pots.",
+          "lips": "Twelve tight lids on twelve very full pots.",
+          "their mouths": "Twelve tight lids on twelve very full pots.",
+          "full mouths": "Twelve tight lids on twelve very full pots.",
+          "full pots": "Twelve tight lids on twelve very full pots.",
+          "pot": "Twelve tight lids on twelve very full pots.",
+          "pots": "Twelve tight lids on twelve very full pots.",
+          "thread": "Your finger slips into a loop of blue thread. The little brass ear turns to hear what you have to say.",
+          "blue thread": "Your finger slips into a loop of blue thread. The little brass ear turns to hear what you have to say.",
+          "loop": "Your finger slips into a loop of blue thread. The little brass ear turns to hear what you have to say.",
+          "loop of thread": "Your finger slips into a loop of blue thread. The little brass ear turns to hear what you have to say.",
+          "loop of blue thread": "Your finger slips into a loop of blue thread. The little brass ear turns to hear what you have to say.",
+          "blue loop": "Your finger slips into a loop of blue thread. The little brass ear turns to hear what you have to say."
+        },
+        "answers": [
+          "tickle", "tickle man", "tickle old man", "tickle him", "tickle men", "tickle old men",
+          "tickle sons", "tickle bad sons", "tickle them", "tickle ribs", "tickle his ribs",
+          "tickle their ribs", "tickle under arms", "tickle under his arm", "tickle with feather",
+          "tickle with goose feather", "tickle him with feather", "tickle man with feather",
+          "tickle men with feather", "tickle them with feather", "tickle ribs with feather",
+          "feather", "goose feather", "feather on ribs", "feather on man", "feather under arm",
+          "brush ribs", "stroke ribs", "make them laugh", "pull feather", "pull out feather",
+          "pull goose feather", "pull white feather", "brush him", "pull feather out of cuff",
+          "draw feather", "pluck feather", "tug on feather", "tug feather", "stroke his ribs",
+          "pull feather from cuff", "wave feather", "feather to tickle him",
+          "brush his ribs with feather", "tickle myself", "tickle my ribs",
+          "tickle myself with feather", "tickle myself with goose feather",
+          "tickle my ribs with feather", "tickle my own ribs", "tickle me", "tickle my nose",
+          "tickle my nose with feather", "tickle my chin", "tickle myself with it"
+        ],
+        "misses": [
+          "bell", "ring", "ring bell", "ring brass bell", "pull rope", "ring school bell",
+          "tell joke", "joke", "laugh", "spit", "spit water", "swallow", "speak", "love",
+          "mouth love", "make face", "stick out tongue", "stick my tongue out",
+          "stick out my tongue", "show tongue", "stick tongue out", "pull thread",
+          "pull blue thread", "pull on thread", "pull on blue thread", "pull on loop",
+          "tug thread", "tug blue thread", "tug loop"
+        ],
+        "miss_text": "They make a brave start all at once. It sounds like a boot coming out of a bog. One man lifts an elbow to wipe his eyes. There's your chance.",
+        "hint": "The soft end of a feather can get under a man's guard.",
+        "success": "One squeak sets off the lot. They spit in the gutter and say their words in turn. The first man has a fit of hiccups. The third and fourth spit out two little sweets along with their words. Both sweets roll north into the sink."
+      },
+      {
+        "room": "silk_school_sink",
+        "question": "Which two words went down the gutter, in what order?",
+        "prompt": "'You WANT WANT me,' say the third and fourth men together. Each points at the other. One WANT is wrong. In the third bowl a few white grains cling to a wet thumbprint. In the fourth a brown thread of candy trails over the lip. The men stick out their tongues.",
+        "details": {
+          "men": "They've been friends for fifty years. Each is quite sure the other stole his word.",
+          "tongues": "The third man's tongue is white at the tip. The fourth man's teeth are stuck together.",
+          "tongue": "The third man puts a grain there and holds perfectly still till it melts.",
+          "bowls": "Count from the high end. The third tastes of the sea. The fourth tastes of the bottom of a pan.",
+          "bowl": "The bowls are numbered on the bottom, where it does the least good.",
+          "third": "Salt in the crease of his thumb. He keeps licking it.",
+          "fourth": "His breath smells of burnt sugar.",
+          "third man": "Salt in the crease of his thumb. He keeps licking it.",
+          "fourth man": "His breath smells of burnt sugar.",
+          "third bowl": "The white grains sting a little cut on your finger. Salt.",
+          "in third bowl": "The white grains sting a little cut on your finger. Salt.",
+          "fourth bowl": "Burnt sugar sets hard as glass in the cold water.",
+          "in fourth bowl": "Burnt sugar sets hard as glass in the cold water.",
+          "grains": "Salt. A tiny tide has gone out in the bowl.",
+          "white grains": "Salt. A tiny tide has gone out in the bowl.",
+          "thumbprint": "A little white maze of salt.",
+          "thread": "A fine hair of burnt sugar.",
+          "candy": "The two sweets have melted. There's a pot on the boil in the kitchen east.",
+          "sweets": "The two sweets have melted. There's a pot on the boil in the kitchen east.",
+          "water": "It runs from the salty bowl into the sweet one. Never the other way.",
+          "sink": "At the high end a little brass tongue spits water into bowl number one.",
+          "words": "The second man says YOU. The fifth says ME. They leave two nice big holes in between.",
+          "letter": "The second man says YOU. The fifth says ME. They leave two nice big holes in between.",
+          "tip": "The third man puts a grain there and holds perfectly still till it melts.",
+          "tip of tongue": "The third man puts a grain there and holds perfectly still till it melts.",
+          "on tongue": "The third man puts a grain there and holds perfectly still till it melts.",
+          "tip of my tongue": "The third man puts a grain there and holds perfectly still till it melts."
+        },
+        "answers": [
+          "still want", "still then want", "still and want", "still before want",
+          "still first want second", "still want me", "you still want", "you still want me",
+          "third still fourth want", "third still and fourth want",
+          "still for third want for fourth", "third is still fourth is want",
+          "third still then fourth want", "teach third still fourth want",
+          "still third want fourth", "teach them still want", "third says still fourth says want",
+          "tell them still want", "teach still want", "teach third still and fourth want",
+          "third man still fourth man want", "3 still 4 want", "3rd still 4th want"
+        ],
+        "misses": [
+          "want still", "want then still", "want and still", "want before still", "want", "still",
+          "want want", "salt", "sugar", "salt sugar", "salt then sugar", "salt and sugar",
+          "salt burnt sugar", "salt then burnt sugar", "sweet", "taste", "taste sweets",
+          "taste water", "taste bowls", "taste candy", "lick bowls", "taste grains",
+          "taste white grains", "lick grains", "taste salt", "taste thread", "taste sugar",
+          "taste third bowl", "taste fourth bowl", "taste both", "lick salt", "lick sugar",
+          "taste grain", "taste third", "taste fourth", "taste thread of candy",
+          "lick thumbprint", "lick thread", "taste bowl", "taste bowls three and four",
+          "third still", "fourth want", "third want", "fourth still", "third is still",
+          "fourth is want", "teach third still", "teach fourth want", "teach third want",
+          "teach fourth still", "third want fourth still", "third is want fourth is still",
+          "third man still", "fourth man want", "3 still", "4 want", "taste burnt sugar",
+          "lick burnt sugar", "taste salt and sugar", "taste both words", "taste tongue",
+          "taste lips", "third", "fourth", "third bowl", "fourth bowl", "number three",
+          "number four", "third and fourth", "third then fourth", "three four", "third man",
+          "fourth man", "fourth then third", "third salt", "fourth sugar", "want first",
+          "still first", "salt first", "sugar first", "first salt", "second sugar", "after want",
+          "want twice", "wait want", "wait then want", "wait and want", "wait", "wait for it",
+          "want wait", "want another", "wait want another", "sugar salt", "salt and burnt sugar"
+        ],
+        "miss_text": "Salt on the tip of your tongue. A little farther back, burnt sugar. 'Both words now,' the cook calls from the east. 'I made them myself.'",
+        "hint": "Find out what the cook puts in each word. The salt came first.",
+        "success": "STILL WANT. The two friends try it on each other. It works both ways. From the sill north of the kitchen comes a dry little snip. The worm has started on the letter. The first man is still hiccuping."
+      },
+      {
+        "room": "silk_school_sill",
+        "question": "What word did the worm eat first?",
+        "prompt": "A neat bite out of the leaf where the first word was. The rest reads 'you still want me, have all of me, bones and all.' The first man writes IF and WHEN in chalk. Through the hole in the wall a bright mouth opens and shuts.",
+        "details": {
+          "leaf": "The bite is just as wide as the worm's head. Either word would fit.",
+          "bite": "A clean half moon. Not a lick of ink left.",
+          "letter": "The ink is mulberry juice. The writer signed with a little round mirror.",
+          "ink": "A purple stain on the worm's chin.",
+          "worm": "It has eaten a word and a bit of stem. The first man has his thumb on the rest.",
+          "silk worm": "It has eaten a word and a bit of stem. The first man has his thumb on the rest.",
+          "man": "He can remember the feel of the word against his teeth.",
+          "first man": "He can remember the feel of the word against his teeth.",
+          "chalk": "IF on one knee. WHEN on the other. His knees are knocking.",
+          "if": "Try it without a sound. Feel where your teeth come to rest.",
+          "when": "Try it without a sound. Your tongue comes up behind your teeth.",
+          "mouth": "A flash of upper teeth against a soft lower lip. Then the wheel turns and you see an ear.",
+          "bright mouth": "A flash of upper teeth against a soft lower lip. Then the wheel turns and you see an ear.",
+          "hole": "A tin mirror turns on a wheel in the shop east.",
+          "through hole": "The woman in the mirror makes the same small shape with her mouth over and over.",
+          "wall": "The hole is lined with the rim of a little tin mirror.",
+          "mirror": "The woman who wrote the leaf is just east of here.",
+          "box": "A smooth strip of mulberry bark for a mattress. The worm has a better bed than most boys.",
+          "chalk box": "A smooth strip of mulberry bark for a mattress. The worm has a better bed than most boys.",
+          "in chalk box": "A smooth strip of mulberry bark for a mattress. The worm has a better bed than most boys.",
+          "screen": "A gold thread runs from the hem to the worm's chin.",
+          "in hole": "The woman in the mirror makes the same small shape with her mouth over and over.",
+          "in mirror": "You find your own face just behind hers. Your lips have made a little round O. Hers are quite flat. Two white teeth hang on the edge of her lower lip.",
+          "in glass": "You find your own face just behind hers. Your lips have made a little round O. Hers are quite flat. Two white teeth hang on the edge of her lower lip.",
+          "in tin mirror": "You find your own face just behind hers. Your lips have made a little round O. Hers are quite flat. Two white teeth hang on the edge of her lower lip.",
+          "reflection": "You find your own face just behind hers. Your lips have made a little round O. Hers are quite flat. Two white teeth hang on the edge of her lower lip.",
+          "my reflection": "You find your own face just behind hers. Your lips have made a little round O. Hers are quite flat. Two white teeth hang on the edge of her lower lip."
+        },
+        "answers": [
+          "if", "if you", "if you still want me",
+          "if you still want me have all of me bones and all", "write if", "write if on leaf",
+          "put if back", "put back if", "put if back in letter", "put if in letter", "restore if",
+          "choose if", "point to if", "point at if", "word if", "mouth if", "mouth word if",
+          "whisper if", "lip if"
+        ],
+        "misses": [
+          "when", "when you", "when you still want me",
+          "when you still want me have all of me bones and all", "write when",
+          "write when on leaf", "put when back", "put back when", "put when in letter",
+          "restore when", "choose when", "point to when", "point at when", "word when", "you",
+          "still", "want", "let worm eat", "love", "write love", "write love on leaf", "put love",
+          "write i love you", "unless", "while", "when you want me", "why", "maybe",
+          "tell him when", "mouth love", "love you", "mouth when", "always", "please",
+          "mouth please", "love letter"
+        ],
+        "miss_text": "For a moment it's a fine bold letter. Then the woman in the glass shakes her head. She puts a finger on her lower lip, just where the last sound ought to be.",
+        "hint": "Say both words to yourself as slowly as she does. Which one ends in a bite?",
+        "success": "IF. The hiccups stop. 'If you still want me, have all of me, bones and all.' Twelve men know the whole thing now. The first man lifts his thumb. In the chalk box the worm noses at a tight little roll of green. Beside the stem a loop of red silk spills two ends into your palm, one short and fuzzy, one long and smooth."
+      },
+      {
+        "room": "silk_school_sill",
+        "question": "How can you open the rolled leaf for the worm?",
+        "prompt": "The leaf has curled up like a fist. A loop of red sewing silk holds it shut. Two ends hang out, one short and fuzzy, one long and smooth. The worm tries to get its chin under the loop.",
+        "details": {
+          "leaf": "The soft side is all rolled up inside. The worm can't chew through the tough ribs on the back.",
+          "roll": "A loop of red silk goes twice around the middle.",
+          "rolled leaf": "The worm has gone clear around it looking for a way in.",
+          "worm": "Its little jaws open and close on thin air.",
+          "silk worm": "Its little jaws open and close on thin air.",
+          "chin": "A dot of purple juice. A gold thread fine as breath.",
+          "silk": "Red for the tie. Gold for the thread the worm spins.",
+          "red silk": "A slipknot. One end runs free through the little loop.",
+          "sewing silk": "A slipknot. One end runs free through the little loop.",
+          "red sewing silk": "A slipknot. One end runs free through the little loop.",
+          "loop": "The short end goes all the way around the leaf. The long end doubles back to make a little bow.",
+          "under loop": "The long end slips back through the knot without going round the leaf.",
+          "knot": "A bow with one ear. The long tail runs straight into that ear.",
+          "bow": "The long end is the loose end. A light tug will do.",
+          "ends": "The short end is frayed from pulling. The long one hasn't been tried.",
+          "short": "It runs tight around the leaf.",
+          "long": "It runs loose through the bow.",
+          "short end": "Fuzzy from a good deal of hard pulling. It runs tight around the leaf.",
+          "long end": "Smooth as a cat's whisker. It runs loose through the bow.",
+          "fuzzy end": "A dozen little tooth marks. Each tug drew the loop tighter.",
+          "smooth end": "The loose tail of a bow. It slips a little even at a touch.",
+          "thread": "The red thread is tied in a bow. The gold one goes north to the screen.",
+          "stem": "Too tough for the little jaws. The good green part is inside.",
+          "box": "A few grains of pink chalk jump each time the worm bumps the side.",
+          "chalk box": "A few grains of pink chalk jump each time the worm bumps the side.",
+          "screen": "The gold thread passes through the hem and out into the market.",
+          "hole": "The woman puts the tip of a finger on the glass. The little worm lifts its head just far enough to see her.",
+          "in hole": "The woman puts the tip of a finger on the glass. The little worm lifts its head just far enough to see her.",
+          "through hole": "The woman puts the tip of a finger on the glass. The little worm lifts its head just far enough to see her.",
+          "mirror": "The woman puts the tip of a finger on the glass. The little worm lifts its head just far enough to see her.",
+          "in mirror": "The woman puts the tip of a finger on the glass. The little worm lifts its head just far enough to see her."
+        },
+        "answers": [
+          "long", "smooth", "long end", "smooth end", "long smooth end", "long and smooth",
+          "loose end", "long tail", "pull long", "pull smooth", "pull long end",
+          "pull smooth end", "pull long smooth end", "pull loose end", "pull long tail",
+          "pull on long end", "pull on smooth end", "pull long thread", "tug long", "tug smooth",
+          "tug long end", "tug smooth end", "tug long smooth end", "tug loose end",
+          "tug on long end", "tug on smooth end", "untie", "untie bow", "untie knot",
+          "untie silk", "untie red silk", "untie loop", "untie thread", "untie leaf", "undo bow",
+          "undo knot", "loosen bow", "slip knot", "cut red silk", "cut silk", "cut loop",
+          "cut thread", "cut knot"
+        ],
+        "misses": [
+          "short", "fuzzy", "short end", "fuzzy end", "short fuzzy end", "pull short",
+          "pull fuzzy", "pull short end", "pull fuzzy end", "pull on short end",
+          "pull on fuzzy end", "tug short", "tug fuzzy", "tug short end", "tug fuzzy end",
+          "pull both", "pull both ends", "pull silk", "pull thread", "pull stem", "unroll",
+          "unroll leaf", "open leaf", "leaf", "worm", "let worm eat", "push stem", "push on stem",
+          "push leaf", "push back", "push with worm", "push loop", "push on leaf", "push",
+          "push silk", "pull stem again", "push on loop", "push on thread", "push worm"
+        ],
+        "miss_text": "The worm plants six small feet against the stem. Between you, you get the smooth end to slide a good inch. The fuzzy end only gets fuzzier.",
+        "hint": "One end has seen a lot of work for very little supper. Try the other.",
+        "success": "The leaf springs wide. For a while you hear rain on a very small roof. Then the worm goes hand over hand up its own thread. Just north, through the screen, you see it spin a Gold Cocoon on the low shelf at the fish scales. The last stitch comes free. You can take the Gold Cocoon home."
+      }
+    ],
+    "after": "A bare leaf rib in the chalk box. From the school comes a long soft sound like air going out of a tire. Twelve old men have got as far as the F and stopped to feel it."
+  },
+  "artifact": {
+    "id": "silk_school_gold_cocoon",
+    "name": "Gold Cocoon",
+    "type": "artifact",
+    "size": "small",
+    "location": {"type": "room", "id": "silk_school_market"},
+    "description": "A little gold room with a sleeper inside. Keep it for +1 to one craft roll at home per day. Or feed it to the seed once for 7 motes.",
+    "hint_sensory": "a soft gold oval warm on the cold shelf",
+    "notice_dc": -10,
+    "discovery_text": "The Gold Cocoon lies loose on the low shelf, just at your fingertips. You can take it home.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "A strand from the Gold Cocoon holds the two pieces steady for you."
+    },
+    "keep_effect": "One morning a white moth climbs out through a little wet door. It sits on your knuckle while you work. There's a lifetime of fine strong silk left in the walls.",
+    "mote_value": 7,
+    "feed_effect": "The seed tucks the sleeper under its tongue. A mulberry shoot comes up with seven green leaves. On the underside of each, a pinhead of gold. +7 motes."
+  }
+}

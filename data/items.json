@@ -110,6 +110,43 @@
         "stackable": true,
         "special": null
     },
+    "live_fish_pair": {
+        "id": "live_fish_pair",
+        "name": "Live Fish Pair",
+        "description": "Two small fish swim in a covered pot. Stock a pond with them.",
+        "type": "material",
+        "aspects": [],
+        "mote_value": 0,
+        "stat_bonuses": {},
+        "stackable": true,
+        "special": null
+    },
+    "fresh_fish": {
+        "id": "fresh_fish",
+        "name": "Fresh Fish",
+        "description": "A fresh fish. Cook it into a fish meal.",
+        "type": "material",
+        "aspects": [],
+        "mote_value": 1,
+        "stat_bonuses": {},
+        "stackable": true,
+        "special": null
+    },
+    "fish_meal": {
+        "id": "fish_meal",
+        "name": "Fish Meal",
+        "description": "Cooked fish. Eat it to clear stress.",
+        "type": "consumable",
+        "aspects": [],
+        "mote_value": 0,
+        "stat_bonuses": {},
+        "stackable": true,
+        "special": "restore_stress",
+        "calories": 80,
+        "shelf_life": 2,
+        "pleasure": 4,
+        "variety_category": "fish"
+    },
     "preserved_food": {
         "id": "preserved_food",
         "name": "Preserved Food",
