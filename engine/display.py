@@ -533,8 +533,14 @@ def command_index(phase, *, awakening=False, live=False):
         prose(f"{BRIGHT_CYAN}{label} ·{RESET} {words}")
 
 
-def display_help(phase, seed_name="Tuft"):
-    """Display available commands for current phase."""
+def display_help(phase, seed_name="Tuft", live=False):
+    """Display available commands for current phase.
+
+    In live play each person has their own terminal, so PLAYERS and PASS do not
+    apply, the host saves, and HELP adds LEAVE and how to join. The opening is
+    played in the host's window, so it keeps the shared wording.
+    """
+    live = live and phase != "prologue"
     header("Available Commands")
     general = [
         ("LOOK [thing]", "Look around or look at one thing"),
@@ -547,10 +553,12 @@ def display_help(phase, seed_name="Tuft"):
         ("MAP [zone/ALL]", "Show the zone map"),
         ("SWITCH STEWARD", "Work at home. You can play both roles alone."),
         ("SWITCH EXPLORER", "Go on trips. You keep your turn."),
-        ("PLAYERS <1-4>", "Share one screen. PLAYERS 1 for solo play."),
-        ("PASS [number]", "Share a screen? Pass the turn. Keep the role."),
-        ("SAVE", "Save the game"),
-        ("QUIT", "Save and exit"),
+        ("PLAYERS <1-4>", "For shared screens only." if live
+         else "Share one screen. PLAYERS 1 for solo play."),
+        ("PASS [number]", "For shared screens only." if live
+         else "Share a screen? Pass the turn. Keep the role."),
+        ("SAVE", "The host saves each full turn." if live else "Save the game"),
+        ("QUIT", "Leave your seat." if live else "Save and exit"),
         ("COMMANDS", "See a short list by task"),
         ("HELP", "Show this help"),
         ("HINT", "Ask for a clue"),
@@ -642,6 +650,14 @@ def display_help(phase, seed_name="Tuft"):
         print(f"  {BOLD}{section_name:^40}{RESET}")
         for cmd, desc in cmds:
             print(f"  {BOLD}{cmd:<28}{RESET} {desc}")
+
+    if live:
+        divider()
+        print(f"  {BOLD}{'Playing apart?':^40}{RESET}")
+        print("  Each friend uses their own screen and keeps their own role.")
+        print("  LEAVE            Leave your seat. A friend can take it.")
+        print("  To take a free seat, run python3 live.py join.")
+        print("  Type your player number first. Then type the code.")
 
 
 def title_screen():
