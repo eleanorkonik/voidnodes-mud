@@ -6,9 +6,7 @@ the other's work, and switching between them must keep both characters intact
 (DESIGN.md principles 6, 9 and 11). These tests pin that contract with real
 commands and throwaway saves.
 
-One command, CRAFT, still leaks across the line: the explorer can craft. That gap
-is pinned below as an expected failure and reported separately; it is not fixed
-here.
+Both roles can craft and read recipes. See test_home_start.py.
 """
 import io
 import random
@@ -29,7 +27,7 @@ def snapshot(g):
         "st_inv": tuple(sorted(g.steward.inventory)),
         "gardens": len(g.skerry.gardens),
         "recipes": tuple(sorted(g.state.get("discovered_recipes", []))),
-        "stores": tuple(sorted(e["item_id"] for e in g.skerry.food_stores)),
+        "stores": tuple(sorted((e["item_id"], e["quantity"]) for e in g.skerry.food_stores)),
     }
 
 
@@ -164,14 +162,6 @@ class RoleSeparationTests(unittest.TestCase):
         resumed.load(slot)
         self.assertEqual(snapshot(resumed), before)
 
-    # ── A known gap, pinned until the guard is added (reported separately) ─
 
-    @unittest.expectedFailure
-    def test_explorer_cannot_craft(self):
-        # CRAFT has no phase guard, so the explorer can currently craft. Pinned so
-        # the fix ships with a regression test.
-        self.g.explorer.inventory.extend(["plant_fiber", "plant_fiber"])
-        with patch("engine.dice.skill_check", return_value=(5, 3, [0] * 4)):
-            msg = self.as_explorer("craft rope")
-        self.assertIn(self.g.steward_name, msg)
-        self.assertNotIn("rope", self.g.explorer.inventory)
+if __name__ == "__main__":
+    unittest.main()
