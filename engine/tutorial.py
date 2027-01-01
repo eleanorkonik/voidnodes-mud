@@ -80,47 +80,19 @@ def _show_sevarik_encounter(game):
     seed_name = game.state.get("world_seed_name", "the seed")
     explorer_name = game.state.get("explorer_name", "Sevarik")
     print()
-    display.narrate("A scarred man sits in the shelter's entrance, sharpening")
-    display.narrate("a makeshift blade on a chunk of salvaged stone. He rises")
-    display.narrate("as you approach — watchful, tense, but not hostile.")
+    display.narrate("A scout sits by the door. A blade rasps on a stone. The sound stops.")
+    from engine import heroes
+    heroes.describe(game, "explorer")
+    display.npc_speak(explorer_name, f"You can hear {seed_name} too? Good. I need your help.")
     print()
-    print(f"  {display.npc_name(explorer_name)}: \"You bonded with the world seed?\"")
-    print(f"  {display.npc_name(explorer_name)}: \"And named it... {seed_name}?\"")
-    print(f"  {display.npc_name(explorer_name)}: \"Good. I've been waiting.\"")
-    print()
-    _show_the_split(game)
-
-
-def _show_the_split(game):
-    """World seed explains the dual-role system. No starter artifact — CHECK SEED instead."""
-    seed_name = game.state.get("world_seed_name", "Tuft")
-    explorer_name = game.state.get("explorer_name", "Sevarik")
-    steward_name = game.state.get("steward_name", "Miria")
-    display.divider()
-    print()
-    display.seed_speak("Listen. There's something you need to understand.")
-    print()
-
-    display.seed_speak("We can't survive here alone. Not for long. It takes")
-    display.seed_speak("a team.")
-    print()
-
-    display.narrate(f"You are {display.GREEN}{steward_name}{display.RESET} — a healer, an organizer, the one who")
-    display.narrate("keeps broken things alive. You tend the skerry: crafting,")
-    display.narrate("building, managing whoever else washes up here.")
-    print()
-
-    display.narrate(f"{display.CYAN}{explorer_name}{display.RESET} — the man before you — is a fighter, a scout.")
-    display.narrate("He steps off the edge into the void to scavenge resources,")
-    display.narrate("fight threats, and find survivors.")
-    print()
-
-    display.seed_speak("I can only focus on one of you at a time, though.")
-    display.seed_speak("Perhaps that will change later, as we expand the skerry.")
-    display.seed_speak("I'm limited in what I can protect, for now.")
-    print()
-
     game.state["tutorial_step"] = "handoff"
+    show_handoff(game)
+
+
+def show_handoff(game):
+    display.narrate(f"{game.steward_name} tends the skerry. {game.explorer_name} can cross the void.")
+    display.seed_speak("I can guide one of you at a time.")
+    display.prose(f"Type SWITCH EXPLORER to see through {game.explorer_name}’s eyes.")
 
 
 def hint(game):
@@ -128,14 +100,18 @@ def hint(game):
     step = game.state.get("tutorial_step")
     room = game.current_room()
     if game.state["current_phase"] == "prologue":
-        if step == "awakening":
+        if game.state.get("portrait_question"):
+            from engine import heroes
+            display.prose("Say YES to keep this look or NO to change it.")
+            heroes.how_to_change()
+        elif step == "awakening":
             display.info("BOND lets the thread take hold.")
         elif step == "handoff":
-            display.info("Use SWITCH and the scout's name to see through his eyes.")
+            display.info("Use SWITCH and the scout's name to see through their eyes.")
         elif room and room.id == "skerry_junkyard":
             display.info("LOOK shows the exits. Type a direction to walk.")
         else:
-            display.info("Someone on this island needs a hand. Look for a roof.")
+            display.info("Someone on this skerry needs a hand. Look for a roof.")
     elif game.in_combat:
         display.info("You can ATTACK, DEFEND or RETREAT.")
     elif room and room.zone == "skerry" and "wax_feather" in game.current_character().inventory:

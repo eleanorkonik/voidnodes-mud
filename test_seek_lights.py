@@ -9,10 +9,13 @@ from unittest.mock import patch
 
 from engine import parser, save
 from main import Game
+from test_first_rooms import bring_into_view
 
 
 class LandingLightTests(unittest.TestCase):
     def setUp(self):
+        from test_first_rooms import fixed_sky
+        fixed_sky(self)
         self.addCleanup(random.setstate, random.getstate())
         random.seed(3)
         tmp = tempfile.TemporaryDirectory()
@@ -32,6 +35,8 @@ class LandingLightTests(unittest.TestCase):
         game = Game()
         with redirect_stdout(io.StringIO()):
             game.load(self.slot)
+            if clue.startswith("green"):
+                bring_into_view(game, "verdant_wreck")
             if setup:
                 setup(game)
             game.handle_command(*parser.parse("seek " + clue))

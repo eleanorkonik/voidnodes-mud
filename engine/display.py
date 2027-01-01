@@ -1,5 +1,7 @@
 """Display system — ANSI-colored text output for the MUD."""
 
+import re
+import shutil
 import sys
 
 from models.world_seed import MATURATION_THRESHOLD
@@ -44,19 +46,38 @@ def ensure_utf8_console():
                 pass
 
 
+_COLOR = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def prose(text):
+    """Leave a gutter on both sides. Colour codes take no space."""
+    width = min(72, max(20, shutil.get_terminal_size().columns - 4))
+    for paragraph in text.split("\n"):
+        line = []
+        used = 0
+        for word in paragraph.split():
+            size = len(_COLOR.sub("", word))
+            if line and used + size + 1 > width:
+                print("  " + " ".join(line))
+                line, used = [], 0
+            used += size + bool(line)
+            line.append(word)
+        print("  " + " ".join(line) if line else "")
+
+
 def narrate(text):
     """White narration text."""
-    print(f"{WHITE}{text}{RESET}")
+    prose(f"{WHITE}{text}{RESET}")
 
 
 def room_name(name):
     """Cyan bold room name."""
-    print(f"\n{BOLD}{BRIGHT_CYAN}═══ {name} ═══{RESET}")
+    print(f"\n  {BOLD}{BRIGHT_CYAN}═══ {name} ═══{RESET}")
 
 
 def room_desc(text):
     """White room description."""
-    print(f"{WHITE}{text}{RESET}")
+    prose(f"{WHITE}{text}{RESET}")
 
 
 def npc_name(name):
@@ -66,7 +87,7 @@ def npc_name(name):
 
 def npc_speak(name, text):
     """Attributed NPC dialogue."""
-    print(f"{BRIGHT_CYAN}{name}:{RESET} {WHITE}'{text}'{RESET}")
+    prose(f"{BRIGHT_CYAN}{name}:{RESET} {WHITE}'{text}'{RESET}")
 
 
 def item_name(name):
@@ -88,7 +109,7 @@ def aspect_text(aspect):
 
 def seed_speak(text):
     """Green text for world seed communication."""
-    print(f"{BRIGHT_GREEN}  ✧ {text}{RESET}")
+    prose(f"{BRIGHT_GREEN}✧ {text}{RESET}")
 
 
 def success(text):
@@ -118,13 +139,40 @@ def header(text):
 
 def divider():
     """Print a divider line."""
-    print(f"{DIM}{'─' * 50}{RESET}")
+    print(f"  {DIM}{'─' * 50}{RESET}")
 
 
 def display_room(room, game_state):
     """Display a full room description with contents."""
     room_name(room.name)
-    room_desc(room.description)
+    shifted = room.id == "skerry_landing" and game_state.get("sky")
+    if shifted:
+        names = [game_state["zones"][k]["name"] for k in shifted["near"]
+                 if k not in game_state.get("grafted_zones", {})]
+        room_desc("Bits of lost worlds drift past the rim." if names else "The sky is dark.")
+        if names:
+            prose("Near you: " + " · ".join(names))
+    else:
+        if room.id == "ws_shore" and "north" in room.resources.get("lost_paths", []):
+            room_desc("A wave runs up the sand. The bell is still. White steps stop in midair.")
+        else:
+            room_desc(room.description)
+    from engine import mysteries
+    mysteries.describe(room, game_state)
+    for direction in room.resources.get("lost_paths", []):
+        if direction in room.exits:
+            continue
+        from engine.void_creatures import BANK
+        mark = room.resources.get("void_scars", {}).get(direction)
+        scar = BANK.get(mark, BANK["eels"]).scar
+        narrate(f"The way {direction} ends in {scar}.")
+    if room.zone in game_state.get("beacons", {}) and room.zone not in game_state.get("grafted_zones", {}):
+        from engine import erosion
+        narrate(erosion.warning(game_state["zones"][room.zone], game_state))
+    if room.resources.get("fish_water") == "pond":
+        from engine.fisheries import population
+        count = population(room.resources, game_state.get("day", 1))
+        narrate(f"Fish in the pond: {count}. Leave two to breed.")
     if room.eliok_house:
         narrate(room.house_text())
     elif room.id == "skerry_shelter" and game_state.get("house_waits"):
@@ -134,7 +182,15 @@ def display_room(room, game_state):
             narrate("A torn net hangs on the rocks. The pool is still.")
         else:
             narrate("A basket bobs in the pool. A loop sticks up from the lid.")
+    for key, link in game_state.get("grafted_zones", {}).items():
+        if room.id == link["anchor"]:
+            name = game_state["zones"][key]["name"]
+            narrate(f"{name} lies {link['direction']}, inside the bubble.")
+        elif room.id == link["entry"]:
+            narrate(f"Home lies {link['back']}. The path is joined.")
     if room.id == "skerry_landing":
+        if game_state.get("current_phase") == "explorer":
+            narrate("SEEK shows each path. SEEK FARTHER shows what you could lose.")
         feather = game_state.get("artifacts_status", {}).get("wax_feather")
         if feather == "kept":
             narrate("A white feather hangs by the fire. A bead of wax shines on its tip.")
@@ -150,8 +206,9 @@ def display_room(room, game_state):
             all_aspects.append(zone_aspect)
         all_aspects.extend(room.aspects)
         if all_aspects:
-            aspects = ", ".join(aspect_text(a) for a in all_aspects)
-            print(f"  Aspects: {aspects}")
+            for index, aspect in enumerate(all_aspects):
+                label = "Aspects:" if index == 0 else "•"
+                prose(f"{label} {aspect_text(aspect)}")
 
     if room.items:
         items = game_state.get("items_db", {})
@@ -219,6 +276,9 @@ def display_room(room, game_state):
                 print(f"  {enemy_name(enemy_id.replace('_', ' ').title())} lurks here!")
 
     exits = room.get_exit_directions()
+    if shifted:
+        exits = [d for d in exits if game_state["live_rooms"][room.exits[d]].zone == "skerry"
+                 or game_state["live_rooms"][room.exits[d]].zone in game_state.get("grafted_zones", {})]
     locked = getattr(room, 'locked_exits', {}) or {}
     if exits or locked:
         from engine.quest import check_lock_condition
@@ -227,7 +287,7 @@ def display_room(room, game_state):
             exit_parts.append(f"{BOLD}{e.upper()}{RESET}")
         for e, lock in locked.items():
             if e not in exits:
-                if not check_lock_condition(lock["condition"], game_state):
+                if not check_lock_condition(lock["condition"], game_state, game_state.get("live_rooms")):
                     exit_parts.append(f"{DIM}{e.upper()} (blocked){RESET}")
                 else:
                     exit_parts.append(f"{BOLD}{e.upper()}{RESET}")
@@ -261,6 +321,23 @@ def display_status(character, phase, char_key=None, consequence_meta=None):
         print(f"  Consequences: {cons_str}")
 
 
+def show_maturity(seed, name, gain, reports=None):
+    """Only a gain that crosses the lifetime goal earns the ending."""
+    fed = seed.total_motes_fed
+    if fed - gain < MATURATION_THRESHOLD <= fed:
+        lines = (
+            f"{name} is full grown! You fed your seed {fed} motes in all.",
+            "A drop of rain lands on your nose. Then a hundred more.",
+            "For the first time, the rain comes from a cloud of your own.",
+            f'"I made a sky," says {name}. "What shall we put in it?"',
+            f"You can set {seed.max_beacons} beacons now. Your world goes on.",
+        )
+        for line in lines:
+            success(line)
+        if reports is not None:
+            reports.extend(lines)
+
+
 def display_seed(seed_data, name="Tuft"):
     """Display world seed status."""
     motes = seed_data.get("motes", 0)
@@ -269,7 +346,7 @@ def display_seed(seed_data, name="Tuft"):
     if remaining > 0:
         progress = f"  ({remaining} more motes to be full grown)"
     else:
-        progress = f"  (mature)"
+        progress = f"  (mature)  Fed in all: {fed}"
     print(f"  {BRIGHT_GREEN}[{name}]{RESET} Motes: {motes}{progress}")
 
 
@@ -420,13 +497,50 @@ def display_character_sheet(character, char_key=None, consequence_meta=None):
     print(f"  {BOLD}Fate Points:{RESET} {character.fate_points} (Refresh: {character.refresh})")
 
 
+def command_index(phase, *, awakening=False, live=False):
+    """Keep the index short. HELP has the longer examples."""
+    rows = [("Help", "COMMANDS HELP HINT")]
+    if phase == "prologue":
+        rows.append(("Start", "BOND LOOK SKIP" if awakening else "OPEN EYES LOOK SKIP"))
+        if not awakening:
+            rows.extend([
+                ("You", "STEWARD EXPLORER DESCRIBE SELF SWITCH STATUS"),
+                ("Here", "GO CHECK MAP IH SCAVENGE TAKE INVENTORY"),
+                ("Boost", "ASPECTS INVOKE"),
+            ])
+    else:
+        rows.extend([
+            ("You", "STEWARD EXPLORER DESCRIBE SELF SWITCH STATUS"),
+            ("Look", "LOOK IH CHECK PROBE SURVEY MAP QUESTS"),
+            ("Go", "GO ZONES SEEK RETREAT"),
+            ("Talk", "GREET SAY RECRUIT GIVE REQUEST"),
+            ("Pack", "INVENTORY TAKE DROP WEAR REMOVE USE EAT"),
+            ("Find", "SCAVENGE FISH STOCK FEED KEEP"),
+            ("Fight", "ATTACK DEFEND EXPLOIT CONCEDE HEAL"),
+            ("Boost", "ASPECTS INVOKE"),
+            ("Home", "BUILD UPGRADE FIX GRAFT SETTLE ASSIGN ORGANIZE TASKS"),
+            ("Make", "CRAFT RECIPES PROCESS QUEUE UNQUEUE STORE"),
+            ("Grow", "PLANT TEND HARVEST UPROOT SELECT CLONE CROSS-POLLINATE"),
+            ("Seeds", "BANK WITHDRAW"),
+            ("Lights", "PLACE BEACON · RECLAIM BEACON"),
+            ("Time", "REST DONE"),
+        ])
+    if live:
+        rows.append(("Leave", "LEAVE (the host saves each turn)"))
+    else:
+        rows.append(("Play", "SAVE QUIT" if awakening else "PLAYERS PASS SAVE QUIT"))
+    for label, words in rows:
+        prose(f"{BRIGHT_CYAN}{label} ·{RESET} {words}")
+
+
 def display_help(phase, seed_name="Tuft", live=False):
     """Display available commands for current phase.
 
-    In live play (each person on their own terminal) PLAYERS and PASS are for
-    sharing one screen, so their wording changes, and HELP adds LEAVE plus how
-    to join a free seat. SWITCH stays the way to pick a role.
+    In live play each person has their own terminal, so PLAYERS and PASS do not
+    apply, the host saves, and HELP adds LEAVE and how to join. The opening is
+    played in the host's window, so it keeps the shared wording.
     """
+    live = live and phase != "prologue"
     header("Available Commands")
     general = [
         ("LOOK [thing]", "Look around or look at one thing"),
@@ -437,16 +551,15 @@ def display_help(phase, seed_name="Tuft", live=False):
         ("INVENTORY", "See what you carry"),
         ("STATUS", "Show your character sheet"),
         ("MAP [zone/ALL]", "Show the zone map"),
-        ("SWITCH STEWARD", "Take the steward's role at your seat." if live
-         else "Work at home. You can play both roles alone."),
-        ("SWITCH EXPLORER", "Take the explorer's role at your seat." if live
-         else "Go on trips. You can play both roles alone."),
-        ("PLAYERS <1-4>", "One-screen play: set the group size." if live
+        ("SWITCH STEWARD", "Work at home. You can play both roles alone."),
+        ("SWITCH EXPLORER", "Go on trips. You keep your turn."),
+        ("PLAYERS <1-4>", "For shared screens only." if live
          else "Share one screen. PLAYERS 1 for solo play."),
-        ("PASS [number]", "One-screen play: pass the turn." if live
+        ("PASS [number]", "For shared screens only." if live
          else "Share a screen? Pass the turn. Keep the role."),
-        ("SAVE", "Save the game"),
-        ("QUIT", "Save and exit"),
+        ("SAVE", "The host saves each full turn." if live else "Save the game"),
+        ("QUIT", "Leave your seat." if live else "Save and exit"),
+        ("COMMANDS", "See a short list by task"),
         ("HELP", "Show this help"),
         ("HINT", "Ask for a clue"),
     ]
@@ -461,6 +574,8 @@ def display_help(phase, seed_name="Tuft", live=False):
 
     exploration = [
         ("SCAVENGE", "Look for things you can use"),
+        ("FISH [STOCK]", "Fish for food, or catch a live pair in wild water."),
+        ("STOCK POND", "Let a live pair go in your fish pond."),
         ("PROBE <thing>", "Examine a discovered artifact or item"),
         ("SEEK [aspect]", "A beacon trip costs 1 mote each way." if phase == "steward"
          else "It costs 1 mote to go. Home is free."),
@@ -496,6 +611,7 @@ def display_help(phase, seed_name="Tuft", live=False):
     ]
     settlement = [
         ("BUILD <structure>", "Build a skerry structure"),
+        ("GRAFT [land]", "See found lands and the motes needed to join them."),
         ("SETTLE <name> [IN room]", "Stay on the skerry. Add a room for a bed and a job."),
         ("ASSIGN <npc> <task>", "Assign an NPC to a task"),
         ("ORGANIZE", "See who does each job"),
@@ -506,7 +622,7 @@ def display_help(phase, seed_name="Tuft", live=False):
     ]
     farming = [
         ("PLANT <specimen> [plot]", "Plant a specimen in a garden plot"),
-        ("HARVEST [plot]", "Harvest ready crops"),
+        ("HARVEST [name or number]", "Pick one crop. HARVEST picks all ripe crops."),
         ("TEND <plot>", "Check a crop for free"),
         ("TEND <plot> WITH MOTE", "Spend 1 mote for up to 3 more growth points. Once a day."),
         ("SURVEY", "View all garden plots and growth"),
@@ -540,7 +656,8 @@ def display_help(phase, seed_name="Tuft", live=False):
         print(f"  {BOLD}{'Playing apart?':^40}{RESET}")
         print("  Each friend uses their own screen and keeps their own role.")
         print("  LEAVE            Leave your seat. A friend can take it.")
-        print("  Take a free seat: join, pick your seat, then enter the code.")
+        print("  To take a free seat, run python3 live.py join.")
+        print("  Type your player number first. Then type the code.")
 
 
 def title_screen():

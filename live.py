@@ -28,6 +28,13 @@ class LiveGame(Game):
         super()._transition_to_day1()
         self.running = False
 
+    def _show_save_retry(self):
+        if self.state["current_phase"] == "prologue":
+            super()._show_save_retry()
+        else:
+            # The host has no prompt now. Each move from a seat saves the world.
+            display.info("You can still play. The next move will try to save again.")
+
     def run(self):
         if self.state["current_phase"] == "prologue":
             super().run()
@@ -101,6 +108,11 @@ class LiveGame(Game):
 
     def unresolved(self):
         return self.in_recruit or self.in_social_encounter or getattr(self, "_overflow_confirmed", None)
+
+    def cmd_commands(self, args):
+        if self.state["current_phase"] == "prologue":
+            return super().cmd_commands(args)
+        display.command_index(self.state["current_phase"], live=True)
 
     def act(self, raw):
         cmd, args = parser.parse(raw)
@@ -195,6 +207,10 @@ class Session:
         # Discard the candidate on failure. Never acknowledge a partial write.
         game = copy.deepcopy(self.game)
         game.focus(self.role(seat))
+        if (getattr(game, "_sky_seat", None) != seat
+                or parser.parse(raw) not in (("seek", ["farther", "yes"]), ("seek", ["further", "yes"]))):
+            game._sky_warning = None
+        game._sky_seat = seat
         with redirect_stdout(io.StringIO()) as out:
             game.act(raw)
             if game.state["current_phase"] == "steward":

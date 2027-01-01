@@ -17,6 +17,8 @@ from engine import parser, save
 
 class OvernightReportTests(unittest.TestCase):
     def setUp(self):
+        from test_first_rooms import fixed_sky
+        fixed_sky(self)
         self.addCleanup(random.setstate, random.getstate())
         random.seed(17)
         tmp = tempfile.TemporaryDirectory()

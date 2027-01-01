@@ -2,7 +2,7 @@
 
 import random
 
-from engine import display, dice, aspects, map_renderer, farming, masterwork
+from engine import erosion, display, dice, aspects, map_renderer, farming, masterwork
 from engine.aspects import normalize_aspect
 
 
@@ -51,6 +51,18 @@ class ExamineMixin:
             unit = "mote" if motes == 1 else "motes"
             display.info(f"  Worth {motes} {unit} to {self.seed_name}.")
 
+    def cmd_steward(self, args):
+        from engine import heroes
+        heroes.customize(self, "steward", args)
+
+    def cmd_explorer(self, args):
+        from engine import heroes
+        heroes.customize(self, "explorer", args)
+
+    def cmd_describe(self, args):
+        from engine import heroes
+        heroes.describe_self(self, args[1:])
+
     def cmd_look(self, args):
         room = self.current_room()
         if not room:
@@ -59,6 +71,20 @@ class ExamineMixin:
 
         if not args:
             display.display_room(room, self.game_context())
+            if self.state["current_phase"] == "prologue":
+                from engine import tutorial
+                if self.state.get("tutorial_step") == "handoff":
+                    tutorial.show_handoff(self)
+                elif self.state.get("bonded_with_seed") and not self.state.get("aspects_seen"):
+                    self.state["aspects_seen"] = True
+                    print()
+                    display.narrate("Aspects are traits of a place or a person.")
+                    display.narrate("ASPECTS lists them. INVOKE one for 1 fate point.")
+                    display.narrate("Your next roll gets +2 for a skill on its list, or +1 for others.")
+                    display.narrate("No list? Any skill gets +2.")
+                    from engine import heroes
+                    print()
+                    heroes.first_sight(self)
             return
 
         self._examine_target(" ".join(args))
@@ -81,16 +107,20 @@ class ExamineMixin:
         if self._inspect_scenery(room, target):
             return
 
+        from engine import heroes
         # Examine self
         if target in ("self", "me", "myself"):
             char = self.current_character()
             display.display_self(char, self.items_db, self.artifacts_db)
+            heroes.describe(self, "explorer" if char is self.explorer else "steward")
             return
 
         # Look at NPC
         npc_id, npc = self._find_entity(room.npcs, target, self.npcs_db)
         if npc:
             display.header(npc["name"])
+            if npc_id == "sevarik":
+                heroes.describe(self, "explorer")
             raw_hc = npc.get("aspects", {}).get("high_concept", "")
             hc_text, _ = normalize_aspect(raw_hc) if raw_hc else ("", [])
             display.narrate(f"  {hc_text}")
@@ -104,6 +134,7 @@ class ExamineMixin:
         agent_id, agent = self._find_agent_in_room(target, room.id)
         if agent:
             display.header(agent["name"])
+            heroes.describe(self, agent["role"])
             display.narrate(f"  {agent['name']} — the {agent['role']}. {self.seed_name}'s tendril")
             display.narrate(f"  around them is dim but present, waiting.")
             return
@@ -499,8 +530,9 @@ class ExamineMixin:
                     else:
                         print(f"    {display.DIM}Working:   —{display.RESET}")
                 elif room.id == "skerry_landing":
-                    node_count = sum(1 for dest in room.exits.values()
-                                     if not dest.startswith("skerry_"))
+                    from engine import horizon
+                    node_count = sum(t.zone in horizon.nearby(self.state)
+                                     for t in self._get_void_crossings(room).values())
                     print(f"    {display.DIM}{node_count} node{'s' if node_count != 1 else ''} within sensing distance{display.RESET}")
                 else:
                     print(f"    {display.DIM}—{display.RESET}")
@@ -532,6 +564,7 @@ class ExamineMixin:
                 for zone_id, room_id in beacons.items():
                     zone_name = self._get_zone_display_name(zone_id)
                     print(f"  {display.BRIGHT_CYAN}\u25c6{display.RESET} {zone_name}")
+                    display.info(erosion.warning(self.state["zones"][zone_id]))
             else:
                 print(f"  {display.DIM}No beacons placed.{display.RESET}")
             print()
@@ -741,7 +774,7 @@ class ExamineMixin:
             room = self.current_room()
             beacons = self.state.get("beacons", {})
             in_junkyard = room and room.id == "skerry_junkyard"
-            in_beaconed = room and room.zone in beacons
+            in_beaconed = room and (room.zone in beacons or room.zone in self.state.get("grafted_zones", {}))
             if not in_junkyard and not in_beaconed:
                 self._wrong_phase_narrate("explorer", "scavenge")
                 return
@@ -764,10 +797,14 @@ class ExamineMixin:
 
         char = self.current_character()
         invoke_bonus = self._consume_invoke_bonus(skill="Investigate")
-        skill_val = char.get_skill("Investigate") + invoke_bonus
+        # A sorted yard helps whoever searches it, not only people with a job there
+        yard_bonus = room.salvage_level
+        skill_val = char.get_skill("Investigate") + invoke_bonus + yard_bonus
         total, shifts, dice_result = dice.skill_check(skill_val, difficulty)
 
         label = f"Investigate+{invoke_bonus}" if invoke_bonus else "Investigate"
+        if yard_bonus:
+            display.info(f"  The sorted scrap helps you search. (+{yard_bonus})")
         if times_searched > 0:
             display.info(f"  You've searched here {times_searched} time{'s' if times_searched != 1 else ''} before. (DC {difficulty})")
         print(f"  Investigate: {dice.roll_description(dice_result, skill_val, label)} vs DC {difficulty}")
@@ -819,6 +856,7 @@ class ExamineMixin:
 
         # Also check for undiscovered artifacts while searching
         self._scavenge_artifact_check(room, char)
+        erosion.work(self, room)
 
     def cmd_investigate(self, args):
         """INVESTIGATE — alias for SCAVENGE."""
@@ -859,10 +897,18 @@ class ExamineMixin:
                 self.state.get("zones", {}), self.rooms, current_id)
             for line in lines:
                 print(line)
+            for key, link in self.state.get("grafted_zones", {}).items():
+                name = self.state["zones"][key]["name"]
+                anchor = self.rooms[link["anchor"]].name
+                print(f"  {name}: inside the bubble, {link['direction']} of {anchor}.")
             return
 
         if args:
-            zone_id = map_renderer.resolve_zone_name(args[0])
+            query = " ".join(args).lower()
+            zone_id = next((key for key, z in self.state["zones"].items()
+                            if z.get("grid") and query in (key, z["name"].lower(),
+                                                           z["name"].lower().removeprefix("the "))),
+                           map_renderer.resolve_zone_name(args[0]))
             if not zone_id:
                 display.error(f"Unknown zone: '{args[0]}'. Try: skerry, debris, coral, wreck, verdant, steps")
                 return
@@ -873,7 +919,7 @@ class ExamineMixin:
                     if r.id.startswith("skerry_")
                 )
             else:
-                layout = map_renderer.ZONE_LAYOUTS.get(zone_id, {})
+                layout = map_renderer.zone_layouts(self.state["zones"]).get(zone_id, {})
                 discovered = any(
                     self.rooms.get(rid) and self.rooms[rid].discovered
                     for _, _, rid in layout.get("grid", [])
@@ -881,16 +927,16 @@ class ExamineMixin:
             if not discovered:
                 display.error(f"You haven't discovered anything in that zone yet.")
                 return
-            lines = map_renderer.render_zone_map(zone_id, self.rooms, current_id)
+            lines = map_renderer.render_zone_map(zone_id, self.rooms, current_id, self.state["zones"])
             for line in lines:
                 print(line)
             return
 
         # Default: show current zone
         if current_id:
-            zone_id = map_renderer.get_zone_for_room(current_id)
+            zone_id = current.zone
             if zone_id:
-                lines = map_renderer.render_zone_map(zone_id, self.rooms, current_id)
+                lines = map_renderer.render_zone_map(zone_id, self.rooms, current_id, self.state["zones"])
                 for line in lines:
                     print(line)
                 return
@@ -899,12 +945,9 @@ class ExamineMixin:
 
     def cmd_quests(self, args):
         from engine.quest import get_quest_display
+        from engine import mysteries
         quests = self.state.get("quests", {})
-        if not quests:
-            display.info("  You haven't learned of any quests yet.")
-            return
-
-        shown = False
+        shown = mysteries.journal(self)
         for quest_id, quest_state in quests.items():
             info = get_quest_display(quest_id, quest_state)
             if not info:
@@ -931,9 +974,17 @@ class ExamineMixin:
         """ASPECTS — Show all invokable aspects, with used ones dimmed."""
         self.cmd_invoke([])
 
+    def cmd_commands(self, args):
+        display.command_index(self.state["current_phase"],
+                              awakening=self.state["current_phase"] == "prologue"
+                              and self.state.get("tutorial_step") == "awakening"
+                              and not self.state.get("tutorial_complete"))
+
     def cmd_help(self, args):
         if self.state["current_phase"] == "steward" and self._house_waits():
             display.info("PLANT HOUSE BY SHELTER or PLANT HOUSE BY GARDEN. It stays there for good.")
 
         display.display_help(self.state["current_phase"], seed_name=self.seed_name,
                              live=self.is_live)
+        from engine import heroes
+        heroes.how_to_change()

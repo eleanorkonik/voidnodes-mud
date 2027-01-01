@@ -1,0 +1,200 @@
+{
+  "id": "drowned_bell",
+  "name": "Drowned Bell",
+  "trail": "Water worlds",
+  "biome": "freshwater lake",
+  "landing_clue": "A drowned bell hangs in a clear blue lake.",
+  "aspect": {
+    "text": "Drowned Bell",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "drowned_bell_dock",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "wire",
+    "rope",
+    "metal_scraps"
+  ],
+  "graft": {
+    "cost": 40,
+    "habitat": "freshwater",
+    "needs_pond": true
+  },
+  "grid": [
+    [
+      2,
+      1,
+      "drowned_bell_dock"
+    ],
+    [
+      1,
+      1,
+      "drowned_bell_cabin"
+    ],
+    [
+      1,
+      0,
+      "drowned_bell_wheel"
+    ],
+    [
+      1,
+      2,
+      "drowned_bell_glass"
+    ],
+    [
+      0,
+      1,
+      "drowned_bell_shelf"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "drowned_bell_dock",
+      "name": "The Cut Dock",
+      "description": "A strip of lake hangs in the dark. Its blue edge ends in still drops. Small fish dart by a rod and net. A glass bell sits under the water to the north.",
+      "exits": {
+        "south": "skerry_landing",
+        "north": "drowned_bell_cabin"
+      },
+      "resources": {
+        "fish_water": "wild"
+      }
+    },
+    {
+      "id": "drowned_bell_cabin",
+      "name": "The Glass Bell",
+      "description": "You step into a pocket of dry air. Fish swim over the glass roof. A rope holds the bell in place. A wheel room lies west. A lamp glows east.",
+      "exits": {
+        "south": "drowned_bell_dock",
+        "west": "drowned_bell_wheel",
+        "east": "drowned_bell_glass"
+      },
+      "locked_exits": {
+        "north": {
+          "target": "drowned_bell_shelf",
+          "condition": "solved:drowned_bell",
+          "locked_desc": "The bell cannot move to the deep shelf yet."
+        }
+      }
+    },
+    {
+      "id": "drowned_bell_wheel",
+      "name": "The Wheel Room",
+      "description": "A wheel strains. A torn net wraps its shaft. A bare rope runs free by the wheel. The cabin lies east.",
+      "exits": {
+        "east": "drowned_bell_cabin"
+      },
+      "items": [
+        "rope"
+      ]
+    },
+    {
+      "id": "drowned_bell_glass",
+      "name": "The Lamp Glass",
+      "description": "White light flashes. Fish dart away. A thin blue glass slides over the lamp. In the soft glow, the fish turn back. The cabin lies west.",
+      "exits": {
+        "west": "drowned_bell_cabin"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "drowned_bell_shelf",
+      "name": "The Deep Shelf",
+      "description": "The bell rests by a deep ledge. Long fish weave through green weeds. A rod and a net sit in a dry nook. Blue light spills down. Go south to the cabin.",
+      "exits": {
+        "south": "drowned_bell_cabin"
+      },
+      "resources": {
+        "fish_water": "wild"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Down in the Blue",
+    "steps": [
+      {
+        "room": "drowned_bell_cabin",
+        "question": "What holds the lift wheel?",
+        "prompt": "The glass bell shakes, but it will not move. A deck hand taps the lift wheel and calls to you. What has caught it?",
+        "details": {
+          "wheel": "The wheel turns a bit, then stops hard.",
+          "rope": "The lift rope is straight and free.",
+          "net": "Stray strands trail from the wheel room."
+        },
+        "answers": [
+          "net",
+          "torn net",
+          "cut net",
+          "free net",
+          "point at net",
+          "clear net"
+        ],
+        "misses": [
+          "rope",
+          "bell",
+          "wheel",
+          "lamp",
+          "push wheel"
+        ],
+        "miss_text": "The rope slides free. The wheel still strains against something else.",
+        "hint": "Look in the wheel room west. What is wound on the shaft?",
+        "success": "The deck hand lifts the torn net clear. The wheel turns. The bell slides down a little."
+      },
+      {
+        "room": "drowned_bell_cabin",
+        "question": "What will draw the fish back?",
+        "prompt": "At the deep shelf, the lamp flares. Fish flee the glass. The deck hand wants the fish to come close. What should cover the lamp?",
+        "details": {
+          "lamp": "The lamp burns bright white.",
+          "fish": "They hide when the light flares.",
+          "glass": "A pane of blue glass can slide in front of the lamp."
+        },
+        "answers": [
+          "blue",
+          "blue glass",
+          "glass",
+          "blue pane",
+          "cover lamp with blue glass",
+          "slide blue glass",
+          "point at blue glass"
+        ],
+        "misses": [
+          "white",
+          "more light",
+          "white light",
+          "bright light",
+          "lamp"
+        ],
+        "miss_text": "The lamp flares again. The fish slip back into the dark.",
+        "hint": "Look at the fish by the east window. Which light do they like?",
+        "success": "The deck hand slides the blue pane in. A school of fish glides to the window. The bell settles by the deep shelf."
+      }
+    ],
+    "after": "The lift runs and the lamp glows blue. The fish come near."
+  },
+  "artifact": {
+    "id": "drowned_bell_deep_line_guide",
+    "name": "Deep Line Guide",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "drowned_bell_shelf"
+    },
+    "description": "This guide keeps a line from pulling too hard. Keep it for +1 on your first fishing roll each day. Or feed it for 19 motes.",
+    "hint_sensory": "a line guide shaped like a small brass ring",
+    "notice_dc": -10,
+    "discovery_text": "A deck hand points at a small brass ring on the dry rail.",
+    "daily_bonus": {
+      "action": "fish",
+      "text": "The deep line guide keeps the pull steady."
+    },
+    "keep_effect": "The guide rests by the pad. It helps the first fishing roll each day.",
+    "mote_value": 19,
+    "feed_effect": "Roots pull a silver line through the ring. A clear lake shines in the seed. +19 motes."
+  }
+}

@@ -54,6 +54,11 @@ def seed_name_taken(name):
                for _, meta in list_saves())
 
 
+def _write_state(file, state):
+    # A live turn waits for the whole world. Encode once, then write once.
+    file.write(json.dumps(state, separators=(",", ":")))
+
+
 def save_game(state, *, slot_name=None):
     """New worlds use the seed name. Loaded worlds keep the selected slot."""
     ensure_save_dir()
@@ -61,10 +66,10 @@ def save_game(state, *, slot_name=None):
     slot = slot_name or _slot_name_for(seed_name)
     filepath = SAVE_DIR / f"{slot}.json"
     # A failed write must leave the last playable save intact.
-    temp = tempfile.NamedTemporaryFile(dir=SAVE_DIR, mode="w", delete=False)
+    temp = tempfile.NamedTemporaryFile(dir=SAVE_DIR, mode="w", encoding="utf-8", delete=False)
     try:
         with temp:
-            json.dump(state, temp, indent=2)
+            _write_state(temp, state)
         os.replace(temp.name, filepath)
     finally:
         Path(temp.name).unlink(missing_ok=True)
@@ -81,6 +86,9 @@ def load_game(slot_name):
     if not isinstance(state, dict):
         raise ValueError("Missing world")
     _migrate_state(state)
+    _add_zones(state)
+    from engine import horizon
+    horizon.prepare(state)
     return state
 
 
@@ -297,6 +305,17 @@ def _migrate_state(state):
     for recipe_id in ("basic_tools", "bandages", "vine_rope"):
         if recipe_id not in state.get("discovered_recipes", []):
             state.setdefault("discovered_recipes", []).append(recipe_id)
+    # Add the fishing basics without replacing old fish stocks or room links.
+    stock_items = load_data_file("items.json")
+    for item_id in ("live_fish_pair", "fresh_fish", "fish_meal"):
+        state.setdefault("items_db", {}).setdefault(item_id, stock_items[item_id])
+    state["recipes"].setdefault("fish_meal", load_data_file("recipes.json")["fish_meal"])
+    if "fish_meal" not in state.setdefault("discovered_recipes", []):
+        state["discovered_recipes"].append("fish_meal")
+    skerry = state["skerry"]
+    if not any(r["id"] == "skerry_pond" for r in skerry.get("rooms", []) + skerry.get("expandable_rooms", [])):
+        pond = next(r for r in load_data_file("skerry.json")["expandable_rooms"] if r["id"] == "skerry_pond")
+        skerry.setdefault("expandable_rooms", []).append(pond)
     # Farming system fields
     skerry_state = state.get("skerry", {})
     skerry_state.setdefault("food_stores", [])
@@ -361,8 +380,9 @@ def _migrate_state(state):
         defaults = _room_defaults.get(rid, {})
         for key, val in defaults.items():
             tmpl.setdefault(key, val)
-    # Beacons
+    # Beacons and any permanent habitat joins survive the old-save migration.
     state.setdefault("beacons", {})
+    state.setdefault("grafted_zones", {})
     # Workshop queue
     state.setdefault("workshop_queue", [])
     # Pending steward reports from day transitions triggered outside steward phase
@@ -424,7 +444,7 @@ def delete_save(slot_name):
 def load_data_file(filename):
     """Load a data file from the data/ directory."""
     filepath = DATA_DIR / filename
-    with open(filepath) as f:
+    with open(filepath, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -438,6 +458,15 @@ def _load_zones():
         zone_id = zone_data["id"]
         zones[zone_id] = zone_data
     return zones
+
+
+def _add_zones(state):
+    from engine.zones import install
+    install(state, DATA_DIR / "zones" / "added")
+    for key, story in load_data_file("old_zone_stories.json").items():
+        zone = state["zones"].get(key)
+        if zone and all(step["room"] in {r["id"] for r in zone["rooms"]} for step in story["steps"]):
+            zone.setdefault("mystery", story)
 
 
 def _spawn_zone_npcs(zones, npcs, all_rooms):
@@ -548,7 +577,7 @@ def new_game_state():
         "artifacts_status": {},  # tracks discovered/kept/fed
         "event_log": [{"day": 1, "phase": "prologue", "type": "game_start", "actor": "miria",
                        "location": "skerry_central", "comic_weight": 5,
-                       "details": "Arrived at the skerry, a tiny island of solid ground in the endless void."}],
+                       "details": "Arrived at the skerry, a patch of solid ground in the endless void."}],
         "extractions": 0,
         "explorer_location": "skerry_shelter",
         "steward_location": "skerry_junkyard",
@@ -560,9 +589,12 @@ def new_game_state():
         "steward_name": "Miria",
         "world_seed_name": seed_name,
         "recruited_npcs": [],
-        "discovered_recipes": ["rope", "torch", "basic_tools", "bandages", "vine_rope"],  # Start knowing basic recipes
+        "discovered_recipes": ["rope", "torch", "basic_tools", "bandages", "vine_rope", "fish_meal"],  # Start knowing basic recipes
         "zones_cleared": 0,
         "consequence_meta": {},  # {char_sev_idx: {taken_at: N, cure: item_id}}
         "beacons": {},  # {zone_id: entry_room_id}
     }
+    _add_zones(state)
+    from engine import horizon
+    horizon.prepare(state)
     return state

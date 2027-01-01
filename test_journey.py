@@ -28,6 +28,8 @@ from engine import parser, save, recruit
 
 class RescueLoopTests(unittest.TestCase):
     def setUp(self):
+        from test_first_rooms import fixed_sky
+        fixed_sky(self)
         # Deterministic across runs and machines; restore the caller's state.
         self.addCleanup(random.setstate, random.getstate())
         tmp = tempfile.TemporaryDirectory()

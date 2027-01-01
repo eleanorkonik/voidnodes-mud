@@ -1,0 +1,115 @@
+{
+  "id": "night_fold",
+  "name": "Night Fold",
+  "biome": "grassland",
+  "graft": {"cost": 40, "habitat": "grassland"},
+  "aspect": {
+    "text": "Night Fold",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "landing_clue": "A night fold drifts by. The grass shines. The flock eats the light.",
+  "difficulty": "easy",
+  "entry_room": "night_fold_stile",
+  "scavenge_pool": [
+    "crystal_shards",
+    "plant_fiber",
+    "hide"
+  ],
+  "grid": [
+    [
+      1,
+      1,
+      "night_fold_stile"
+    ],
+    [
+      1,
+      0,
+      "night_fold_mill"
+    ],
+    [
+      0,
+      1,
+      "night_fold_pen"
+    ],
+    [
+      0,
+      2,
+      "night_fold_loom"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "night_fold_stile",
+      "name": "The Last Fence",
+      "description": "A fence cuts through the stars. Grass rasps like a file. A path runs west to a mill. A lamb cries up north.",
+      "exits": {
+        "south": "skerry_landing",
+        "west": "night_fold_mill",
+        "north": "night_fold_pen"
+      },
+      "items": []
+    },
+    {
+      "id": "night_fold_mill",
+      "name": "The Grit Mill",
+      "description": "The wheel turns in thin air. Glass dust coats the grass. A row of worn sheep teeth lies by the east door.",
+      "exits": {
+        "east": "night_fold_stile"
+      },
+      "items": [
+        "crystal_shards"
+      ]
+    },
+    {
+      "id": "night_fold_pen",
+      "name": "The Lamb Pen",
+      "description": "A black lamb noses a dish of milk. It licks the grit off the rim. Its dam grips the east gate in her teeth. The fence lies south.",
+      "exits": {
+        "south": "night_fold_stile"
+      },
+      "items": [],
+      "locked_exits": {
+        "east": {
+          "target": "night_fold_loom",
+          "condition": "carry:crystal_shards",
+          "locked_desc": "The lamb licks your boot for grit. Its dam holds fast.",
+          "open_text": "A few grains rub off the shards. The lamb laps up the milk. Its dam lets go."
+        }
+      }
+    },
+    {
+      "id": "night_fold_loom",
+      "name": "A Loom of Horn",
+      "description": "A thread runs from a tuft of wool to the loom. It shines when you shut your eyes. The gate lies west.",
+      "exits": {
+        "west": "night_fold_pen"
+      },
+      "items": [
+        "plant_fiber"
+      ]
+    }
+  ],
+  "artifact": {
+    "id": "night_fold_silk",
+    "name": "Night Silk",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "night_fold_loom"
+    },
+    "notice_dc": -10,
+    "description": "A knot in the silk holds a small patch of night. Keep it to help you craft. Or feed it for 18 motes.",
+    "discovery_text": "You spot the night silk. A knot in the silk holds a small patch of night.",
+    "hint_sensory": "night silk",
+    "mote_value": 18,
+    "feed_effect": "The sun sets in each leaf, one by one. +18 motes.",
+    "keep_effect": "The silk winds round your tools. Your first craft roll at home gets +1 each day.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "The silk pulls the seam tight."
+    }
+  }
+}

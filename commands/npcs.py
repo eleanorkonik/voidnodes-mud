@@ -144,7 +144,7 @@ class NpcsMixin:
 
         # Allow info commands during encounters
         if cmd in ("stat", "stats", "status"):
-            self.cmd_stat([])
+            self.cmd_status([])
             return
         if cmd.startswith("probe ") or cmd.startswith("check "):
             parts = cmd.split(None, 1)
@@ -749,6 +749,10 @@ class NpcsMixin:
         for npc_id in self.state.get("recruited_npcs", []):
             npc = self.npcs_db.get(npc_id, {})
             if npc.get("following"):
+                # Someone who set out from home may still be listed there.
+                old_room = self.rooms.get(npc.get("location"))
+                if old_room:
+                    old_room.remove_npc(npc_id)
                 npc["location"] = target_room_id
 
     def _followers_to_skerry(self):
@@ -883,6 +887,8 @@ class NpcsMixin:
         print()
         invoke_bonus = self._consume_invoke_bonus(skill="Lore")
         effective_lore = treater_lore + invoke_bonus
+        # A kept medicine find only helps a real treatment at home.
+        effective_lore += self._home_bonus("heal")
 
         # Apothecary room bonus
         room = self.current_room()

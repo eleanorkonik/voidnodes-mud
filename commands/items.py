@@ -1,6 +1,6 @@
 """Items domain — take, drop, wear, remove, use, give, inventory."""
 
-from engine import display, dice, masterwork
+from engine import erosion, display, dice, masterwork
 from models.character import BODY_SLOTS
 
 STACK_SIZE = 5
@@ -30,6 +30,39 @@ def _display_item_counts(item_ids, items_db, specimens_db=None, artifacts_db=Non
 
 class ItemsMixin:
     """Mixin providing item manipulation commands for the Game class."""
+
+    def _match_item(self, ids, target):
+        """Keep the usual shortcuts but prefer a full name, e.g. Bone over Bone Needles."""
+        if target.startswith("plain "):
+            ids = [i for i in ids if not masterwork.is_masterwork(i)]
+            target = target[6:]
+        elif target.startswith("✦ "):
+            target = "masterwork " + target[2:]
+
+        name = target.removeprefix("masterwork ")
+        exact = {key for key, data in self.items_db.items()
+                 if name in (key, data["name"].lower())}
+        if exact:
+            # A request for an absent Bone must not spend Bone Needles.
+            ids = [i for i in ids if masterwork.base_id(i) in exact]
+        return self._find_entity(ids, target, self.items_db)
+
+    def _choose_item(self, ids, target, on=None):
+        """Return (id, data) or (None, None) for normal fallback. None means stop and ask."""
+        item_id, item = self._match_item(ids, target)
+        if item:
+            # Identical copies are interchangeable. The two grades are not.
+            other = (masterwork.base_id(item_id) if masterwork.is_masterwork(item_id)
+                     else masterwork.masterwork_id(item_id))
+            if other in ids and self._match_item([other], target)[1]:
+                name = item["name"].upper()
+                if on:  # TIE ROPE is shorthand. Show both complete USE commands.
+                    display.info(f"Which one? Try USE PLAIN {name} ON {on.upper()} "
+                                 f"or USE MASTERWORK {name} ON {on.upper()}.")
+                else:
+                    display.info(f"Which one? Try PLAIN {name} or MASTERWORK {name} in your command.")
+                return None
+        return item_id, item
 
     def cmd_inventory(self, args):
         char = self.current_character()
@@ -68,6 +101,14 @@ class ItemsMixin:
         return True
 
     def cmd_take(self, args):
+        room = self.current_room()
+        pack = self.current_character().inventory
+        before = len(pack)
+        self._take_items(args)
+        if len(pack) > before:
+            erosion.work(self, room)
+
+    def _take_items(self, args):
         if not args:
             display.error("Take what?")
             return
@@ -184,7 +225,11 @@ class ItemsMixin:
                 display.success(f"You pick up {spec['name']}. (specimen)")
                 return
 
-        item_id, item = self._find_entity(list(room.items), target, self.items_db)
+        choice = self._choose_item(room.items, target)
+        if choice is None:
+            self._overflow_confirmed = None
+            return
+        item_id, item = choice
         if item:
             if item.get("type") == "fixture":
                 display.narrate(f"The {item.get('name', item_id)} is built into the room. Try PROBE to examine it, or USE an item on it.")
@@ -211,12 +256,12 @@ class ItemsMixin:
         for feature in room.features:
             keywords = feature.get("keywords", [])
             if target in feature.get("name", "").lower() or target in keywords:
-                display.narrate(f"The {feature['name']} is part of the room. Try PROBE to examine it.")
+                display.narrate(f"That's part of the room. Try LOOK AT {feature['name'].upper()} instead.")
                 return
 
         # Check if the player already has it
         char = self.current_character()
-        _, held_item = self._find_entity(char.inventory, target, self.items_db)
+        _, held_item = self._match_item(char.inventory, target)
         _, held_art = self._find_entity(char.inventory, target, self.artifacts_db)
         _, held_spec = self._find_entity(char.inventory, target, self.specimens_db)
         if held_item or held_art or held_spec:
@@ -296,7 +341,10 @@ class ItemsMixin:
             return
 
         # Drop specific item
-        item_id, item = self._find_entity(char.inventory, target, self.items_db)
+        choice = self._choose_item(char.inventory, target)
+        if choice is None:
+            return
+        item_id, item = choice
         if item:
             char.remove_from_inventory(item_id)
             room.add_item(item_id)
@@ -359,7 +407,10 @@ class ItemsMixin:
             self._try_wear(char, art_id, art)
             return
 
-        item_id, item = self._find_entity(char.inventory, target, self.items_db)
+        choice = self._choose_item(char.inventory, target)
+        if choice is None:
+            return
+        item_id, item = choice
         if item:
             self._try_wear(char, item_id, item)
             return
@@ -394,7 +445,10 @@ class ItemsMixin:
                 display.success(f"You take off the {art['name']}.")
                 return
 
-        item_id, item = self._find_entity(worn_ids, target, self.items_db)
+        choice = self._choose_item(worn_ids, target)
+        if choice is None:
+            return
+        item_id, item = choice
         if item:
             slot = char.find_worn_by_item(item_id)
             if slot:
@@ -445,7 +499,10 @@ class ItemsMixin:
         # Targeted use — quest interactions (USE RESIN ON ROOTS, etc.)
         from engine.quest import handle_quest_use
         if use_target and room:
-            item_id_q, item_q = self._find_entity(char.inventory, item_part, self.items_db)
+            choice = self._choose_item(char.inventory, item_part, on=use_target)
+            if choice is None:
+                return
+            item_id_q, item_q = choice
             if item_id_q:
                 if masterwork.base_id(item_id_q) == "rope" and self._salt_pool(use_target, rope=item_id_q):
                     return
@@ -517,7 +574,10 @@ class ItemsMixin:
                 display.narrate(f"You hold the {art['name']}. It hums faintly.")
             return
 
-        item_id, item = self._find_entity(char.inventory, target, self.items_db)
+        choice = self._choose_item(char.inventory, target)
+        if choice is None:
+            return
+        item_id, item = choice
         if item:
             if item.get("special") == "restore_stress":
                 if not any(char.stress):
@@ -608,7 +668,9 @@ class ItemsMixin:
     def _give_to_seed(self, char, item_part):
         """Feed an item to the world seed for motes."""
         # Artifacts first — they have special feed effects
-        art_id, art = self._find_in_db(item_part, self.artifacts_db)
+        art_id, art, ambiguous = self._choose_artifact(item_part, char)
+        if ambiguous:
+            return
         if art and art_id in char.inventory:
             if self.current_room().zone != "skerry":
                 display.info("Bring it home first.")
@@ -637,13 +699,17 @@ class ItemsMixin:
             self._log_event("artifact_fed", comic_weight=5,
                             artifact_id=art_id, artifact_name=art["name"],
                             motes_gained=motes, total_motes=new_total)
+            display.show_maturity(self.seed, self.seed_name, motes)
             display.display_seed(self.seed.to_dict(), name=self.seed_name)
             return
 
         # Regular items (including masterwork) — check inventory + worn
         worn_ids = [wid for wid in char.worn.values() if wid]
         search_ids = list(char.inventory) + worn_ids
-        item_id, item = self._find_entity(search_ids, item_part, self.items_db)
+        choice = self._choose_item(search_ids, item_part)
+        if choice is None:
+            return
+        item_id, item = choice
         if item:
             motes = item.get("mote_value", 0)
             if motes <= 0:
@@ -668,6 +734,7 @@ class ItemsMixin:
                 display.success(f"\n  \u2727 {self.seed_name.upper()} GROWS STRONGER! \u2727")
                 display.seed_speak(self.seed.communicate(self.seed_name))
 
+            display.show_maturity(self.seed, self.seed_name, motes)
             display.display_seed(self.seed.to_dict(), name=self.seed_name)
             return
 
@@ -685,7 +752,10 @@ class ItemsMixin:
             return
 
         # Regular items (including masterwork) — transfer to NPC's room
-        item_id, item = self._find_entity(char.inventory, item_part, self.items_db)
+        choice = self._choose_item(char.inventory, item_part)
+        if choice is None:
+            return
+        item_id, item = choice
         if item:
             char.remove_from_inventory(item_id)
             # Place in NPC's current room (available for subtask use)
@@ -746,7 +816,10 @@ class ItemsMixin:
             display.success(f"You give the {art['name']} to {agent_data['name']}.")
             return
 
-        item_id, item = self._find_entity(char.inventory, item_part, self.items_db)
+        choice = self._choose_item(char.inventory, item_part)
+        if choice is None:
+            return
+        item_id, item = choice
         if not item:
             display.error(f"You don't have anything called '{item_part}'.")
             return
@@ -806,6 +879,8 @@ class ItemsMixin:
         Returns True if the item can be carried.
         allow_overflow=False skips the FP/skill check (used by TAKE ALL, SCAVENGE).
         """
+        if item_id != getattr(self, "_overflow_confirmed", None):
+            self._overflow_confirmed = None
         size = self._get_item_size(item_id)
         used = self._count_slots_used(char)
         capacity = self._get_effective_capacity(char)
@@ -1015,6 +1090,9 @@ class ItemsMixin:
             display.narrate("This zone hasn't been cleared yet.")
             return
 
+        if zone_id in self.state.get("grafted_zones", {}):
+            display.info("This land is joined to home. It needs no beacon.")
+            return
         if zone_id in self.state.get("beacons", {}):
             display.narrate("There's already a beacon here.")
             return
@@ -1030,6 +1108,7 @@ class ItemsMixin:
         display.narrate("You plant the Signal Beacon into the ground. It hums to life,")
         display.narrate("a steady pulse of light anchoring this place in the void.")
         display.success(f"Beacon placed at {room.name}. {self.steward_name} can now SEEK here.")
+        display.narrate(erosion.warning(zone_data))
         self._log_event("beacon_placed", comic_weight=2, zone=zone_id)
 
     def cmd_reclaim(self, args):

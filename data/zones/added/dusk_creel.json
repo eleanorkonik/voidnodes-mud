@@ -1,0 +1,909 @@
+{
+  "id": "dusk_creel",
+  "name": "Dusk Creel",
+  "trail": "Next door",
+  "biome": "freshwater lake",
+  "graft": {"cost": 40, "habitat": "freshwater lake", "needs_pond": true},
+  "landing_clue": "At Dusk Creel a raft of leeks puts down roots in the stars.",
+  "aspect": {"text": "Dusk Creel", "affinity": ["Notice"]},
+  "entry_room": "dusk_creel_heel",
+  "difficulty": "easy",
+  "scavenge_pool": ["plant_fiber", "rope", "bone_needles"],
+  "grid": [
+    [3, 1, "dusk_creel_heel"],
+    [3, 2, "dusk_creel_reel"],
+    [3, 3, "dusk_creel_float"],
+    [2, 2, "dusk_creel_lap"],
+    [1, 2, "dusk_creel_school"],
+    [1, 1, "dusk_creel_leeks"],
+    [2, 1, "dusk_creel_eye"],
+    [2, 0, "dusk_creel_cuff"]
+  ],
+  "rooms": [
+    {
+      "id": "dusk_creel_heel",
+      "name": "The Heel of the Raft",
+      "description": "How much bank does a lake need? The gardener saved six feet of it when the world split down the little canals. Here it is, tied up in the roots of a pear tree. Six feet of good black dirt. All round the raft you can see clear through the cut in the world. A reel clicks east.",
+      "exits": {"west": "skerry_landing", "east": "dusk_creel_reel"},
+      "features": [
+        {
+          "id": "dusk_creel_heel_pear_tree",
+          "name": "Pear Tree",
+          "keywords": [
+            "tree", "pear", "trunk", "bark", "roots", "pear roots", "on tree", "on the tree",
+            "in bark", "in the bark", "cut", "low door", "in pear tree", "in the pear tree"
+          ],
+          "description": "Low on the trunk someone has cut a small door in the bark. The knob is on the inside."
+        },
+        {
+          "id": "dusk_creel_heel_small_door",
+          "name": "Small Door",
+          "keywords": [
+            "door", "little door", "knob", "inside", "in door", "in the door", "behind door",
+            "behind the door", "keyhole", "in keyhole", "in the keyhole", "through door",
+            "through the door", "glass", "eye"
+          ],
+          "description": "Through the keyhole you can see right down the length of a lit hall. At the far end a pear tree has its eye to the glass."
+        },
+        {
+          "id": "dusk_creel_heel_nightgown",
+          "name": "Nightgown",
+          "keywords": [
+            "inside small door", "inside the small door", "inside door", "inside the door",
+            "inside little door", "inside the little door", "through keyhole",
+            "through the keyhole", "through small door", "through the small door",
+            "in small door", "in the small door", "through little door",
+            "through the little door", "water", "root", "girl", "glass of water"
+          ],
+          "description": "A child in a nightgown is going down the hall with a glass of water. At each door she stops to give a root a sip."
+        },
+        {
+          "id": "dusk_creel_heel_hall_floor",
+          "name": "Hall Floor",
+          "keywords": [
+            "hall", "lit hall", "down hall", "down the hall", "down lit hall",
+            "down the lit hall", "child", "latch", "end of hall", "other end", "far end", "floor",
+            "empty glass", "glass on floor"
+          ],
+          "description": "At the far end she sets the empty glass upside down on the floor. Now she's tall enough to reach the latch."
+        },
+        {
+          "id": "dusk_creel_heel_far_bank",
+          "name": "Far Bank",
+          "keywords": [
+            "through cut", "through the cut", "other side", "in cut", "in the cut", "edge of cut",
+            "world", "through cut in world", "through the cut in world", "through world",
+            "through the world", "other bank", "across cut", "across the cut", "across water",
+            "across the water", "far side", "other side of cut", "canals", "canal", "gap",
+            "through gap", "through the gap", "void", "below", "down", "outside", "opposite bank",
+            "lake", "bank", "across lake", "across the lake", "through lake", "through the lake",
+            "under raft", "under the raft"
+          ],
+          "description": "On the far side of the cut a long way below you, a row of pear trees hangs by the tips of its roots. One pear has fallen clear. A small hand comes out to catch it."
+        },
+        {
+          "id": "dusk_creel_heel_bent_pin",
+          "name": "Bent Pin",
+          "keywords": [
+            "reel", "east", "creel", "under reel", "under the reel", "wheel", "pin", "red line",
+            "red thread", "red string", "on reel", "on the reel", "through reel",
+            "through the reel", "wool", "click", "clicks", "clicking", "clicking sound",
+            "sound of reel", "line", "line to reel", "fishing line", "thread",
+            "thread under door"
+          ],
+          "description": "A big bent pin on the reel holds one end of a red thread. The other end is lost under the door. On the pin sits a fly in a fine fur coat. It has crossed all six legs to keep warm."
+        },
+        {
+          "id": "dusk_creel_heel_pear_thief",
+          "name": "Pear Thief",
+          "keywords": [
+            "hand", "small hand", "little hand", "catch", "fingers", "falling pear",
+            "fallen pear", "pear in hand", "wet hand", "pear trees", "hand below", "fruit", "arm",
+            "thumb"
+          ],
+          "description": "There is a hole in the elbow of the nightgown. You see a warm brown moon go by. Far below, in the dark, you hear a crunch."
+        },
+        {
+          "id": "dusk_creel_heel_knot_in_the_wood",
+          "name": "Knot in the Wood",
+          "keywords": [
+            "knot", "knot in wood", "wood", "door knocker", "knocker", "knuckle", "knuckles",
+            "my knuckles", "my knuckle", "wooden door", "against door", "outside door",
+            "outside the door", "knocks", "knock", "two knocks", "in wood", "in the wood",
+            "under bark", "under the bark", "ear to door", "ear against door", "wood in door",
+            "on door", "on the door", "back of hand", "door knob"
+          ],
+          "description": "You lay a bare knuckle against the knot. Two small knocks come through the wood, so close together you feel the second one in your elbow."
+        }
+      ]
+    },
+    {
+      "id": "dusk_creel_reel",
+      "name": "The Dusk Creel",
+      "description": "A creel hangs over the side by one ear. In the bottom lies a reel of red wool. A fishing line runs out through the wicker. East a cork bobs in a patch of moon. North two bare knees hold up a tent of blue cloth. The pear tree leans west.",
+      "exits": {
+        "west": "dusk_creel_heel",
+        "east": "dusk_creel_float",
+        "north": "dusk_creel_lap"
+      },
+      "features": [
+        {
+          "id": "dusk_creel_reel_basket_ear",
+          "name": "Basket Ear",
+          "keywords": [
+            "ear", "handle", "ear of creel", "creel", "basket", "wicker", "chin", "ear of basket",
+            "basket handle", "smooth spot", "under chin", "under the chin"
+          ],
+          "description": "The wicker is worn quite smooth where a small chin has rested on it for hours at a time."
+        },
+        {
+          "id": "dusk_creel_reel_brass_six",
+          "name": "Brass Six",
+          "keywords": [
+            "thread", "red thread", "red line", "line of thread", "six", "brass number",
+            "brass plate", "number", "number six", "back of six", "red string", "six on reel",
+            "thread from door", "other end of thread", "other end", "plate", "pin", "bent pin",
+            "toe", "girl", "where thread goes", "end of thread"
+          ],
+          "description": "The thread runs through a little hole in the back of a brass six. Every time the girl curls her toe the six sits up to see what she's caught. A screw hangs by one turn at the foot of the six."
+        },
+        {
+          "id": "dusk_creel_reel_loose_screw",
+          "name": "Loose Screw",
+          "keywords": [
+            "screw", "brass screw", "screw in six", "head of screw", "slot", "slot in screw",
+            "screw at foot", "foot of six", "bottom of six", "in six", "in the six",
+            "hole in six", "through six", "through the six", "through hole in six",
+            "through the hole in six", "point of screw", "other side of six"
+          ],
+          "description": "The screw at the foot of the six comes loose under your finger. Through the hole you see it land in a glass of wine on a train. Someone taps the glass for quiet."
+        }
+      ]
+    },
+    {
+      "id": "dusk_creel_float",
+      "name": "The Cork",
+      "description": "A wave stands the cork on its head. By the time it gets its feet under it here comes the very same wave. Little perch come here to spit out the flies they don't like. A big one has a trick. It noses up under a bend in the line and swims off with a loop over each fin. For half a yard it wears a fine red bow. The creel hangs west.",
+      "resources": {"fish_water": "wild"},
+      "exits": {"west": "dusk_creel_reel"},
+      "features": [
+        {
+          "id": "dusk_creel_float_cork",
+          "name": "Cork",
+          "keywords": [
+            "float", "cork float", "on cork", "on the cork", "wave", "waves", "cheeks", "face",
+            "faces", "end", "ink", "air", "end of cork", "both ends", "other end"
+          ],
+          "description": "There's a face in ink on each end of the cork. The one that comes up for air has its cheeks full."
+        },
+        {
+          "id": "dusk_creel_float_brass_point",
+          "name": "Brass Point",
+          "keywords": [
+            "under cork", "under the cork", "beneath cork", "beneath the cork", "screw",
+            "brass screw", "under float", "under the float", "bed of lake", "bottom",
+            "bottom of lake", "lake bed", "under water", "under the water", "underwater", "mud",
+            "point", "tip of screw", "head of screw", "clarinet", "notes", "music", "seven notes",
+            "brass", "in mud", "in the mud", "into lake", "into the lake"
+          ],
+          "description": "A brass screw stands on its head in the mud. With a finger on the point you can feel a clarinet play seven slow notes. Up through the nine you can see two good shoes on their way down the aisle. Here comes the rice."
+        },
+        {
+          "id": "dusk_creel_float_grain_of_rice",
+          "name": "Grain of Rice",
+          "keywords": [
+            "rice", "fish", "perch", "big perch", "little perch", "little fish", "small fish",
+            "last grain", "grain", "grain in water", "under rice", "under the rice", "wedding",
+            "notes from wedding", "wedding rice", "rice in water", "last grain of rice", "mouth",
+            "nine", "through nine", "through the nine", "through hole in nine",
+            "through the hole in nine"
+          ],
+          "description": "All the fish but one go for the first grain. It pays to know how late things can run on this line. The last grain is as big as a house."
+        },
+        {
+          "id": "dusk_creel_float_two_shoes",
+          "name": "Two Shoes",
+          "keywords": [
+            "shoes", "shoe", "good shoes", "two good shoes", "pair of shoes", "wet shoes",
+            "aisle", "under seat", "under the seat", "train", "seat", "carriage", "window",
+            "train window", "station", "other side of nine", "in train", "in the train",
+            "passengers", "two feet", "wedding shoes", "other shoe", "stockings", "socks",
+            "wedding guests", "wet stockings", "under shoes", "under the shoes", "shoes on train"
+          ],
+          "description": "Under the seat two good shoes stand side by side. A pair of wet stockings hangs out of the train window to dry."
+        }
+      ]
+    },
+    {
+      "id": "dusk_creel_lap",
+      "name": "The Gardener's Lap",
+      "description": "The gardener sits with a knee on each side of a little canal. Out of a deep pocket in her blue skirt she winds red wool round her knees. When she comes to the end of a ball she fishes out another. North a row of beans goes to school. South is the creel.",
+      "exits": {"south": "dusk_creel_reel", "north": "dusk_creel_school"},
+      "features": [
+        {
+          "id": "dusk_creel_lap_skirt_hem",
+          "name": "Skirt Hem",
+          "keywords": [
+            "hem", "hem of skirt", "blue skirt", "skirt", "stitches", "seam", "first stitches",
+            "first few", "stitch", "rows", "under skirt", "under the skirt", "under hem",
+            "under the hem"
+          ],
+          "description": "All along the hem are little rows of stitches, each a bit finer than the last. The first few are as long as your nose."
+        }
+      ]
+    },
+    {
+      "id": "dusk_creel_school",
+      "name": "Bean School",
+      "description": "Each bean has a stick. Two have got above their sticks and caught the same strand of the fence. Two peaks of red wool stand up against the sky. The strand below runs flat as a lake on a hot day. West the leeks grow thick. South the gardener sits sewing up a hole in the rain.",
+      "items": ["plant_fiber"],
+      "exits": {"south": "dusk_creel_lap", "west": "dusk_creel_leeks"},
+      "features": [
+        {
+          "id": "dusk_creel_school_bean_stick",
+          "name": "Bean Stick",
+          "keywords": [
+            "stick", "sticks", "bean sticks", "bean", "beans", "row", "row of beans",
+            "bean plant", "arm", "thin arm", "other bean", "little arm", "next bean"
+          ],
+          "description": "Halfway up one stick a bean has put out a long thin arm to see how the next bean is getting on."
+        },
+        {
+          "id": "dusk_creel_school_green_window",
+          "name": "Green Window",
+          "keywords": [
+            "fence", "through fence", "through the fence", "strand of fence", "over fence",
+            "over the fence", "square", "window", "through window", "through the window",
+            "feeler", "catch", "other side of fence", "between beans", "between the beans",
+            "other side", "gate"
+          ],
+          "description": "In the square between four bits of wool a bean has grown a fine green window. A long feeler comes through from the other side, feels round the edge and finds the catch."
+        }
+      ]
+    },
+    {
+      "id": "dusk_creel_leeks",
+      "name": "The Green Stairs",
+      "description": "Through cracks in the boards you see a flight of green steps leading up to the leeks. Down there the garden grows the way a hand might guess it grew by feel. At the foot of the steps a small white onion swings on a string. Each time a fish goes by it rings. East is bean school. South the boards part round a knot of roots.",
+      "exits": {"east": "dusk_creel_school", "south": "dusk_creel_eye"},
+      "features": [
+        {
+          "id": "dusk_creel_leeks_green_stair",
+          "name": "Green Stair",
+          "keywords": [
+            "stair", "stairs", "green stairs", "steps", "green steps", "leeks", "under boards",
+            "under the boards", "through boards", "through the boards", "skin", "green skin",
+            "four dents", "dents", "fifth", "fifth dent"
+          ],
+          "description": "Who goes up these stairs? In the soft green skin of each step are four little dents in a row and a fifth off to one side."
+        },
+        {
+          "id": "dusk_creel_leeks_white_onion",
+          "name": "White Onion",
+          "keywords": [
+            "onion", "small white onion", "bell", "string", "inside onion", "inside the onion",
+            "in onion", "in the onion", "skin of onion", "white skin", "through skin",
+            "through the skin", "tip", "tongue", "pink tongue", "high notes"
+          ],
+          "description": "Through the thin white skin you can see the tip of a pink tongue. It sticks out a little too far on the high notes."
+        },
+        {
+          "id": "dusk_creel_leeks_comb_teeth",
+          "name": "Comb Teeth",
+          "keywords": [
+            "comb", "hollow", "boards", "in hollow", "in the hollow", "teeth", "her comb", "ear",
+            "teeth of comb", "dent", "warm spot", "under floor", "under the floor", "her head",
+            "long hair", "old comb", "tooth", "hair", "on floor", "on the floor", "wood",
+            "grooves", "one hair", "her hair", "picture", "stain"
+          ],
+          "description": "Her comb has left a print in the boards. Thirteen teeth. One white hair. You feel the stretched hair tremble each time the onion rings."
+        }
+      ]
+    },
+    {
+      "id": "dusk_creel_eye",
+      "name": "The Eye in the Roots",
+      "description": "The roots of the pear tree meet here round a hole just big enough for an arm. Through it you can see the raw cut in the world. A long pear stem hangs into the hole. Two neat dents in the stem fit a thumb and finger. The green stairs lie north.",
+      "exits": {"north": "dusk_creel_leeks"},
+      "locked_exits": {
+        "west": {
+          "target": "dusk_creel_cuff",
+          "condition": "solved:dusk_creel",
+          "locked_desc": "A loose end of the raft curls up like a wet leaf. Beyond it there is only the long fall of water.",
+          "open_text": "The leaf of wood lies flat. A little wave rolls over it and goes back the way it came."
+        }
+      },
+      "features": [
+        {
+          "id": "dusk_creel_eye_two_dents",
+          "name": "Two Dents",
+          "keywords": [
+            "stem", "pear stem", "dents", "two neat dents", "finger", "thumb", "hole", "in hole",
+            "in the hole", "through hole", "through the hole", "roots", "roots of tree", "eye",
+            "through eye", "through the eye", "grass", "seed", "pear seed"
+          ],
+          "description": "A line of black ants goes round the dents. Coming back the other way each ant has both arms full of pear."
+        },
+        {
+          "id": "dusk_creel_eye_pear_tree",
+          "name": "Pear Tree",
+          "keywords": [
+            "core", "pear", "pear core", "fruit", "tree", "under tree", "under the tree",
+            "under pear tree", "under the pear tree", "where pear was", "bite", "last bite",
+            "seeds", "under roots", "under the roots", "ant", "five rooms", "little rooms",
+            "in pear", "in the pear", "in pear core", "in the pear core"
+          ],
+          "description": "An old pear core lies in a fork of the roots. In each of its five little rooms an ant sits up in bed eating a bit of pear."
+        },
+        {
+          "id": "dusk_creel_eye_two_pulses",
+          "name": "Two Pulses",
+          "keywords": [
+            "pulse", "my pulse", "wrist", "my wrist", "heart", "my heart", "same pulse",
+            "heartbeat", "two taps", "two knocks", "taps", "other hand", "on my wrist", "wool",
+            "heart beat", "beat", "red hills", "slow beat", "feel pulse", "hand", "wet hand",
+            "fingers", "her hand", "wrist to wrist", "tug", "long wait", "red wool", "loop",
+            "red loop", "old loop", "her pulse", "second beat", "knot", "red ends", "whole bank",
+            "ends"
+          ],
+          "description": "You put two fingers on your wrist. For a moment you can feel a second beat, a little ahead of yours. It waits for you to catch up."
+        }
+      ]
+    },
+    {
+      "id": "dusk_creel_cuff",
+      "name": "The Turn of the Wave",
+      "description": "Here at the lip of the cut you can sit with your feet in the lake and watch a wave learn to come back. It goes out clear to the first red hill. It comes home green with bits of the garden. Under your heels a wet hand sorts the bits. It saves the little white ends of the leeks to plant along the steps. East is the eye in the roots.",
+      "exits": {"east": "dusk_creel_eye"},
+      "features": [
+        {
+          "id": "dusk_creel_cuff_wet_hand",
+          "name": "Wet Hand",
+          "keywords": [
+            "hand", "fingers", "under heels", "under the heels", "heels", "feet", "toes",
+            "under feet", "under the feet", "finger", "cool finger", "toe", "my toes",
+            "between toes", "between the toes"
+          ],
+          "description": "A cool finger counts your toes. It gets to nine twice before you think to spread them."
+        },
+        {
+          "id": "dusk_creel_cuff_pear_skin",
+          "name": "Pear Skin",
+          "keywords": [
+            "skin", "pear", "core", "pear core", "peel", "pear peel", "sweet side", "fruit",
+            "pip", "pear seed", "seed", "under my feet", "bits", "garden", "wave", "leeks",
+            "bits of garden", "leek", "leek ends", "waves", "roots", "first hill", "red hill",
+            "first red hill"
+          ],
+          "description": "A twist of pear skin sails in with the tide. A pair of toes comes up between your heels. They pick out one long leek and draw it down by the hair."
+        }
+      ]
+    }
+  ],
+  "mystery": {
+    "title": "Six Feet of Bank",
+    "steps": [
+      {
+        "room": "dusk_creel_heel",
+        "question": "A child in the pear tree calls, \"Is there anybody out there?\"",
+        "prompt": "Two small knocks come from inside the tree. A child calls out. \"Is there anybody out there? I'm going to open the door a little way. Mind your toes.\"",
+        "details": {
+          "bark": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "trunk": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "outside": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "my side": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "knob": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "door knob": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "doorknob": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "fist": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "my fist": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "my hand": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "hand": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "knuckles": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "my knuckles": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "lock": "The knob is on her side. On yours the bark is worn quite smooth at the height of a small fist.",
+          "foot": "There's room for the door to swing if you draw your toes in.",
+          "my feet": "There's room for the door to swing if you draw your toes in.",
+          "feet": "There's room for the door to swing if you draw your toes in.",
+          "toes": "There's room for the door to swing if you draw your toes in.",
+          "my toes": "There's room for the door to swing if you draw your toes in.",
+          "her toes": "There's room for the door to swing if you draw your toes in.",
+          "bare feet": "There's room for the door to swing if you draw your toes in.",
+          "shoes": "There's room for the door to swing if you draw your toes in.",
+          "boots": "There's room for the door to swing if you draw your toes in.",
+          "toes of boots": "There's room for the door to swing if you draw your toes in.",
+          "heels": "There's room for the door to swing if you draw your toes in.",
+          "foot of tree": "There's room for the door to swing if you draw your toes in.",
+          "bottom of tree": "There's room for the door to swing if you draw your toes in.",
+          "knock": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "knocks": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "knocking": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "two knocks": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "two small knocks": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "sound": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "child": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "voice": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "girl": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "her": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "child in tree": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "in tree": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "inside tree": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "other side of door": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "other side": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "little girl": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "kid": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "edge of door": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "under door": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "crack": "Something thin and red runs out under the door. You hear her take a deep breath. The red line goes tight.",
+          "line": "It goes through a bent pin on the reel to the east.",
+          "thread": "It goes through a bent pin on the reel to the east.",
+          "red line": "It goes through a bent pin on the reel to the east.",
+          "red thread": "It goes through a bent pin on the reel to the east.",
+          "wool": "It goes through a bent pin on the reel to the east.",
+          "other end": "It goes through a bent pin on the reel to the east.",
+          "string": "It goes through a bent pin on the reel to the east.",
+          "red string": "It goes through a bent pin on the reel to the east.",
+          "thread under door": "It goes through a bent pin on the reel to the east.",
+          "fishing line": "It goes through a bent pin on the reel to the east."
+        },
+        "answers": [
+          "yes", "yes i am", "yes there is", "yes im here", "yes i am here", "yes me",
+          "yes please", "please", "me", "im here", "here i am", "here", "over here", "hello",
+          "hello there", "anybody", "somebody", "somebody here", "anyone", "come out",
+          "come on out", "come in", "come on in", "its me", "you can", "you", "sure", "ok",
+          "okay", "all right", "answer her", "answer yes", "reply yes", "call back", "answer",
+          "answer door", "wave", "open", "open it", "open door", "open little door",
+          "open small door", "open tree door", "open door in tree", "open door in bark",
+          "open pear tree door", "let her open it", "let her", "let her open door",
+          "let child open door", "let her out", "let girl out", "let child out",
+          "let her through", "step aside", "step back", "step away", "step to side", "back away",
+          "move back", "jump back", "jump", "stand back", "stand aside", "make room",
+          "move aside", "move out of way", "move", "move feet", "move my feet", "move toes",
+          "move my toes", "mind toes", "mind my toes", "draw toes in", "draw in toes",
+          "draw in my toes", "draw my toes in", "pull feet back", "pull toes back", "curl toes",
+          "curl my toes", "tuck in toes", "tuck toes in", "lift feet", "her", "she does", "she",
+          "girl", "little girl", "child", "kid", "one inside", "knock", "knock back",
+          "knock twice", "knock on door", "knock on tree", "knock door", "knock on tree door",
+          "knock at door", "knock on little door", "knock on small door", "knock on bark",
+          "knock on pear tree", "knock twice on door", "knock on door twice",
+          "knock on tree twice", "knock back twice", "two knocks", "knock knock", "rap",
+          "rap on door", "tap", "tap tap", "tap twice", "tap on door", "tap back", "tap on tree",
+          "tap door", "two taps", "two small knocks", "tap twice on door", "tap door twice",
+          "open up", "open tree", "let girl open door", "let child open it", "call yes",
+          "ask her to open door", "please open door", "anyone home", "who is there", "who is it",
+          "whos there", "of course", "still here", "yes still here"
+        ],
+        "misses": [
+          "kick", "kick door", "kick tree", "push", "push door", "pull door", "pull", "push it",
+          "pull it", "turn knob", "turn door knob", "turn doorknob", "try knob", "turn handle",
+          "open knob", "hold door", "hold door shut", "push it open", "push door open",
+          "force door", "break door", "pry open door", "kick door open", "shut door",
+          "close door", "my foot", "no", "nobody", "no one", "nope", "no one here", "not me",
+          "stay put", "stand still", "wait", "stamp", "stomp", "stamp foot", "stomp foot",
+          "brace door", "push on door", "yank door", "lift latch", "open latch", "unlock door"
+        ],
+        "hint": "She asked you a question.",
+        "miss_text": "A bare heel holds the door shut from within. \"I can do it. Are you still there?\"",
+        "success": "You make room. She opens the door just far enough to put out a bare foot. A little red thread runs between the first two toes. \"Would you mind going east to the creel? I've got a bite.\" She shuts the door on the thread."
+      },
+      {
+        "room": "dusk_creel_reel",
+        "question": "What would you tie for someone who wants to play at the creel?",
+        "prompt": "All night someone has been taking the worm off your line and putting it back on the wrong way round. This time the worm has a red bow round its waist. Two wet fingers poke up through the wicker. Between them they hold out two ends of wool.",
+        "details": {
+          "worm": "Sound asleep. Its head and tail rest one in each loop of the bow.",
+          "bait": "The worm sleeps with its head and tail each in a loop of the bow.",
+          "bow": "Two loops and two tails. The wet fingers make two little ears and wait.",
+          "red bow": "Two loops and two tails. The wet fingers make two little ears and wait.",
+          "ears": "One little loop for each ear. The fingers wag them at you.",
+          "fingers": "They take turns being the tall one. Now they bend into a pair of ears.",
+          "wet fingers": "They take turns being the tall one. Now they bend into a pair of ears.",
+          "hand": "Palm up, quite still except for those two busy fingers.",
+          "wool": "Two free ends. Enough to tie the same thing back.",
+          "ends": "The ends lie across your palm like the tails of the bow.",
+          "ends of wool": "The ends lie across your palm like the tails of the bow.",
+          "line": "Soft red wool. Where you would expect a hook there is a knot you can undo with one tug.",
+          "fishing line": "Soft red wool. Where you would expect a hook there is a knot you can undo with one tug.",
+          "hook": "No hook. A bow holds the worm quite snug.",
+          "reel": "Inside the reel is a folded note. A grass seed holds it shut.",
+          "in reel": "A folded note. A grass seed holds it shut.",
+          "note": "\"When I get tall enough to reach the water from my bed I will teach you to whistle.\" A duck dots the i in whistle.",
+          "folded note": "\"When I get tall enough to reach the water from my bed I will teach you to whistle.\" A duck dots the i in whistle.",
+          "seed": "The seed has split. A green blade runs out through a hole in the wicker.",
+          "grass seed": "The seed has split. A green blade runs out through a hole in the wicker.",
+          "blade": "Two wet thumbs hold the blade edgewise. From the far side of the lake a blackbird answers.",
+          "grass": "Two wet thumbs hold the blade edgewise. From the far side of the lake a blackbird answers.",
+          "green blade": "Two wet thumbs hold the blade edgewise. From the far side of the lake a blackbird answers.",
+          "creel": "A round wicker basket with a hollow reel in the bottom.",
+          "in creel": "A hollow reel of red wool. Something white is tucked inside it.",
+          "wicker": "A blade of grass threads the wicker beside the reel.",
+          "cork": "The cork goes over. In the air for a breath you can see the eyes and the neat red loops of a very small bow.",
+          "float": "The cork goes over. In the air for a breath you can see the eyes and the neat red loops of a very small bow.",
+          "on cork": "The cork goes over. In the air for a breath you can see the eyes and the neat red loops of a very small bow.",
+          "in water": "The cork goes over. In the air for a breath you can see the eyes and the neat red loops of a very small bow.",
+          "cork float": "The cork goes over. In the air for a breath you can see the eyes and the neat red loops of a very small bow.",
+          "wave": "The cork goes over. In the air for a breath you can see the eyes and the neat red loops of a very small bow."
+        },
+        "answers": [
+          "bow", "bows", "red bow", "tie bow", "tie bows", "tie red bow", "tie another bow",
+          "tie bow back", "tie same bow", "tie matching bow", "tie bow in wool",
+          "tie wool in bow", "tie wool into bow", "tie ends in bow", "tie ends into bow",
+          "tie ends of wool in bow", "tie bow in line", "tie line in bow", "tie bow for hand",
+          "tie bow for fingers", "make bow", "make red bow", "make another bow",
+          "make matching bow", "make bow back", "bow back", "match bow", "copy bow", "two loops",
+          "two ears", "bunny ears", "tie bunny ears", "make two loops", "make ears",
+          "make two ears", "tie it back", "tie one back", "make bunny ears", "bow knot",
+          "tie bow knot", "tie back", "tie him bow", "tie her bow", "loop bow", "bow of wool",
+          "bow with wool", "tie bow with wool", "make bow with wool", "tie like shoe",
+          "tie shoelace bow", "bow tie", "tie bow like worm", "tie knot with two loops"
+        ],
+        "misses": [
+          "knot", "knots", "tie knot", "tie ends", "tie ends together", "tie wool",
+          "tie wool together", "tie fingers", "tie fingers together", "tie line", "loop",
+          "tie loop", "tug", "tug line", "pull line", "untie bow", "untie worm", "worm",
+          "shake hands", "tickle fingers", "tickle two fingers", "tickle wet fingers",
+          "tickle her fingers", "tickle hand", "tickle", "tickle them", "tickle both fingers",
+          "pull both ends", "pull ends", "pull both", "pull hard", "pull on both ends",
+          "tighten knot", "pull wool", "tug both ends", "tug both", "twist ends", "tie one end",
+          "pull fingers", "pull her fingers", "tug fingers", "tap fingers", "touch her fingers",
+          "touch wet fingers", "tie knot in string", "tug string", "tie up fingers",
+          "tie their fingers", "pull on fingers", "tie fingers in knot", "stretch ends",
+          "tie wool in knot"
+        ],
+        "miss_text": "The fingers make a fist. Out of the fist comes one small ear. Out comes its twin. The two of them sit up and beg.",
+        "hint": "What has the worm got that a shoe might like?",
+        "success": "You tie a bow. A wet hand slips through it as far as the wrist and shakes yours very hard. Then it pays out wool all the way north to the gardener's lap. Under the blue skirt a voice says, quite distinctly, Hills."
+      },
+      {
+        "room": "dusk_creel_lap",
+        "question": "How can your two thumbs make hills in the gardener's lap and leave the lake flat?",
+        "prompt": "The gardener lends you both knees and the long loop between them. The near strand lies on the water. The far strand rests across the backs of your two thumbs. A wet finger holds the middle low. How will you make two hills and a flat lake?",
+        "details": {
+          "loop": "One long loop round both knees. You can lift either side without lifting the other.",
+          "wool": "The near strand draws a line across the water. The far one casts a thin red shadow on it.",
+          "lines": "The near line lies flat on the lake. Your thumbs are under the far one.",
+          "strands": "The near one skims the lake. The far one runs across both thumbs.",
+          "strand": "There are two. The far one rests on your thumbs. The near one rests on the lake.",
+          "near": "A water bug walks the near strand. Its feet make six little dents in the lake.",
+          "near strand": "A water bug walks the near strand. Its feet make six little dents in the lake.",
+          "near line": "Six small feet are walking on the water along this line.",
+          "far": "The wool is slack enough for two high peaks. Your thumbs are a good hand apart.",
+          "far strand": "The wool is slack enough for two high peaks. Your thumbs are a good hand apart.",
+          "far line": "One thumb under it at each end. A wet finger rests on the middle.",
+          "thumb": "Both your thumbs fit under the far strand. A wet finger holds the middle low.",
+          "thumbs": "Both under the far strand, a hand apart. A wet finger holds the middle low.",
+          "hands": "Your two thumbs below the far strand. One wet finger above it, halfway between them.",
+          "hand": "One finger holds the middle of the far strand down. The two peaks are up to you.",
+          "wet hand": "One finger holds the middle of the far strand down. The two peaks are up to you.",
+          "finger": "The wet finger has a little red groove across it. So has the gardener's wedding finger.",
+          "knees": "Firm as two posts. The gardener has rolled up the skirt to keep the wool from catching.",
+          "skirt": "A map sewn in blue on blue. A row of hills runs along the hem. The last hill has come loose.",
+          "hills": "Two peaks with a dip between. Below them one long level stretch of red.",
+          "peaks": "Two thumbs could hold them up if someone else held the dip.",
+          "dip": "The wet finger has a little red groove across it. So has the gardener's wedding finger.",
+          "water": "The near strand lies level with the water. A little bug walks along it.",
+          "lake": "The near strand lies level with the water. A little bug walks along it.",
+          "bug": "It stops at the end of the line and washes all six feet in turn.",
+          "water bug": "It stops at the end of the line and washes all six feet in turn.",
+          "canal": "The lake runs down the canal and out over the cut. Only the near strand lies still.",
+          "pocket": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "pockets": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "deep pocket": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "in pocket": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "in her pocket": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "in skirt pocket": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "in blue pocket": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "inside pocket": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "in deep pocket": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "in skirt": "Balls of wool wound round little sticks. One stick still has a bean on it.",
+          "bean": "Two green arms have come out. Each has a loop of wool round it.",
+          "on stick": "Two green arms have come out. Each has a loop of wool round it.",
+          "green arms": "Two green arms have come out. Each has a loop of wool round it.",
+          "stick": "Two green arms have come out. Each has a loop of wool round it.",
+          "sticks": "Two green arms have come out. Each has a loop of wool round it.",
+          "little sticks": "Two green arms have come out. Each has a loop of wool round it.",
+          "stick with bean": "Two green arms have come out. Each has a loop of wool round it.",
+          "wet finger": "The wet finger has a little red groove across it. So has the gardener's wedding finger.",
+          "middle finger": "The wet finger has a little red groove across it. So has the gardener's wedding finger.",
+          "finger in middle": "The wet finger has a little red groove across it. So has the gardener's wedding finger.",
+          "in dip": "The wet finger has a little red groove across it. So has the gardener's wedding finger.",
+          "wedding finger": "The wet finger has a little red groove across it. So has the gardener's wedding finger.",
+          "groove": "When the gardener was small she had to stand on a box to reach this side of the game.",
+          "red groove": "When the gardener was small she had to stand on a box to reach this side of the game.",
+          "little groove": "When the gardener was small she had to stand on a box to reach this side of the game.",
+          "grooves": "When the gardener was small she had to stand on a box to reach this side of the game.",
+          "mark": "When the gardener was small she had to stand on a box to reach this side of the game.",
+          "line on finger": "When the gardener was small she had to stand on a box to reach this side of the game.",
+          "her finger": "When the gardener was small she had to stand on a box to reach this side of the game.",
+          "ring finger": "When the gardener was small she had to stand on a box to reach this side of the game.",
+          "on finger": "When the gardener was small she had to stand on a box to reach this side of the game."
+        },
+        "answers": [
+          "far", "far one", "far strand", "far line", "far string", "far side", "far thread",
+          "back", "back strand", "back line", "lift far", "lift far one", "lift far side",
+          "lift far strand", "lift far line", "lift far thread", "lift far string",
+          "lift back strand", "lift back line", "lift far strand with thumbs",
+          "lift far line with thumbs", "lift wool with thumbs", "lift thumbs", "lift both thumbs",
+          "lift two thumbs", "lift my thumbs", "lift thumbs up", "raise thumbs",
+          "raise both thumbs", "raise my thumbs", "raise far strand", "raise far line",
+          "pull far strand", "pull far line", "pull far strand up", "thumbs", "two thumbs",
+          "both thumbs", "thumbs up", "spread thumbs", "make hills", "make two hills",
+          "make peaks", "make two peaks", "lift my thumbs up", "push up far strand",
+          "raise two thumbs", "push up far loop", "lift both thumbs up",
+          "push up with both thumbs", "pull up far strand", "hold up thumbs",
+          "thumbs under far strand", "raise both thumbs up", "push thumbs up",
+          "raise my two thumbs", "lift thumbs under far strand", "lift both ends of far strand",
+          "lift line with thumbs", "lift up far strand", "lift high strand", "raise far wool",
+          "push up with thumbs"
+        ],
+        "misses": [
+          "near", "near one", "near strand", "near line", "near side", "near string", "front",
+          "front strand", "lift near", "lift near one", "lift near strand", "lift near line",
+          "lift front strand", "lift near side", "raise near strand", "pull near strand", "both",
+          "both lines", "both strands", "lift both", "lift both lines", "lift both strands",
+          "lift loop", "lift water", "lift lake", "lift knees", "lift middle",
+          "raise both strands", "raise near thread", "raise front strand", "pull both strands up",
+          "lift whole loop", "lift both loops", "raise both lines", "raise middle", "lift finger",
+          "lift little finger", "lift my finger", "raise finger", "raise little finger",
+          "lift pinky", "raise pinky", "raise my little finger", "lift small finger",
+          "lift my pinky", "lift my little finger"
+        ],
+        "miss_text": "Up comes the lake. For a breath a little perch hangs level with your nose. You can see your whole face in its eye, looking much too pleased. The gardener lowers the water.",
+        "hint": "At bean school the beans have left one strand for the water bugs.",
+        "success": "Up go your thumbs. The wet finger holds the dip. Two hills rise out of the lake, red as the tips of your ears. The gardener slips the loop off both knees. The hills stay up. The new bank runs north past the beans. From under the leeks on the west side comes the ring of a little bell."
+      },
+      {
+        "room": "dusk_creel_leeks",
+        "question": "On the green stairs, how can you let the onion hear you through the floor?",
+        "prompt": "The onion comes up the stairs on the tips of five fingers. The hand holds it to the underside of a board. Just above it, in the warm wood, is a long shallow hollow with a little curl at one end. About the size of your ear.",
+        "details": {
+          "hollow": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "long hollow": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "shallow hollow": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "long shallow hollow": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "curl": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "little curl": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "wood": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "board": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "boards": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "floor": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "in hollow": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "wooden board": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "under board": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "floorboards": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "dent": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "groove": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "wooden floor": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "warm board": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "warm wood": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "warm boards": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "end of hollow": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "cracks": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "crack": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "ear mark": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "ear print": "Someone has lain here so often you can count the teeth of her comb in the wood.",
+          "hand": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "fingers": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "five fingers": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "fingertips": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "thumb": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "onion in hand": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "wet hand": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "tips": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "tips of fingers": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "wet fingers": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "finger": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "other hand": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "underneath": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "underside of board": "Four fingers round the onion. A thumb over its tongue to keep it quiet.",
+          "ear": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "ears": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "my ear": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "my ears": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "your ear": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "my head": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "cheek": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "my cheek": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "teeth": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "comb": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "teeth of comb": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "her comb": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "heart": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "my heart": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "pulse": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "heartbeat": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "sound": "You hold your breath. Inside your ear a little drum goes on beating by itself.",
+          "leaf": "One side is wet. On the dry side someone has drawn a hand with a heart in the palm.",
+          "leek": "One side is wet. On the dry side someone has drawn a hand with a heart in the palm.",
+          "leek leaf": "One side is wet. On the dry side someone has drawn a hand with a heart in the palm.",
+          "bell in hand": "One side is wet. On the dry side someone has drawn a hand with a heart in the palm.",
+          "under onion": "One side is wet. On the dry side someone has drawn a hand with a heart in the palm.",
+          "under step": "One side is wet. On the dry side someone has drawn a hand with a heart in the palm.",
+          "under stairs": "One side is wet. On the dry side someone has drawn a hand with a heart in the palm.",
+          "tip of leaf": "One side is wet. On the dry side someone has drawn a hand with a heart in the palm."
+        },
+        "answers": [
+          "lie flat", "lie down", "lie on boards", "lie still", "cheek", "ear",
+          "press ear to board", "put ear to floor", "listen", "listen to onion",
+          "let it hear my heart", "heartbeat", "heart", "pulse", "my heartbeat", "my pulse",
+          "my heart", "my ear", "ear to floor", "ear to boards", "ear to board", "lie on board",
+          "lie on floor", "lie flat on floor", "lie flat on boards", "lie on wood", "lie on side",
+          "lie down on boards", "lie down on board", "lie down on floor", "lie on my side",
+          "lie with ear down", "lay flat", "lie face down", "lie flat and listen",
+          "lie down and listen", "lie flat on board", "let onion hear my heart",
+          "let onion hear me", "let onion listen", "let it listen", "let it hear me",
+          "hold still", "be still", "be quiet", "hold breath", "hold my breath",
+          "listen to boards", "listen to board", "listen to floor", "listen to heart",
+          "listen to my heart", "listen to heartbeat", "listen to my heartbeat", "listen to wood",
+          "listen at hollow", "listen to hollow", "listen to pulse", "listen at floor",
+          "listen through floor", "listen through boards", "listen through board",
+          "listen closely", "lean down", "bend down", "head down", "ear down", "show ear",
+          "fit ear", "fit my ear", "put ear to board", "put ear on board", "put ear to boards",
+          "put ear on boards", "put ear on floor", "put ear in hollow", "put ear to hollow",
+          "put ear against board", "put ear against boards", "put ear against floor",
+          "put my ear to board", "put my ear on board", "put my ear to boards",
+          "put my ear on boards", "put my ear to floor", "put my ear on floor",
+          "put my ear in hollow", "put my ear to hollow", "put my ear against board",
+          "put my ear against boards", "put my ear against floor", "press ear on board",
+          "press ear to boards", "press ear on boards", "press ear to floor",
+          "press ear on floor", "press ear in hollow", "press ear to hollow",
+          "press ear against board", "press ear against boards", "press ear against floor",
+          "press my ear to board", "press my ear on board", "press my ear to boards",
+          "press my ear on boards", "press my ear to floor", "press my ear on floor",
+          "press my ear in hollow", "press my ear to hollow", "press my ear against board",
+          "press my ear against boards", "press my ear against floor", "lay ear in hollow",
+          "lay ear against board", "lay my ear in hollow", "lay my ear against board",
+          "hold ear in hollow", "hold ear against board", "hold my ear in hollow",
+          "hold my ear against board", "put cheek in hollow", "put cheek against board",
+          "put my cheek in hollow", "put my cheek against board", "press cheek in hollow",
+          "press cheek against board", "press my cheek in hollow", "press my cheek against board",
+          "lay cheek to board", "lay cheek on board", "lay cheek to boards",
+          "lay cheek on boards", "lay cheek to floor", "lay cheek on floor",
+          "lay cheek in hollow", "lay cheek to hollow", "lay cheek against board",
+          "lay cheek against boards", "lay cheek against floor", "lay my cheek to board",
+          "lay my cheek on board", "lay my cheek to boards", "lay my cheek on boards",
+          "lay my cheek to floor", "lay my cheek on floor", "lay my cheek in hollow",
+          "lay my cheek to hollow", "lay my cheek against board", "lay my cheek against boards",
+          "lay my cheek against floor", "hold cheek in hollow", "hold cheek against board",
+          "hold my cheek in hollow", "hold my cheek against board"
+        ],
+        "misses": [
+          "knock", "tap", "tap twice", "knock twice", "knock on boards", "ring onion", "call",
+          "sing", "tap back", "knock back", "tap tap", "ring", "two taps", "tap onion",
+          "tap floor", "tap boards", "tap on floor", "tap on boards", "tap on board", "tap board",
+          "stamp", "stomp", "stamp feet", "drum", "drum fingers", "whistle", "ring bell",
+          "shake onion", "ring white onion", "ring onion bell", "pull string", "yell", "shout",
+          "clap", "clap hands", "hum", "speak", "whisper", "tell it", "knock on floor",
+          "knock on board", "knock on wood", "tap on wood", "touch board", "touch onion",
+          "hold hand", "knock on hollow", "hello", "sing to onion", "call down", "kick board",
+          "press finger into hollow", "lean on board", "tell onion", "peel onion", "peel it",
+          "peel", "peel skin", "peel back skin", "peel back onion", "slice onion", "cut onion",
+          "cry", "weep", "scratch onion", "tickle onion", "call to onion", "speak through floor",
+          "stomp foot", "bang floor", "hit board", "tap board twice", "tap board with finger",
+          "knock on floorboards", "drum on floor", "slap floor", "clap twice", "stomp twice"
+        ],
+        "hint": "What can you hear in your pillow when the house is asleep?",
+        "miss_text": "The onion gives it back to you, a good deal louder. The hand wipes the board clean with a leaf and holds the onion up again.",
+        "success": "You lie flat. Your cheek rests against the warm boards. For a long time nothing goes by. Then the onion rings twice. You hold your breath. It rings twice more. Down the green steps goes the hand, carrying the sound of your heart south to the eye in the roots."
+      },
+      {
+        "room": "dusk_creel_eye",
+        "question": "What can two friends slip through the old loop to join the ends of the bank?",
+        "prompt": "Tonight the pear is ripe. A wet hand lets go of it to show you a game. The two red ends come up through the roots in one old loop. The wet hand slips in from below, past the fingers, past the thumb, and stops where the pulse beats. There is room for you from above. The gardener has a knife to cut the soil free if the game fails.",
+        "details": {
+          "loop": "The old loop is worn smooth in two places. One cups the inside of a wet wrist. The other just fits yours.",
+          "old loop": "The old loop is worn smooth in two places. One cups the inside of a wet wrist. The other just fits yours.",
+          "in loop": "A pale wrist with a small blue vein. Beside it a hollow worn to just the same shape.",
+          "ends": "The hills run right round the lake. Here at the join the ends still slide apart.",
+          "red ends": "Each end has an eye spliced into it. The two eyes lie one on top of the other.",
+          "bank": "Two hills, a dip, two more hills. A long red bank with one gap the width of your arm.",
+          "hills": "A whole shore made of the same two hills over and over. In each dip a little canal comes home.",
+          "hand": "Palm to palm would put the two soft insides of your wrists together.",
+          "wet hand": "It opens wide. A white thread runs from the little finger up into the pear tree.",
+          "finger": "Round the little finger is a white thread, fine as a root hair.",
+          "little finger": "A white thread runs from it up into the pear tree.",
+          "thread": "A root hair. A small hard pear at the other end has been tied into a fist of leaves.",
+          "white thread": "A root hair. A small hard pear at the other end has been tied into a fist of leaves.",
+          "leaves": "They open at your touch. Inside is a spare tooth, very small, with a bit of pear still on it.",
+          "fist of leaves": "They open at your touch. Inside is a spare tooth, very small, with a bit of pear still on it.",
+          "tooth": "A new white root has grown out of the little hole in the bottom.",
+          "wrist": "A pulse taps the wool twice, waits, taps twice. You know that game.",
+          "wrists": "Two bare wrists would fill the loop. The soft sides would touch.",
+          "pulse": "Two taps and a long wait. In the wait you can feel your own two taps.",
+          "thumb": "The wet thumb is all the way through. The loop rests on the wrist.",
+          "fingers": "Spread wide on the far side of the loop. The wool rests well past them.",
+          "pear": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "roots": "A whole mat of white roots holds the six feet of bank. Even the smallest has a grain of dirt in its fist.",
+          "soil": "All the garden has to grow in. A worm has come up to see what the noise is.",
+          "knife": "A short blade for cutting sod. It would take every grain of dirt on the raft to plug that gap.",
+          "gardener": "The gardener feels for a beat on the inside of one wrist with the tip of a thumb.",
+          "cut": "Through the last gap the lake pours away. A loose red end beats against each side.",
+          "hole": "Wide enough for one arm from above and another from below.",
+          "eye": "Two ends of wool lie together here. Through both runs a single wet wrist.",
+          "fruit": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "ripe pear": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "on pear": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "pear juice": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "juice": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "on fruit": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "stem": "The dents are just far enough apart for the fingers that held the dip.",
+          "pear stem": "The dents are just far enough apart for the fingers that held the dip.",
+          "dents": "The dents are just far enough apart for the fingers that held the dip.",
+          "marks": "The dents are just far enough apart for the fingers that held the dip.",
+          "two dents": "The dents are just far enough apart for the fingers that held the dip.",
+          "on stem": "The dents are just far enough apart for the fingers that held the dip.",
+          "stem of pear": "The dents are just far enough apart for the fingers that held the dip.",
+          "in stem": "The dents are just far enough apart for the fingers that held the dip.",
+          "bead": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "bead of juice": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "sweet side": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "skin of pear": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "bite": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "first bite": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "last bite": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "eat": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off.",
+          "side of pear": "A bead of juice runs down the pear. You catch it on the back of your hand. The wet hand turns yours over so you can lick it off."
+        },
+        "answers": [
+          "wrist", "wrists", "my wrist", "our wrists", "both wrists", "two wrists", "other wrist",
+          "wrist in loop", "wrist through loop", "wrists through loop", "slip wrist in",
+          "slip wrist through", "slip wrist into loop", "slip wrist in loop",
+          "slip wrist through loop", "slip wrist through old loop", "slip my wrist through loop",
+          "slip my wrist in", "slip hand in", "slip hand through", "slip hand into loop",
+          "slip hand through loop", "slip hand through old loop", "put wrist in",
+          "put wrist through", "put wrist in loop", "put wrist into loop",
+          "put wrist through loop", "put my wrist in loop", "put my wrist through loop",
+          "put hand in loop", "put hand through loop", "put hand in", "put hand through",
+          "hand through loop", "hand in loop", "reach through loop", "reach into loop",
+          "reach through", "slide wrist through loop", "slide wrist in", "join wrists",
+          "touch wrists", "press wrists together", "wrists together", "hold hands", "join hands",
+          "shake hands", "clasp hands", "palm to palm", "touch palms", "match pulse",
+          "match pulses", "pulse", "pulses", "arm", "hand", "hands", "slip my hand through loop",
+          "slip my hand in", "put my hand through loop", "touch wrist", "feel pulse", "tap twice",
+          "tap back", "feel my pulse", "touch pulse", "feel for pulse", "tap wrist",
+          "put wrists together", "match wrists", "bring wrists together", "my hand through loop",
+          "slip arm in loop", "wrist to wrist", "hold its hand", "shake hand", "tap twice back",
+          "my pulse", "put hand into loop", "slide hand through loop",
+          "slide my wrist through loop", "put arm through loop", "slip my hand through",
+          "my hand", "hold wet hand", "put my hand in", "tap tap", "touch wet hand", "two taps",
+          "share pear", "split pear", "turn pear", "turn pear around", "share fruit",
+          "share pear with wet hand", "share pear with hand", "turn sweet side", "share juice",
+          "share pear juice", "split pear in half", "share it", "turn pear toward hand",
+          "hold pear", "hold out pear", "bite", "bite pear", "bite it", "bite into pear",
+          "bite into it", "taste", "taste pear", "taste it", "have bite", "have bite of pear",
+          "let her have bite", "let her bite", "lick pear", "lick it off", "have pear",
+          "have some", "have taste", "bite ripe pear", "share bite", "one bite", "half each",
+          "bite of pear", "lick juice", "lick it", "taste juice", "taste pear juice"
+        ],
+        "misses": [
+          "knife", "cut", "cut soil", "cut soil free", "cut roots", "cut bank", "cut loop",
+          "cut wool", "cut line", "dirt", "soil", "roots", "pear", "tie knot", "tie ends",
+          "tie ends together", "tie bow", "bow", "thumb", "thumbs", "finger", "fingers",
+          "little finger", "hook fingers", "slip finger through loop", "put finger in loop"
+        ],
+        "miss_text": "The gap opens a little wider. A grain of black dirt falls through. A root goes after it, feeling about in the dark like a tongue for a lost tooth. The wet hand slides the wool back to its pulse.",
+        "hint": "Where would you lay two fingers to find out how fast a new friend's heart goes?",
+        "success": "You turn the sweet side of the pear toward the wet hand. It turns the sweet side back. You take a bite apiece till there's nowhere left to hold it. There you are, wrist to wrist inside the old loop. For a while you have the same pulse. The wool draws snug. When you slip free the two ends have grown together. The lake has a bank all the way round. The gardener shuts the knife. West, on the flat end of the raft, a little red Hill Loop lies loose in a curl of wet wood. You can take it."
+      }
+    ],
+    "after": "Only the stem hangs down through the eye now. A wet hand comes up to wipe its fingers on the grass. Between two roots a pear seed stands on its little white foot. Along the cut the red hills rise and fall with a slow beat. West the end of the raft lies flat."
+  },
+  "artifact": {
+    "id": "dusk_creel_hill_loop",
+    "name": "Hill Loop",
+    "type": "artifact",
+    "size": "small",
+    "location": {"type": "room", "id": "dusk_creel_cuff"},
+    "description": "A loop of red wool with two hills still in it. Keep it for +1 to one fishing roll a day, wherever you cast. Or feed it once for 7 motes.",
+    "hint_sensory": "a wet red loop with two little peaks",
+    "notice_dc": -10,
+    "discovery_text": "The Hill Loop lies loose in a curl of wood beside your knee. A little of the lake comes up between your fingers when you touch it. You can take the Hill Loop.",
+    "daily_bonus": {
+      "action": "fish",
+      "text": "A tug on the Hill Loop tells your wrist a fish is there before the cork goes under."
+    },
+    "keep_effect": "The Hill Loop dries round your wrist. At home you feel two small taps. You tap twice back. Somewhere under the water a friend has found the other end. You get +1 to one fishing roll a day.",
+    "mote_value": 7,
+    "feed_effect": "The seed draws the wool in through a little crack. For a moment you can see the hills inside it. Then seven red lights go out across the water, each with a long red road to walk home on. +7 motes."
+  }
+}

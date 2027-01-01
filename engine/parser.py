@@ -49,11 +49,16 @@ COMMAND_ALIASES = {
 # All recognized commands and which phase they're valid in
 COMMANDS = {
     # Universal commands (prologue included for tutorial)
+    "steward":   {"args": "optional"},
+    "explorer":  {"args": "optional"},
+    "describe":  {"args": "required"},
+    "zones":     {"args": "optional"},
     "look":      {"phases": ["explorer", "steward", "prologue"], "args": "optional"},
     "go":        {"phases": ["explorer", "steward", "prologue"], "args": "required"},
     "inventory": {"phases": ["explorer", "steward", "prologue"], "args": "none"},
     "status":    {"phases": ["explorer", "steward", "prologue"], "args": "none"},
     "check":     {"phases": ["explorer", "steward", "prologue"], "args": "required"},
+    "commands":  {"args": "none"},
     "hint":      {"args": "none"},
     "help":      {"phases": ["explorer", "steward", "prologue"], "args": "none"},
     "save":      {"phases": ["explorer", "steward", "prologue"], "args": "none"},
@@ -82,6 +87,9 @@ COMMANDS = {
     "exploit":   {"args": "required"},
     "concede":   {"args": "none"},
     "scavenge":  {"args": "none"},
+    "fish":      {"args": "optional"},
+    "stock":     {"args": "optional"},
+    "graft":     {"args": "optional"},
     "probe":     {"args": "required"},
     "feed":      {"args": "required"},
     "keep":      {"args": "required"},
@@ -145,6 +153,12 @@ def parse(raw_input):
     verb = parts[0]
     args = parts[1:]
 
+    # Preserve the player's prose. DESCRIBE in a recruit talk is separate.
+    if parts[:2] == ["describe", "self"]:
+        return "describe", ["self", *raw.split(None, 2)[2:]]
+    if verb == "describe":
+        return "unknown", [raw]
+
     # The seed says "Open your eyes." Keep other OPEN targets distinct.
     if parts in (["open", "eyes"], ["open", "my", "eyes"], ["open", "your", "eyes"]):
         return "look", []
@@ -184,6 +198,15 @@ def parse(raw_input):
             verb, args = "drop", args[1:]
         elif args[-1:] == ["down"]:
             verb, args = "drop", args[:-1]
+        elif verb == "put" and args[:1] == ["on"]:
+            verb, args = "wear", args[1:]
+        elif verb == "put" and args[-1:] == ["on"]:
+            verb, args = "wear", args[:-1]
+    elif verb == "take":
+        if args[:1] == ["off"]:
+            verb, args = "remove", args[1:]
+        elif args[-1:] == ["off"]:
+            verb, args = "remove", args[:-1]
 
     # Apply aliases
     verb = COMMAND_ALIASES.get(verb, verb)
@@ -191,7 +214,7 @@ def parse(raw_input):
     # Keep articles inside names and leave speech and other commands alone.
     if verb == "look" and args[:1] == ["at"]:
         args = args[1:]
-    if verb in ("look", "take", "drop") and args and args[0] in ("a", "an", "the"):
+    if verb in ("look", "take", "drop", "wear", "remove") and args and args[0] in ("a", "an", "the"):
         args = args[1:]
 
     # Normalize direction args for GO

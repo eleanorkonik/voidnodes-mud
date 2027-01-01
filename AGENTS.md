@@ -2,6 +2,8 @@
 
 Start with [issue #1](https://github.com/eleanorkonik/voidnodes-mud/issues/1). It lists ready tasks, dependencies and later work. The first goal is a full trip, a rescue, a job at home and another trip after saving.
 
+Want to add a whole **zone**? See [Build a zone](ZONES.md) for a working example, tests and claim steps.
+
 ## Pick a task
 
 1. Check the issue thread, assignees, open PRs and current main. Pick an unclaimed ready task. Leave a comment with your handle, scope and branch. Recheck before editing. The first active claim takes priority.

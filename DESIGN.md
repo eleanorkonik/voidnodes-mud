@@ -47,6 +47,8 @@ Test a first trip with poor luck. Can the player get home, recover, and try agai
 
 What the explorer finds should matter to the steward. What the steward builds should change a later trip. A rescue gains meaning when the person takes on work and the player can see what they did.
 
+Players scavenge what other worlds have cast off. Show what broke away and what life went on without it. A stair ends in the void. Someone still sweeps the steps. Give players something worth bringing home. Call home a skerry. Use derelict, chunk, drifter or a name that fits the find. Avoid “island” for these scraps.
+
 On the skerry, **recruit** people and **assign** work. Give them reasons to join and skills worth learning about. Tuft, Miria, and Sevarik are defaults. Use roles and stable IDs for game rules so another cast can live through the same story.
 
 ## 7. Let old stories leave traces

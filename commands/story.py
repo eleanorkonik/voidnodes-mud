@@ -217,6 +217,7 @@ class StoryMixin:
                     display.success(line)
                     reports.append(line)
 
+        before_event = self.seed.total_motes_fed
         # Random event
         if random.random() < 0.4:
             events = self.events_db.get("steward_events", [])
@@ -283,6 +284,10 @@ class StoryMixin:
                             for nid in self.state.get("recruited_npcs", []):
                                 n = self.npcs_db.get(nid, {})
                                 n["mood"] = "content"
+
+        bonus = self.seed.total_motes_fed - before_event
+        if bonus:
+            display.show_maturity(self.seed, self.seed_name, bonus, reports)
 
         # ── Food consumption + spoilage ──
         if self.skerry.has_structure("storehouse") and self.skerry.food_stores:
@@ -447,17 +452,19 @@ class StoryMixin:
         self._log_event("phase_change", comic_weight=3,
                         from_phase="prologue", to_phase="explorer")
 
-        # Sevarik starts where Miria found him (the prologue location)
+        # Both leads are in the room where the seed hands off sight.
         self.state["explorer_location"] = self.state.get("prologue_location", "skerry_central")
 
-        # Remove Sevarik-as-NPC (he's now the active explorer character)
+        self.state["steward_location"] = self.state["explorer_location"]
+
+        # Remove the prologue placeholder now that the explorer is active.
         for room in self.rooms.values():
             if "sevarik" in room.npcs:
                 room.remove_npc("sevarik")
         if "sevarik" in self.npcs_db:
             del self.npcs_db["sevarik"]
 
-        # Miria becomes an inactive agent on the skerry
+        # The steward stays visible here.
         self._deactivate_agent("steward")
 
         print()
@@ -470,4 +477,4 @@ class StoryMixin:
             display.display_room(room, self.game_context())
 
         print()
-        self.save_game(silent=True)
+        self.try_save(silent=True)

@@ -15,6 +15,8 @@ from test_combat import handle
 
 class ArtifactHandoffTests(unittest.TestCase):
     def setUp(self):
+        from test_first_rooms import fixed_sky
+        fixed_sky(self)
         self.addCleanup(random.setstate, random.getstate())
         random.seed(14)
         tmp = tempfile.TemporaryDirectory()

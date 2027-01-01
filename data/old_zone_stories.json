@@ -1,0 +1,17 @@
+{
+  "last_ferry": {
+    "title": "One Last Fare",
+    "steps": [{
+      "room": "ferry_dock",
+      "question": "Who can still ride for free?",
+      "prompt": "A chalk hand points at a small boot. A small slot takes coins. A wide slot takes lost things.",
+      "details": {"boot": "A blue lace hangs loose. It has half a knot.", "slots": "The wide slot slopes down to the boat."},
+      "answers": ["boot", "send boot", "return boot", "boot on slot", "boot on wide slot", "put boot in slot", "put boot in wide slot", "send boot to boat", "send boot through slot"],
+      "misses": ["coin", "pay", "pay fare", "coin on slot"],
+      "miss_text": "The slot spits out a coin. No one here owes a fare.",
+      "hint": "What can ride free? There is a sign in the booth.",
+      "success": "The boot slides down the chute. Two heels click on the deck. The bell rings once."
+    }],
+    "after": "Two small boots tap out a dance on the boat."
+  }
+}

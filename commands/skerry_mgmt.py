@@ -74,6 +74,14 @@ class SkerryMgmtMixin:
                 self._relocate_npc(npc_id, npc, r.id)
                 return
 
+    def _is_away(self, npc):
+        """A traveler can't take a job or a bed until they come home."""
+        room = self.rooms.get(self.state["explorer_location"])
+        if not npc.get("following") or room.zone == "skerry":
+            return False
+        display.error(f"{npc['name']} is out with {self.explorer_name}. Bring them home first.")
+        return True
+
     def _count_settled_in_room(self, room_id):
         """Count how many NPCs are settled (housed) in a room."""
         return sum(1 for n in self.npcs_db.values()
@@ -127,15 +135,16 @@ class SkerryMgmtMixin:
         if not npc or not npc.get("recruited"):
             display.error(f"No recruited companion named '{npc_target}'.")
             return
+        if self._is_away(npc):
+            return
 
         # SETTLE <npc> IN <room> — housing assignment
         if room_target:
-            # Fuzzy-match room name
-            target_room = None
-            for r in self.skerry.get_all_rooms():
-                if room_target in r.name.lower() or room_target == r.id:
-                    target_room = r
-                    break
+            # Fuzzy-match room name. An upgrade renames a room, so try its first name too.
+            rooms = self.skerry.get_all_rooms()
+            target_room = next((r for r in rooms if room_target in r.name.lower() or room_target == r.id), None)
+            if not target_room:
+                target_room = next((r for r in rooms if room_target == r.id.removeprefix("skerry_")), None)
             if not target_room:
                 display.error(f"No skerry room matching '{room_target}'.")
                 return
@@ -205,6 +214,8 @@ class SkerryMgmtMixin:
         npc_id, npc = self._find_in_db(npc_target, self.npcs_db)
         if not npc or not npc.get("recruited"):
             display.error(f"No recruited NPC named '{npc_target}'.")
+            return
+        if self._is_away(npc):
             return
 
         # Try matching as a subtask ID first (e.g., "water plants" → "water_plants")
@@ -468,7 +479,7 @@ class SkerryMgmtMixin:
                 "role": "steward",
                 "location": location,
                 "dialogue": {
-                    "greeting": f"{self.steward_name} looks up from her work. 'Everything's holding together.'",
+                    "greeting": f"{self.steward_name} looks up from work. 'Everything's holding together.'",
                     "idle": f"'{self.seed_name} is focused on you right now. I'll keep busy.'",
                     "happy": "'The skerry feels stronger today. We're getting somewhere.'",
                 },

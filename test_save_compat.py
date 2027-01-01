@@ -9,7 +9,6 @@ synthetic fixtures in a temporary directory (never a player's save):
 * a save whose replacement fails partway through must leave the previous slot
   playable and any other slot untouched.
 
-No production code changes.
 """
 import io
 import json
@@ -86,6 +85,19 @@ class SaveCompatTests(unittest.TestCase):
         return state
 
     # ── tests ────────────────────────────────────────────────
+
+    def test_compact_write_preserves_old_world_and_unicode(self):
+        state = self.fresh_state("Fern", 3)
+        state["note"] = "A cloud \u2601 over a roof.\nRain."
+        old = json.dumps(state, indent=2)
+        path = self.save_dir / "copy.json"
+        path.write_text(old, encoding="utf-8")
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+        save.save_game(loaded, slot_name="copy")
+        compact = path.read_text(encoding="utf-8")
+        self.assertLess(len(compact), len(old))
+        self.assertEqual(json.loads(compact), loaded)
+        self.assertEqual(save.load_game("copy")["note"], state["note"])
 
     def test_world_from_before_features_loads_and_round_trips(self):
         state = self.build_old_world()
@@ -174,7 +186,7 @@ class SaveCompatTests(unittest.TestCase):
         self.assertEqual(g.state["day"], 2)
 
         # A failure while serialising must also leave no partial/temp file behind.
-        with patch("json.dump", side_effect=OSError("ENOSPC")):
+        with patch("json.dumps", side_effect=OSError("ENOSPC")):
             with self.assertRaises(OSError):
                 save.save_game(self.fresh_state("Beta", 50))
         self.assertEqual(beta.read_bytes(), beta_before)

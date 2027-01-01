@@ -1,0 +1,128 @@
+{
+  "id": "ash_grove",
+  "name": "Ash Grove",
+  "biome": "temperate forest",
+  "graft": {"cost": 40, "habitat": "temperate forest"},
+  "aspect": {
+    "text": "Ash Grove",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "landing_clue": "A whole ash grove hangs by its roots. A shop glows in its shade.",
+  "difficulty": "easy",
+  "entry_room": "ash_grove_root",
+  "scavenge_pool": [
+    "wire",
+    "resin",
+    "metal_scraps"
+  ],
+  "grid": [
+    [
+      1,
+      1,
+      "ash_grove_root"
+    ],
+    [
+      1,
+      2,
+      "ash_grove_wall"
+    ],
+    [
+      0,
+      2,
+      "ash_grove_tree"
+    ],
+    [
+      0,
+      1,
+      "ash_grove_shop"
+    ],
+    [
+      0,
+      0,
+      "ash_grove_back"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "ash_grove_root",
+      "name": "The Root Bridge",
+      "description": "A row of trees still holds a strip of street. A shop stands north. A lane runs east to the last brick wall.",
+      "exits": {
+        "south": "skerry_landing",
+        "north": "ash_grove_shop",
+        "east": "ash_grove_wall"
+      },
+      "items": []
+    },
+    {
+      "id": "ash_grove_wall",
+      "name": "The Fire Line",
+      "description": "On one side, bricks glow red. On the other, a thin silver line keeps a dry leaf safe. The line leads north. The street lies west.",
+      "exits": {
+        "west": "ash_grove_root",
+        "north": "ash_grove_tree"
+      },
+      "items": []
+    },
+    {
+      "id": "ash_grove_tree",
+      "name": "The Old Ash",
+      "description": "A silver thread runs through the bark. You brush off soot. An elf with a small white hammer looks out from the seal. The wall lies south.",
+      "exits": {
+        "south": "ash_grove_wall"
+      },
+      "items": [
+        "resin"
+      ]
+    },
+    {
+      "id": "ash_grove_shop",
+      "name": "The Whitesmith’s Shop",
+      "description": "A ring lies on a cold block. It bears a G. A fine line runs from the ring to a hot door to the west. The street lies south.",
+      "exits": {
+        "south": "ash_grove_root"
+      },
+      "items": [],
+      "locked_exits": {
+        "west": {
+          "target": "ash_grove_back",
+          "condition": "visited:ash_grove_tree",
+          "locked_desc": "The door burns your hand. The silver line is black with soot at its far end.",
+          "open_text": "Light runs down the clean thread. The door cools."
+        }
+      }
+    },
+    {
+      "id": "ash_grove_back",
+      "name": "The Last House",
+      "description": "A cup of tea still steams. A moth beats its wings in a scrap of lace. Beyond the window, a whole street is gone. The shop lies east.",
+      "exits": {
+        "east": "ash_grove_shop"
+      },
+      "items": []
+    }
+  ],
+  "artifact": {
+    "id": "ash_grove_thimble",
+    "name": "Ash Thimble",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "ash_grove_back"
+    },
+    "notice_dc": -10,
+    "description": "A tiny house is stamped in the rim. Keep it to help you craft. Or feed it for 19 motes.",
+    "discovery_text": "You spot the ash thimble. A tiny house is stamped in the rim.",
+    "hint_sensory": "ash thimble",
+    "mote_value": 19,
+    "feed_effect": "A ring of cool white bark seals a burn on the trunk. +19 motes.",
+    "keep_effect": "The thimble fits every hand. It adds +1 to one craft roll at home each day.",
+    "daily_bonus": {
+      "action": "craft",
+      "text": "The hot edge feels cool to the touch."
+    }
+  }
+}

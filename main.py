@@ -24,6 +24,8 @@ from commands.building import BuildingMixin
 from commands.skerry_mgmt import SkerryMgmtMixin
 from commands.farming import FarmingMixin
 from commands.story import StoryMixin
+from commands.fishing import FishingMixin
+from commands.grafting import GraftingMixin
 
 
 SKIP_WORDS = {"a", "an", "the", "of", "in", "is", "it", "that", "and", "but", "with", "for", "from", "to", "by"}
@@ -57,7 +59,7 @@ def _aspect_hint_words(aspect, count=2):
 
 
 class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
-           ExamineMixin, BuildingMixin, SkerryMgmtMixin, FarmingMixin, StoryMixin):
+           ExamineMixin, BuildingMixin, SkerryMgmtMixin, FarmingMixin, FishingMixin, GraftingMixin, StoryMixin):
     """Main game controller."""
 
     # Shared-terminal play. Live (networked) play sets this True in live.py.
@@ -98,6 +100,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
         self.pending_invoke_bonus = 0  # floating +2 from invoke, consumed by next roll
         self.pending_invoke_aspect = None
         self.pending_invoke_affinity = []
+        self._quit_failed = False  # the last try to leave could not save
 
     @property
     def seed_name(self):
@@ -355,6 +358,36 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
         if not silent:
             display.success(f"Game saved.")
 
+    def try_save(self, silent=False, last_try=False):
+        """Save, or say why not and keep the game open. Return True if saved.
+
+        Live play calls save_game itself, so the host can drop a failed move.
+        """
+        try:
+            self.save_game(silent=silent)
+        except OSError:
+            if last_try:
+                display.error("Save failed. Play since your last save is lost.")
+            else:
+                display.error("Save failed. Your disk may be full.")
+                self._show_save_retry()
+            return False
+        return True
+
+    def _prompt_takes_commands(self):
+        """A name or a compel answer is read raw, so SAVE does not work there."""
+        return not (self.state.get("awaiting_world_seed_name") or self.in_compel)
+
+    def _show_save_retry(self):
+        """Offer only a retry that works at the prompt the player sees next."""
+        if self._prompt_takes_commands():
+            display.info("You can still play. Type SAVE to try again.")
+            return
+        display.info("You can still play. Press Ctrl-C to try the save again.")
+        display.info("The game may then close with no save.")
+        if self.state.get("awaiting_world_seed_name"):
+            display.seed_speak("What will you call me?")
+
     def run(self):
         """Main game loop."""
         self.running = True
@@ -369,7 +402,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
             if "sevarik" not in self.npcs_db:
                 self.npcs_db["sevarik"] = {
                     "name": self.explorer_name,
-                    "desc": "Tall and lean-muscled, with short dark hair and a faint scar across one cheek. Clean-shaven, with a square jaw and steady grey eyes. His hands are rough and oversized for his frame, the hands of someone used to holding a weapon.",
+                    "desc": "The scout has a faint scar on one cheek.",
                     "location": "skerry_shelter",
                     "recruited": True,
                     "aspects": {
@@ -386,7 +419,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
                     "house_level": 0,
                     "settled_room": "skerry_shelter",
                     "dialogue": {
-                        "greeting": "A scarred man stands at the edge, staring into the void. He glances your way. 'You're the one the seed chose. Ready when you are.'",
+                        "greeting": "The scout looks up. 'Ready when you are.'",
                         "idle": f"'Whenever {self.seed_name} shifts focus to me, I'll head out.'",
                         "happy": "'The skerry. It's not much, but it's worth fighting for.'",
                     },
@@ -407,7 +440,9 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
             elif current_room:
                 current_room.discover()
                 display.display_room(current_room, self.game_context())
-                if step != "handoff" and "sevarik" in current_room.npcs:
+                if step == "handoff":
+                    tutorial.show_handoff(self)
+                elif "sevarik" in current_room.npcs:
                     tutorial._show_sevarik_encounter(self)
         else:
             # Ensure inactive agent is placed on the skerry
@@ -444,6 +479,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
                     seat = self.state["shared_turns"]["active"]
                     print(f"Player {seat} · {phase} ", end="")
                 raw = input(display.prompt(phase))
+                self._quit_failed = False
 
                 # Naming the world seed — capture raw input instead of parsing
                 if self.state.get("awaiting_world_seed_name"):
@@ -484,7 +520,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
                 # QUIT alone ends the recruit puzzle. Keep that choice distinct.
                 if self.in_compel or self.in_recruit or self.in_social_encounter:
                     action = " ".join(raw.lower().split())
-                    if not self.in_compel and action in ("help", "?"):
+                    if not self.in_compel and action in ("help", "?", "commands"):
                         if self.in_recruit:
                             recruit.display_help_text()
                         else:
@@ -519,6 +555,8 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
 
                 if cmd is None:
                     continue
+                if cmd == "seek" and args[:1] in (["farther"], ["further"]):
+                    repeat = 1  # A repeat must never confirm its own warning.
 
                 if cmd == "unknown":
                     # Report a typo once, outside repeat and tutorial hooks.
@@ -548,6 +586,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
 
                     before = self.state["day"]
                     self._destinations_shown_this_turn = False
+                    self._stop_for_eels = False
                     self.handle_command(cmd, args)
 
                     # Tutorial after-command hook — runs for ALL phases while active
@@ -555,22 +594,37 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
                         tutorial.after_command(cmd, args, self)
                         self.state.pop("_pre_cmd_location", None)
 
-                    if not self._save_new_day(before):
+                    if not self._save_new_day(before) or self._stop_for_eels:
                         break
 
             except EOFError:
                 print()
-                self.save_game()
-                display.seed_speak(f"Placing you in stasis, {self.current_character().name}. I'll watch over you.")
-                break
+                # No more lines can come, so the game must end here.
+                self.cmd_quit([], last_try=True)
             except KeyboardInterrupt:
                 print()
-                self.save_game()
-                display.seed_speak(f"Placing you in stasis, {self.current_character().name}. I'll watch over you.")
-                break
+                self.cmd_quit([], last_try=self._quit_failed)
 
     def handle_command(self, cmd, args):
         """Route a parsed command to its handler."""
+        if self.state.get("portrait_question"):
+            answer = args[0].strip().lower().rstrip(".!") if cmd == "unknown" and args else ""
+            if answer in ("yes", "no"):
+                self.state.pop("portrait_question")
+                if answer == "yes":
+                    display.seed_speak("There you are. I know you now.")
+                else:
+                    from engine import heroes
+                    display.seed_speak("What did I miss?")
+                    heroes.how_to_change()
+                return
+            if cmd not in ("save", "quit", "help", "hint", "commands", "look", "steward", "explorer", "describe"):
+                self.state.pop("portrait_question")
+        self._last_sky_warning = getattr(self, "_sky_warning", None)
+        self._sky_warning = None
+        from engine import mysteries
+        if self.state.get("current_phase") in ("explorer", "steward") and mysteries.interact(self, cmd, args):
+            return
         if cmd == "unknown":
             detail = f": {args[0]}" if args else ""
             display.error(f"Unknown command{detail}. Type HELP for commands.")
@@ -579,7 +633,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
             if cmd == "look":
                 display.narrate("A green thread beats against your wrist.")
                 return
-            if cmd not in ("help", "hint", "skip", "bond", "quit", "save"):
+            if cmd not in ("help", "commands", "hint", "skip", "bond", "quit", "save"):
                 display.narrate("You reach out. Only the thread is near.")
                 return
         # Clear overflow confirmation if doing anything other than picking up the same item
@@ -620,6 +674,12 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
 
     def game_context(self):
         return {
+            "live_rooms": self.rooms,
+            "sky": self.state.get("sky"),
+            "current_phase": self.state.get("current_phase"),
+            "day": self.state["day"],
+            "beacons": self.state.get("beacons", {}),
+            "grafted_zones": self.state.get("grafted_zones", {}),
             "pack": self.current_character().inventory,
             "house_waits": self._house_waits(),
             "basket_raised": self.state.get("basket_raised", False),
@@ -852,7 +912,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
             display.seed_speak("strength. But that costs a fate point. Use them wisely.")
 
     def cmd_save(self, args):
-        self.save_game()
+        self.try_save()
 
     def cmd_done(self, args):
         phase = self.state["current_phase"]
@@ -990,9 +1050,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
         display.narrate(f"{self.seed_name}'s tendril around you dims — not gone, but")
         display.narrate("quieter, like a heartbeat fading into the background.")
         print()
-        display.narrate("You feel the other tendril brighten — the one reaching")
-        display.narrate(f"toward {explorer_name}. His eyes sharpen. The void sharpens")
-        display.narrate("into focus around him.")
+        display.narrate(f"A thread of light runs to {explorer_name}. You see the void through new eyes.")
         print()
 
     def _switch_focus(self, target_role):
@@ -1000,7 +1058,10 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
         from_role = self.state["current_phase"]
         self._log_event("character_switched", comic_weight=1,
                         from_role=from_role, to_role=target_role)
-        self.save_game(silent=True)
+        try:
+            self.save_game(silent=True)
+        except OSError:
+            pass  # the save after the switch tells the player
 
         explorer_home = self.rooms[self.state["explorer_location"]].zone == "skerry"
         if target_role == "steward":
@@ -1012,7 +1073,7 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
             print()
             display.narrate(f"Day {self.state['day']}.")
             print()
-            display.narrate(f"{self.seed_name}'s tendril around him dims — not gone, but")
+            display.narrate(f"{self.seed_name}'s tendril around {self.explorer_name} dims — not gone, but")
             display.narrate("quieter, like a heartbeat fading into the background.")
             print()
             display.narrate(f"The other tendril brightens — the one reaching toward")
@@ -1068,12 +1129,17 @@ class Game(CombatMixin, MovementMixin, ItemsMixin, NpcsMixin, ArtifactsMixin,
                                    consequence_meta=self.state.get("consequence_meta", {}))
             display.display_seed(self.seed.to_dict(), name=self.seed_name)
 
-        self.save_game(silent=True)
+        self.try_save(silent=True)
         print()
 
-    def cmd_quit(self, args):
-        self.save_game()
-        display.seed_speak(f"Placing you in stasis, {self.current_character().name}. I'll watch over you.")
+    def cmd_quit(self, args, last_try=False):
+        if self.try_save(last_try=last_try):
+            display.seed_speak(f"Placing you in stasis, {self.current_character().name}. I'll watch over you.")
+        elif not last_try:
+            self._quit_failed = True
+            if self._prompt_takes_commands():
+                display.info("To leave with no save, press Ctrl-C.")
+            return
         self.running = False
 
 

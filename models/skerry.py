@@ -1,4 +1,4 @@
-"""Skerry state — the home base, expandable island in the void."""
+"""Skerry state — the growing home base in the void."""
 
 from models.room import Room
 from engine import farming
@@ -48,6 +48,11 @@ class Skerry:
     def can_build(self, room_template, inventory_counts, npc_count, seed_stage):
         """Check if an expandable room can be built."""
         requires = room_template.get("requires", {})
+
+        # A pond needs a source of water before the seed can hold it.
+        structure = requires.get("structure")
+        if structure and not self.has_structure(structure):
+            return False, f"Build {structure.replace('_', ' ')} first"
 
         # Check materials
         for mat, needed in requires.get("materials", {}).items():

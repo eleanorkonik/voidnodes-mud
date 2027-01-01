@@ -1,0 +1,191 @@
+{
+  "id": "stacked_homes",
+  "name": "Stacked Homes",
+  "trail": "Lost tales",
+  "biome": "high rise town",
+  "landing_clue": "A tall stack of homes hangs in the void.",
+  "aspect": {
+    "text": "Stacked Homes",
+    "affinity": [
+      "Notice"
+    ]
+  },
+  "entry_room": "stacked_homes_walk",
+  "difficulty": "easy",
+  "scavenge_pool": [
+    "wire",
+    "metal_scraps",
+    "torn_fabric"
+  ],
+  "grid": [
+    [
+      2,
+      1,
+      "stacked_homes_walk"
+    ],
+    [
+      1,
+      1,
+      "stacked_homes_lift"
+    ],
+    [
+      1,
+      0,
+      "stacked_homes_tank"
+    ],
+    [
+      1,
+      2,
+      "stacked_homes_shop"
+    ],
+    [
+      0,
+      1,
+      "stacked_homes_roof"
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "stacked_homes_walk",
+      "name": "The Cut Walk",
+      "description": "A sky bridge ends in the dark. A tall block of homes looms up north. A cloth strip waves from a high window.",
+      "exits": {
+        "south": "skerry_landing",
+        "north": "stacked_homes_lift"
+      }
+    },
+    {
+      "id": "stacked_homes_lift",
+      "name": "The Lift Room",
+      "description": "Folk wait with empty pails. A lift hangs above the floor. A child sits with an ear to a wire. A cistern room lies west. The lift shop lies east.",
+      "exits": {
+        "south": "stacked_homes_walk",
+        "west": "stacked_homes_tank",
+        "east": "stacked_homes_shop"
+      },
+      "locked_exits": {
+        "north": {
+          "target": "stacked_homes_roof",
+          "condition": "solved:stacked_homes",
+          "locked_desc": "The lift will not rise. A child waits by the switch."
+        }
+      }
+    },
+    {
+      "id": "stacked_homes_tank",
+      "name": "The High Tank",
+      "description": "A tank is full, but the pipe to the homes is pinched by a bent bar. A trickle wets the floor. The lift lies east.",
+      "exits": {
+        "east": "stacked_homes_lift"
+      },
+      "items": [
+        "wire"
+      ]
+    },
+    {
+      "id": "stacked_homes_shop",
+      "name": "The Lift Shop",
+      "description": "Two pulleys turn on one shaft. A loose rope hangs from one. A plan shows a heavy box on that rope. The lift lies west.",
+      "exits": {
+        "west": "stacked_homes_lift"
+      },
+      "items": [
+        "rope"
+      ]
+    },
+    {
+      "id": "stacked_homes_roof",
+      "name": "The Roof Garden",
+      "description": "A roof hangs in the dark. Children fill cups at a tap. A little patch of green grows in bright cans. A spare coil rests by the lift. Go south to get down.",
+      "exits": {
+        "south": "stacked_homes_lift"
+      }
+    }
+  ],
+  "mystery": {
+    "title": "Water on the Roof",
+    "steps": [
+      {
+        "room": "stacked_homes_lift",
+        "question": "What stops the water?",
+        "prompt": "The child hears a hiss in the wall. 'The tank is full. Why are we dry?' An old tap drips once.",
+        "details": {
+          "tap": "The tap is open. No water comes.",
+          "wire": "The child can feel a small shake in the wire.",
+          "tank": "The tank gauge is full."
+        },
+        "answers": [
+          "bent bar",
+          "bar",
+          "pinched pipe",
+          "pipe",
+          "free pipe",
+          "move bar",
+          "lift bar"
+        ],
+        "misses": [
+          "tank",
+          "tap",
+          "empty tank",
+          "fill tank",
+          "open tap"
+        ],
+        "miss_text": "The child shakes the tap. It is wide open. The tank is full.",
+        "hint": "Look at the pipe in the tank room. What squeezes it?",
+        "success": "The child lifts a bent bar with a thought. Water runs through the pipe. The pails fill."
+      },
+      {
+        "room": "stacked_homes_lift",
+        "question": "What will make the lift rise?",
+        "prompt": "A lift groans with a full load. The child cannot hold it up alone. One side of the shaft hangs bare. What is missing?",
+        "details": {
+          "lift": "The lift rope pulls on one side of a wheel.",
+          "shaft": "A second rope should hang on the other side.",
+          "switch": "The switch is on. The lift strains."
+        },
+        "answers": [
+          "weight",
+          "box",
+          "heavy box",
+          "counterweight",
+          "counter weight",
+          "lift weight",
+          "add weight",
+          "hang weight"
+        ],
+        "misses": [
+          "flip switch",
+          "child",
+          "more power",
+          "push lift",
+          "rope only"
+        ],
+        "miss_text": "The child sweats. The lift stays down. The empty rope still needs a load.",
+        "hint": "See the plan in the shop. A weight balances a heavy lift.",
+        "success": "Folk hang the spare box on the other rope. The child taps the wire. The lift rises to the roof."
+      }
+    ],
+    "after": "Water runs. The lift carries pails and folk up and down."
+  },
+  "artifact": {
+    "id": "stacked_homes_lift_coil",
+    "name": "Lift Coil",
+    "type": "artifact",
+    "size": "small",
+    "location": {
+      "type": "room",
+      "id": "stacked_homes_roof"
+    },
+    "description": "The coil holds a heavy load steady. Keep it for +1 on your first upgrade roll at home each day. Or feed it for 19 motes.",
+    "hint_sensory": "A spare copper coil rests by the lift",
+    "notice_dc": -10,
+    "discovery_text": "A spare copper coil rests by the lift.",
+    "daily_bonus": {
+      "action": "upgrade",
+      "text": "The lift coil takes some of the weight."
+    },
+    "keep_effect": "You set the coil on the pad. It helps the first upgrade roll at home each day.",
+    "mote_value": 19,
+    "feed_effect": "The seed draws the coil in. A tall row of windows lights up. +19 motes."
+  }
+}
